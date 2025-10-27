@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.Nationalized;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -23,9 +24,11 @@ public class ProductEntity {
     private Long id;
 
     @Column(name = "product_name", nullable = false, length = 50)
+    @Nationalized
     private String name;
 
     @Column(name = "description", columnDefinition = "TEXT")
+    @Nationalized
     private String description;
 
     @Column(name = "price", nullable = false, precision = 10, scale = 2)

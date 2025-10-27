@@ -2,6 +2,8 @@ package ass.webfruithsf302.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Nationalized;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -34,6 +36,7 @@ public class OrderEntity {
     private String status; // PENDING, PAID, SHIPPED, FINISHED, CANCELED
 
     @Column(name = "ShippingAddress", length = 255)
+    @Nationalized
     private String shippingAddress;
 
     @Column(name = "CreatedAt")

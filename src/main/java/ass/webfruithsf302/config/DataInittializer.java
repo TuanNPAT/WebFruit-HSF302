@@ -1,17 +1,11 @@
 package ass.webfruithsf302.config;
 
 
+import ass.webfruithsf302.entity.*;
+import ass.webfruithsf302.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-import ass.webfruithsf302.entity.OrderEntity;
-import ass.webfruithsf302.entity.OrderItemEntity;
-import ass.webfruithsf302.entity.RoleEntity;
-import ass.webfruithsf302.entity.UserEntity;
-import ass.webfruithsf302.service.OrderItemService;
-import ass.webfruithsf302.service.OrderService;
-import ass.webfruithsf302.service.RoleService;
-import ass.webfruithsf302.service.UserService;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -19,7 +13,25 @@ import java.time.LocalDateTime;
 @Component
 public class DataInittializer implements CommandLineRunner {
     @Autowired
-     private OrderService orderService;
+    private CartItemService cartItemService;
+
+    @Autowired
+    private CartService cartService;
+
+    @Autowired
+    private OrderItemService orderItemService;
+
+    @Autowired
+    private CategoryService categoryService;
+
+    @Autowired
+    private OrderService orderService;
+
+    @Autowired
+    private ProductService productService;
+
+    @Autowired
+    private ReviewService reviewService;
 
     @Autowired
     private UserService userService;
@@ -27,11 +39,26 @@ public class DataInittializer implements CommandLineRunner {
     @Autowired
     private RoleService roleService;
 
-    @Autowired
-    private OrderItemService orderItemService;
+
 
     @Override
     public void run(String... args) throws Exception {
+        // ========== TẠO CATEGORIES ==========
+        CategoryEntity category1 = new CategoryEntity();
+        category1.setName("Trái cây nhiệt đới");
+        category1.setDescription("Các loại trái cây nhiệt đới tươi ngon");
+        categoryService.addCategory(category1);
+
+        CategoryEntity category2 = new CategoryEntity();
+        category2.setName("Trái cây nhập khẩu");
+        category2.setDescription("Trái cây nhập khẩu chất lượng cao");
+        categoryService.addCategory(category2);
+
+        CategoryEntity category3 = new CategoryEntity();
+        category3.setName("Trái cây theo mùa");
+        category3.setDescription("Trái cây đặc sản theo mùa");
+        categoryService.addCategory(category3);
+
         // ========== TẠO ROLES ==========
         RoleEntity role1 = new RoleEntity();
         RoleEntity role2 = new RoleEntity();
@@ -50,7 +77,7 @@ public class DataInittializer implements CommandLineRunner {
         UserEntity user1 = new UserEntity();
         user1.setFullName("Nguyễn Văn Admin");
         user1.setEmail("admin@fruitstore.com");
-        user1.setPassword("admin123"); // Nên mã hóa BCrypt trong thực tế
+        user1.setPassword("admin123");
         user1.setPhone("0901234567");
         user1.setAddress("123 Nguyễn Huệ, Quận 1, TP.HCM");
         user1.setRole(role1);
@@ -106,6 +133,107 @@ public class DataInittializer implements CommandLineRunner {
         user6.setRole(role3);
         userService.addUser(user6);
 
+        // ========== TẠO PRODUCTS ==========
+        // Product 1
+        ProductEntity product1 = new ProductEntity();
+        product1.setName("Xoài cát Hòa Lộc");
+        product1.setDescription("Xoài cát Hòa Lộc thơm ngon, ngọt thanh");
+        product1.setPrice(new BigDecimal("120000"));
+        product1.setStock(50);
+        product1.setImageURL("xoai.jpg");
+        product1.setCategory(category1);
+        productService.addProduct(product1);
+
+        // Product 2
+        ProductEntity product2 = new ProductEntity();
+        product2.setName("Sầu riêng Monthong");
+        product2.setDescription("Sầu riêng Monthong Thái Lan thơm béo");
+        product2.setPrice(new BigDecimal("280000"));
+        product2.setStock(30);
+        product2.setImageURL("saurieng.jpg");
+        product2.setCategory(category2);
+        productService.addProduct(product2);
+
+        // Product 3
+        ProductEntity product3 = new ProductEntity();
+        product3.setName("Măng cụt Bến Tre");
+        product3.setDescription("Măng cụt Bến Tre ngọt thanh, múi trắng");
+        product3.setPrice(new BigDecimal("85000"));
+        product3.setStock(80);
+        product3.setImageURL("mangcut.jpg");
+        product3.setCategory(category1);
+        productService.addProduct(product3);
+
+        // Product 4
+        ProductEntity product4 = new ProductEntity();
+        product4.setName("Chôm chôm Nhãn");
+        product4.setDescription("Chôm chôm Nhãn giòn ngọt, ít hạt");
+        product4.setPrice(new BigDecimal("70000"));
+        product4.setStock(60);
+        product4.setImageURL("chomchom.jpg");
+        product4.setCategory(category1);
+        productService.addProduct(product4);
+
+        // Product 5
+        ProductEntity product5 = new ProductEntity();
+        product5.setName("Táo Envy Mỹ");
+        product5.setDescription("Táo Envy Mỹ giòn ngọt, vỏ đỏ hồng");
+        product5.setPrice(new BigDecimal("150000"));
+        product5.setStock(40);
+        product5.setImageURL("tao.jpg");
+        product5.setCategory(category2);
+        productService.addProduct(product5);
+
+        // Product 6
+        ProductEntity product6 = new ProductEntity();
+        product6.setName("Nho xanh không hạt");
+        product6.setDescription("Nho xanh không hạt Úc giòn ngọt");
+        product6.setPrice(new BigDecimal("180000"));
+        product6.setStock(35);
+        product6.setImageURL("nho.jpg");
+        product6.setCategory(category2);
+        productService.addProduct(product6);
+
+        // Product 7
+        ProductEntity product7 = new ProductEntity();
+        product7.setName("Cam sành");
+        product7.setDescription("Cam sành Hà Giang ngọt mát, nhiều nước");
+        product7.setPrice(new BigDecimal("50000"));
+        product7.setStock(100);
+        product7.setImageURL("cam.jpg");
+        product7.setCategory(category3);
+        productService.addProduct(product7);
+
+        // Product 8
+        ProductEntity product8 = new ProductEntity();
+        product8.setName("Bưởi da xanh");
+        product8.setDescription("Bưởi da xanh Bến Tre ngọt thanh");
+        product8.setPrice(new BigDecimal("80000"));
+        product8.setStock(45);
+        product8.setImageURL("buoi.jpg");
+        product8.setCategory(category1);
+        productService.addProduct(product8);
+
+        // Product 9
+        ProductEntity product9 = new ProductEntity();
+        product9.setName("Ổi không hạt");
+        product9.setDescription("Ổi không hạt giòn ngọt, ít hạt");
+        product9.setPrice(new BigDecimal("35000"));
+        product9.setStock(70);
+        product9.setImageURL("oi.jpg");
+        product9.setCategory(category1);
+        productService.addProduct(product9);
+
+        // Product 10
+        ProductEntity product10 = new ProductEntity();
+        product10.setName("Dừa xiêm");
+        product10.setDescription("Dừa xiêm Bến Tre mát lạnh, ngọt thanh");
+        product10.setPrice(new BigDecimal("25000"));
+        product10.setStock(90);
+        product10.setImageURL("dua.jpg");
+        product10.setCategory(category1);
+        productService.addProduct(product10);
+
         // ========== TẠO ORDERS & ORDER ITEMS ==========
 
         // Order 1 - Khách hàng 1 - Đã hoàn thành
@@ -120,14 +248,14 @@ public class DataInittializer implements CommandLineRunner {
 
         OrderItemEntity item1_1 = new OrderItemEntity();
         item1_1.setOrder(order1);
-        item1_1.setProductID(1L); // Táo Fuji
+        item1_1.setProduct(product1); // Xoài cát Hòa Lộc
         item1_1.setQuantity(2);
         item1_1.setUnitPrice(new BigDecimal("120000"));
         orderItemService.addOderItem(item1_1);
 
         OrderItemEntity item1_2 = new OrderItemEntity();
         item1_2.setOrder(order1);
-        item1_2.setProductID(3L); // Xoài cát Hòa Lộc
+        item1_2.setProduct(product4); // Chôm chôm Nhãn
         item1_2.setQuantity(3);
         item1_2.setUnitPrice(new BigDecimal("70000"));
         orderItemService.addOderItem(item1_2);
@@ -144,21 +272,21 @@ public class DataInittializer implements CommandLineRunner {
 
         OrderItemEntity item2_1 = new OrderItemEntity();
         item2_1.setOrder(order2);
-        item2_1.setProductID(2L); // Cam sành
+        item2_1.setProduct(product9); // Ổi không hạt
         item2_1.setQuantity(5);
         item2_1.setUnitPrice(new BigDecimal("50000"));
         orderItemService.addOderItem(item2_1);
 
         OrderItemEntity item2_2 = new OrderItemEntity();
         item2_2.setOrder(order2);
-        item2_2.setProductID(5L); // Bưởi da xanh
+        item2_2.setProduct(product3); // Măng cụt Bến Tre
         item2_2.setQuantity(2);
         item2_2.setUnitPrice(new BigDecimal("85000"));
         orderItemService.addOderItem(item2_2);
 
         OrderItemEntity item2_3 = new OrderItemEntity();
         item2_3.setOrder(order2);
-        item2_3.setProductID(7L); // Dâu tây Đà Lạt
+        item2_3.setProduct(product8); // Bưởi da xanh
         item2_3.setQuantity(3);
         item2_3.setUnitPrice(new BigDecimal("80000"));
         orderItemService.addOderItem(item2_3);
@@ -175,14 +303,14 @@ public class DataInittializer implements CommandLineRunner {
 
         OrderItemEntity item3_1 = new OrderItemEntity();
         item3_1.setOrder(order3);
-        item3_1.setProductID(4L); // Nho Mỹ
+        item3_1.setProduct(product5); // Táo Envy Mỹ
         item3_1.setQuantity(2);
         item3_1.setUnitPrice(new BigDecimal("150000"));
         orderItemService.addOderItem(item3_1);
 
         OrderItemEntity item3_2 = new OrderItemEntity();
         item3_2.setOrder(order3);
-        item3_2.setProductID(6L); // Dưa hấu
+        item3_2.setProduct(product7); // Cam sành
         item3_2.setQuantity(1);
         item3_2.setUnitPrice(new BigDecimal("50000"));
         orderItemService.addOderItem(item3_2);
@@ -199,7 +327,7 @@ public class DataInittializer implements CommandLineRunner {
 
         OrderItemEntity item4_1 = new OrderItemEntity();
         item4_1.setOrder(order4);
-        item4_1.setProductID(8L); // Sầu riêng Monthong
+        item4_1.setProduct(product2); // Sầu riêng Monthong
         item4_1.setQuantity(1);
         item4_1.setUnitPrice(new BigDecimal("280000"));
         orderItemService.addOderItem(item4_1);
@@ -216,14 +344,14 @@ public class DataInittializer implements CommandLineRunner {
 
         OrderItemEntity item5_1 = new OrderItemEntity();
         item5_1.setOrder(order5);
-        item5_1.setProductID(9L); // Thanh long ruột đỏ
+        item5_1.setProduct(product9); // Ổi không hạt
         item5_1.setQuantity(4);
         item5_1.setUnitPrice(new BigDecimal("35000"));
         orderItemService.addOderItem(item5_1);
 
         OrderItemEntity item5_2 = new OrderItemEntity();
         item5_2.setOrder(order5);
-        item5_2.setProductID(10L); // Măng cụt
+        item5_2.setProduct(product7); // Cam sành
         item5_2.setQuantity(1);
         item5_2.setUnitPrice(new BigDecimal("50000"));
         orderItemService.addOderItem(item5_2);
@@ -240,21 +368,21 @@ public class DataInittializer implements CommandLineRunner {
 
         OrderItemEntity item6_1 = new OrderItemEntity();
         item6_1.setOrder(order6);
-        item6_1.setProductID(1L); // Táo Fuji
+        item6_1.setProduct(product1); // Xoài cát Hòa Lộc
         item6_1.setQuantity(3);
         item6_1.setUnitPrice(new BigDecimal("120000"));
         orderItemService.addOderItem(item6_1);
 
         OrderItemEntity item6_2 = new OrderItemEntity();
         item6_2.setOrder(order6);
-        item6_2.setProductID(4L); // Nho Mỹ
+        item6_2.setProduct(product5); // Táo Envy Mỹ
         item6_2.setQuantity(1);
         item6_2.setUnitPrice(new BigDecimal("150000"));
         orderItemService.addOderItem(item6_2);
 
         OrderItemEntity item6_3 = new OrderItemEntity();
         item6_3.setOrder(order6);
-        item6_3.setProductID(2L); // Cam sành
+        item6_3.setProduct(product7); // Cam sành
         item6_3.setQuantity(2);
         item6_3.setUnitPrice(new BigDecimal("50000"));
         orderItemService.addOderItem(item6_3);
@@ -271,17 +399,55 @@ public class DataInittializer implements CommandLineRunner {
 
         OrderItemEntity item7_1 = new OrderItemEntity();
         item7_1.setOrder(order7);
-        item7_1.setProductID(5L); // Bưởi da xanh
+        item7_1.setProduct(product3); // Măng cụt Bến Tre
         item7_1.setQuantity(3);
         item7_1.setUnitPrice(new BigDecimal("85000"));
         orderItemService.addOderItem(item7_1);
 
         OrderItemEntity item7_2 = new OrderItemEntity();
         item7_2.setOrder(order7);
-        item7_2.setProductID(3L); // Xoài cát Hòa Lộc
+        item7_2.setProduct(product4); // Chôm chôm Nhãn
         item7_2.setQuantity(2);
         item7_2.setUnitPrice(new BigDecimal("70000"));
         orderItemService.addOderItem(item7_2);
 
+        // ========== TẠO CARTS & CART ITEMS ==========
+
+        // Cart cho user3
+        CartEntity cart1 = new CartEntity();
+        cart1.setUserId(user3.getUserID());
+        cartService.addCart(cart1);
+
+        CartItemEntity cartItem1 = new CartItemEntity();
+        cartItem1.setCart(cart1);
+        cartItem1.setProduct(product1); // Xoài cát Hòa Lộc
+        cartItem1.setQuantity(2);
+        cartItem1.setUnitPrice(new BigDecimal("120000"));
+        cartItemService.addCartItem(cartItem1);
+
+        CartItemEntity cartItem2 = new CartItemEntity();
+        cartItem2.setCart(cart1);
+        cartItem2.setProduct(product6); // Nho xanh không hạt
+        cartItem2.setQuantity(1);
+        cartItem2.setUnitPrice(new BigDecimal("180000"));
+        cartItemService.addCartItem(cartItem2);
+
+        // ========== TẠO REVIEWS ==========
+
+        ReviewEntity review1 = new ReviewEntity();
+        review1.setUser(user3);
+        review1.setProduct(product1); // Xoài cát Hòa Lộc
+        review1.setRating(5);
+        review1.setComment("Xoài rất ngon và ngọt, sẽ mua lại!");
+        review1.setCreatedAt(java.time.LocalDate.now());
+        reviewService.addReview(review1);
+
+        ReviewEntity review2 = new ReviewEntity();
+        review2.setUser(user4);
+        review2.setProduct(product3); // Măng cụt Bến Tre
+        review2.setRating(4);
+        review2.setComment("Măng cụt tươi, múi to nhưng có vài trái bị sâu");
+        review2.setCreatedAt(java.time.LocalDate.now().minusDays(2));
+        reviewService.addReview(review2);
     }
 }
