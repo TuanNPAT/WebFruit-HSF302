@@ -22,9 +22,9 @@ public class OrderItemEntity {
     @JoinColumn(name = "OrderID")
     private OrderEntity order;
 
-    // Nếu bạn chưa có entity Product thì tạm để ProductID là Long
-    @Column(name = "ProductID")
-    private Long productID;
+    @ManyToOne
+    @JoinColumn(name = "ProductID")
+    private ProductEntity product;
 
     @Column(name = "Quantity", nullable = false)
     private int quantity;
