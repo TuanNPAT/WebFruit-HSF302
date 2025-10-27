@@ -2,6 +2,8 @@ package ass.webfruithsf302.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Nationalized;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +23,7 @@ public class UserEntity {
     private Long userID;
 
     @Column(name = "FullName", nullable = false, length = 100)
+    @Nationalized
     private String fullName;
 
     @Column(name = "Email", nullable = false, unique = true, length = 100)
@@ -33,6 +36,7 @@ public class UserEntity {
     private String phone;
 
     @Column(name = "Address", length = 255)
+    @Nationalized
     private String address;
 
     @ManyToOne

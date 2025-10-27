@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.Nationalized;
 
 import java.time.LocalDate;
 
@@ -31,6 +32,7 @@ public class ReviewEntity {
     private int rating;
 
     @Column(name = "comment", columnDefinition = "TEXT")
+    @Nationalized
     private String comment;
 
     @Column(name = "created_at")

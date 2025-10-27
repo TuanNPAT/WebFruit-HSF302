@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.Nationalized;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -23,6 +24,7 @@ public class CategoryEntity {
     private Long id;
 
     @Column(name = "category_name", nullable = false, length = 100)
+    @Nationalized
     private String name;
 
     @Column(name = "description", columnDefinition = "TEXT")
