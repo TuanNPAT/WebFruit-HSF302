@@ -1,0 +1,191 @@
+/* src/main/resources/static/css/footer.css */
+
+/* --- chung --- */
+.site-footer { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+/* ===== NHẬN TIN ===== */
+.newsletter {
+    background-color: #27ae60; /* theo yêu cầu */
+    color: #f5f5f5;
+    padding: 32px 0;
+}
+
+.newsletter-center {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.newsletter-center h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #f5f5f5;
+}
+
+.newsletter-center p {
+    margin: 0;
+    color: #f5f5f5;
+    font-size: 14px;
+}
+
+/* === FORM ĐĂNG KÝ NHẬN TIN === */
+.subscribe-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    max-width: 520px;
+    background-color: #fff;
+    border-radius: 50px;
+    padding: 4px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+    margin-top: 12px;
+}
+
+/* hiệu ứng hover toàn khung */
+.subscribe-form:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ô input email */
+.subscribe-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px 18px;
+    border-radius: 50px 0 0 50px;
+    font-size: 15px;
+    color: #333;
+    background-color: transparent;
+}
+
+/* khi focus vào input */
+.subscribe-form input:focus {
+    background-color: #fafafa;
+}
+
+/* nút gửi */
+.subscribe-form button {
+    background-color: #27ae60;
+    border: none;
+    outline: none;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 16px;
+}
+
+/* hiệu ứng khi hover nút */
+.subscribe-form button:hover {
+    background-color: #219150;
+    transform: scale(1.08);
+}
+
+/* icon mũi tên */
+.subscribe-form button i {
+    font-size: 16px;
+}
+
+/* ===== FOOTER INFO (nền trắng) ===== */
+.footer-info { background: #ffffff; color: #333; padding: 42px 0 0 0; }
+
+/* container căn giữa */
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+/* bố cục 4 cột đều nhau bằng CSS Grid */
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    align-items: start; /* tất cả cùng đỉnh trên */
+}
+/* Căn chỉnh độ cao để các cột bên phải thụt xuống cân với logo */
+.footer-content .footer-column:not(.footer-about) {
+    padding-top: 50px; /* bạn có thể thử 18–24px để vừa mắt nhất */
+}
+
+/* column chung */
+.footer-column { min-height: 1px; }
+
+/* logo nhỏ hơn */
+.footer-logo { width: 72px; display: block; margin-bottom: 12px; }
+
+/* about text */
+.about-text {
+    color: #545454;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* contact */
+.contact-info { list-style: none; padding: 0; margin: 0 0 12px 0; color: #545454; }
+.contact-info li { margin: 6px 0; font-size: 14px; }
+.contact-info li i { margin-right: 8px; color: #27ae60; }
+
+/* titles của cột */
+.footer-column h4 {
+    margin: 0 0 12px 0;
+    color: #27ae60;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* danh sách link style */
+.link-list { list-style: none; padding: 0; margin: 0; }
+.link-list li { margin: 8px 0; }
+.link-list a {
+    color: #333;              /* chữ rõ ràng (không quá nhạt) */
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color .22s ease;
+}
+
+/* hover: đổi màu #27ae60 + gạch chân (underline) */
+.link-list a:hover {
+    color: #27ae60;
+    text-decoration: underline;
+}
+
+/* BCT logo */
+.bct-logo img { width: 170px; margin-top: 12px; display: block; }
+
+/* social icons */
+.social-icons { margin-top: 8px; }
+.social-icons a { margin-right: 10px; color: #27ae60; font-size: 18px; text-decoration: none; }
+
+/* fanpage box */
+.fanpage-box iframe { width: 100%; height: 150px; border: none; }
+
+/* footer-bottom */
+.footer-bottom {
+    background: #f5f5f5;       /* theo yêu cầu */
+    color: #545454;            /* theo yêu cầu */
+    text-align: center;
+    padding: 12px 0;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1000px) {
+    .footer-content { grid-template-columns: repeat(2, 1fr); }
+    .newsletter-center { max-width: 900px; }
+}
+
+@media (max-width: 600px) {
+    .footer-content { grid-template-columns: 1fr; gap: 20px; }
+    .subscribe-form { max-width: 100%; }
+    .newsletter-center h2 { font-size: 20px; }
+}

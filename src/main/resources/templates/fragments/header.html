@@ -1,0 +1,119 @@
+<!-- templates/fragments/header.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Gọi file CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+</head>
+
+<body>
+<header th:fragment="site-header">
+    <!-- Thanh trên cùng -->
+    <div class="top-bar">
+        <!-- Trái: hai nút gradient + mạng xã hội -->
+        <div class="top-left">
+            <a href="#" class="contact-btn">
+                <img th:src="@{/images/header_location.png}" alt="Biểu tượng vị trí cửa hàng">
+                <span>Địa chỉ liên hệ</span>
+            </a>
+            <a href="#" class="contact-btn">
+                <img th:src="@{/images/header_hotline.png}" alt="Biểu tượng điện thoại hotline">
+                <span>Hotline trực tuyến</span>
+            </a>
+
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Tiktok</a>
+                <a href="#">Youtube</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+
+        <!-- Phải: user -->
+        <div class="top-right">
+            <!-- Khi chưa đăng nhập -->
+            <div th:if="${session.username == null}" class="auth-links">
+                <a href="/register" class="auth-btn register-btn">
+                    <img th:src="@{/images/header_register.png}" alt="Biểu tượng người dùng">
+                    <span>Đăng ký</span>
+                </a>
+                <a href="/login" class="auth-btn login-btn">
+                    <img th:src="@{/images/header_user.png}" alt="Biểu tượng người dùng">
+                    <span>Đăng nhập</span>
+                </a>
+            </div>
+
+            <!-- Khi đã đăng nhập -->
+            <div th:if="${session.username != null}" class="user-info">
+        <span class="welcome-text">
+            <img th:src="@{/images/header_user.png}" alt="Biểu tượng người dùng">
+            <span>Xin chào, <b th:text="${session.username}"></b></span>
+        </span>
+                <a href="/logout" class="logout-btn">
+                    <i class="fa fa-sign-out-alt"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thanh giữa -->
+    <div class="main-header">
+        <!-- Logo -->
+        <div class="logo">
+            <img th:src="@{/images/logo.png}" alt="Logo Web Fruit">
+        </div>
+
+        <!-- Thanh tìm kiếm -->
+        <div class="search-bar">
+            <div class="category-dropdown">
+                <button class="category-btn">
+                    <i class="fa fa-bars"></i> DANH MỤC
+                </button>
+                <ul class="category-list">
+                    <li><a href="#">Trái cây tươi</a></li>
+                    <li><a href="#">Trái cây nhập khẩu</a></li>
+                    <li><a href="#">Giỏ quà trái cây</a></li>
+                    <li><a href="#">Nước ép</a></li>
+                    <li><a href="#">Mứt & Sấy khô</a></li>
+                </ul>
+            </div>
+
+            <div class="search-input">
+                <i class="fa fa-search search-icon"></i>
+                <input type="text" placeholder="Bạn cần tìm gì?">
+            </div>
+
+            <!-- Hotline (link Zalo) -->
+            <a href="https://zalo.me/0987654321" target="_blank" class="hotline">
+                <img th:src="@{/images/header_consultant.png}" alt="Biểu tượng tư vấn viên">
+                <div>
+                    <small>Hotline</small>
+                    <strong>0987.654.321</strong>
+                </div>
+            </a>
+
+            <!-- Hỗ trợ (link Zalo) -->
+            <a href="https://zalo.me/0987654321" target="_blank" class="consult">
+                <img th:src="@{/images/header_support.png}" alt="Biểu tượng hỗ trợ khách hàng">
+                <p>Hỗ trợ và góp ý</p>
+            </a>
+        </div>
+
+        <!-- Giỏ hàng -->
+        <div class="cart">
+            <a href="/cart">
+                <img th:src="@{/images/header_cart.png}" alt="Biểu tượng giỏ hàng">
+                <span>Giỏ hàng</span>
+                <span class="cart-count" th:text="${session.cartCount != null ? session.cartCount : 0}"></span>
+            </a>
+        </div>
+    </div>
+
+
+</header>
+</body>
+</html>

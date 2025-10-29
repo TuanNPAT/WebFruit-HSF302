@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+<body>
+<!-- src/main/resources/templates/fragments/footer.html -->
+<footer th:fragment="footer" class="site-footer">
+    <!-- PHẦN ĐĂNG KÝ NHẬN TIN -->
+    <section class="newsletter">
+        <div class="newsletter-center">
+            <h2>NHẬN TIN KHUYẾN MÃI</h2>
+            <p>Đăng ký email để nhận ưu đãi và tin tức mới nhất từ FreshFruit</p>
+
+            <form class="subscribe-form" th:action="@{/subscribe}" method="post">
+                <input type="email" name="email" placeholder="Nhập email của bạn..." required />
+                <button type="submit" aria-label="Đăng ký"><i class="fa fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PHẦN THÔNG TIN CỬA HÀNG -->
+    <section class="footer-info">
+        <div class="footer-content container">
+            <!-- Cột 1: logo + thông tin -->
+            <div class="footer-column footer-about">
+                <img src="/images/logo.png" alt="FreshFruit Logo" class="footer-logo">
+                <p class="about-text">Chuyên cung cấp trái cây sạch, nhập khẩu và nội địa chất lượng cao.</p>
+
+                <ul class="contact-info">
+                    <li><i class="fa fa-map-marker"></i> 123 Đường Hoa Quả, Quận 1, TP. Hồ Chí Minh</li>
+                    <li><i class="fa fa-phone"></i> 0909 123 456</li>
+                    <li><i class="fa fa-envelope"></i> contact@freshfruit.vn</li>
+                </ul>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Cột 2: hỗ trợ -->
+            <div class="footer-column">
+                <h4>HỖ TRỢ KHÁCH HÀNG</h4>
+                <ul class="link-list">
+                    <li><a href="#">Hướng dẫn mua hàng</a></li>
+                    <li><a href="#">Thanh toán & giao hàng</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                    <li><a href="#">Góp ý, khiếu nại</a></li>
+                </ul>
+
+                <div class="bct-logo">
+                    <img src="/images/bct.png" alt="Bộ Công Thương">
+                </div>
+            </div>
+
+            <!-- Cột 3: chính sách -->
+            <div class="footer-column">
+                <h4>CHÍNH SÁCH</h4>
+                <ul class="link-list">
+                    <li><a href="#">Chính sách, quy định chung</a></li>
+                    <li><a href="#">Chính sách vận chuyển</a></li>
+                    <li><a href="#">Chính sach đồi trả va hoàn tiền</a></li>
+                    <li><a href="#">Chính sách xử lý khiếu nại</a></li>
+                    <li><a href="#">Bảo mật thông tin khách hàng</a></li>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 4: fanpage -->
+            <div class="footer-column">
+                <h4>FANPAGE FACEBOOK</h4>
+                <div class="fanpage-box">
+                    <iframe
+                            src="https://www.facebook.com/plugins/page.php?href=https://www.facebook.com/freshfruitvn&tabs&width=280&height=150&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
+                            scrolling="no" frameborder="0" allowfullscreen="true"
+                            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 FreshFruit Co., Ltd. All rights reserved.</p>
+        </div>
+    </section>
+</footer>
+
+</body>
+</html>
