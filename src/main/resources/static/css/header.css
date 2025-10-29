@@ -1,0 +1,394 @@
+/* === TOP BAR === */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 50px; /* tăng padding cho thoáng hơn */
+    background-color: #27ae60; /* nền xanh lá đậm */
+    color: #fff;
+    font-size: 15px; /* chữ to hơn một chút */
+    flex-wrap: wrap;
+}
+
+/* --- Nhóm bên trái --- */
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 18px; /* tăng nhẹ khoảng cách */
+}
+
+/* --- Hai nút gradient --- */
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px; /* tăng kích thước nút */
+    border-radius: 25px;
+    background: linear-gradient(to right, #f9e79f, #a9dfbf); /* vàng nhạt → xanh nhạt */
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.contact-btn:hover {
+    transform: scale(1.06);
+    opacity: 0.9;
+}
+
+.contact-btn img {
+    height: 22px; /* icon to hơn */
+    width: auto;
+    vertical-align: middle;
+}
+
+/* --- Liên kết mạng xã hội --- */
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 14px; /* khoảng cách lớn hơn */
+    margin-left: 20px; /* khoảng trống nhỏ sau 2 nút */
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+}
+
+.social-links a:hover {
+    opacity: 0.8;
+}
+
+/* --- Nhóm bên phải (user) --- */
+.top-right {
+    display: flex;
+    align-items: center;
+}
+
+/* Container cho các link đăng ký/đăng nhập */
+.auth-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Style chung cho nút đăng ký/đăng nhập */
+.auth-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.auth-btn img {
+    height: 18px;
+    width: auto;
+}
+
+/* Nút đăng ký - có thể thêm màu khác biệt */
+.register-btn {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Container thông tin user khi đã đăng nhập */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.welcome-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.welcome-text img {
+    height: 22px;
+    width: auto;
+}
+
+/* Nút đăng xuất */
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background-color: rgba(231, 76, 60, 0.8); /* màu đỏ nhẹ */
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    border: 2px solid transparent;
+}
+
+.logout-btn:hover {
+    background-color: #e74c3c; /* đỏ đậm hơn khi hover */
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.4);
+}
+
+.logout-btn i {
+    font-size: 14px;
+}
+/* === MAIN HEADER === */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ffffff;
+    color: #f5f5f5;
+    padding: 16px 60px;
+    height: 160px;
+    border-bottom: 1px solid #e0e0e0;
+    gap: 50px;
+    flex-wrap: nowrap;
+}
+
+/* === Logo === */
+.logo {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.logo img {
+    height: 140px; /* logo to hơn */
+    width: auto;
+}
+
+/* === Search Bar === */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 3;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+/* --- Nút Danh mục --- */
+.category-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    gap: 10px;
+    background-color: #27ae60;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.category-btn:hover {
+    background-color: #219150;
+    transform: scale(1.05);
+}
+
+/* Dropdown Danh mục */
+.category-dropdown {
+    position: relative;
+    display: inline-block;
+    z-index: 50;
+}
+
+/* Tạo khoảng đệm vô hình */
+.category-dropdown::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 26px; /* tăng thêm để không bị mất khi di chuột */
+    background: transparent;
+}
+
+/* Danh sách danh mục */
+.category-list {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    background: #ffffff;
+    border: 1px solid #27ae60;
+    border-radius: 6px;
+    list-style: none;
+    padding: 6px 0;
+    min-width: 150px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+}
+
+/* Hiển thị khi hover */
+.category-dropdown:hover .category-list,
+.category-dropdown:focus-within .category-list {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.category-list li a {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+
+.category-list li a:hover {
+    background: #27ae60;
+    color: #fff;
+}
+
+/* --- Ô tìm kiếm --- */
+.search-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #fff;
+    width: 450px;
+    height: 52px;
+    box-shadow: 0 0 12px rgba(39, 174, 96, 0.25);
+    padding-left: 14px;
+    flex-shrink: 0;
+}
+
+.search-input .search-icon {
+    color: #888;
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.search-input input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    background: transparent;
+}
+
+/* === Hotline & Hỗ trợ === */
+.hotline,
+.consult {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.hotline:hover,
+.consult:hover {
+    background-color: rgba(39, 174, 96, 0.1);
+    color: #27ae60;
+    transform: scale(1.05);
+}
+
+.hotline img,
+.consult img {
+    height: 42px;
+    width: auto;
+    transition: transform 0.25s ease;
+}
+
+.hotline:hover img,
+.consult:hover img {
+    transform: scale(1.1);
+}
+
+.hotline div small {
+    display: block;
+    color: #777;
+    font-size: 14px;
+}
+
+.hotline div strong {
+    display: block;
+    color: #27ae60;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.consult p {
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* === Giỏ hàng === */
+.cart {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cart a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #27ae60;
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #fff;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+    transition: box-shadow 0.3s ease, transform 0.25s ease;
+    white-space: nowrap;
+}
+
+.cart a:hover {
+    box-shadow: 0 0 10px rgba(39, 174, 96, 0.4);
+    transform: scale(1.05);
+}
+
+.cart img {
+    height: 34px;
+}
+
+.cart-count {
+    background-color: #f1c40f;
+    color: #f5f5f5;
+    border-radius: 50%;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
