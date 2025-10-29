@@ -48,10 +48,11 @@
 
             <!-- Khi đã đăng nhập -->
             <div th:if="${session.username != null}" class="user-info">
-        <span class="welcome-text">
-            <img th:src="@{/images/header_user.png}" alt="Biểu tượng người dùng">
-            <span>Xin chào, <b th:text="${session.username}"></b></span>
-        </span>
+                <a th:href="@{/profile}" class="welcome-btn">
+                    <img th:src="@{/images/header_user.png}" alt="Biểu tượng người dùng">
+                    <span>Xin chào, <b th:text="${session.username}"></b></span>
+                </a>
+
                 <a href="/logout" class="logout-btn">
                     <i class="fa fa-sign-out-alt"></i>
                     <span>Đăng xuất</span>
