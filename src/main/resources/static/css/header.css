@@ -209,6 +209,60 @@
     flex-wrap: nowrap;
 }
 
+.search-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #fff;
+    width: 450px;
+    height: 52px;
+    box-shadow: 0 0 12px rgba(39, 174, 96, 0.25);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Nút search - không background */
+.search-button {
+    background: transparent; /* Không background */
+    border: none;
+    cursor: pointer;
+    color: #888; /* Màu icon */
+    padding: 0 14px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+    position: absolute;
+    left: 0; /* Đặt bên trái */
+    top: 0;
+}
+
+/* Hiệu ứng hover cho nút search */
+.search-button:hover {
+    color: #27ae60; /* Đổi màu icon khi hover */
+    background: transparent; /* Vẫn không background */
+}
+
+/* Icon trong nút search */
+.search-button .search-icon {
+    font-size: 20px;
+    margin: 0;
+}
+
+/* Input field */
+.search-input input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    background: transparent;
+    height: 100%;
+    padding: 0 14px 0 42px; /* Padding trái để chừa chỗ cho icon */
+}
 /* --- Nút Danh mục --- */
 .category-btn {
     display: flex;

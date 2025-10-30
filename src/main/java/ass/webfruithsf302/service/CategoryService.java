@@ -3,7 +3,10 @@ package ass.webfruithsf302.service;
 import ass.webfruithsf302.entity.CategoryEntity;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public interface CategoryService {
     public void addCategory(CategoryEntity categoryEntity);
+    public List<CategoryEntity> getAllCategories();
 }

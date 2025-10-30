@@ -36,12 +36,12 @@
         <div class="top-right">
             <!-- Khi chưa đăng nhập -->
             <div th:if="${session.username == null}" class="auth-links">
-                <a href="/register" class="auth-btn register-btn">
-                    <img th:src="@{/images/header_register.png}" alt="Biểu tượng người dùng">
+                <a th:href="@{/register}" class="auth-btn register-btn">
+                    <img th:src="@{/images/header_register.png}" alt="Biểu tượng đăng ký">
                     <span>Đăng ký</span>
                 </a>
-                <a href="/login" class="auth-btn login-btn">
-                    <img th:src="@{/images/header_user.png}" alt="Biểu tượng người dùng">
+                <a th:href="@{/login}" class="auth-btn login-btn">
+                    <img th:src="@{/images/header_user.png}" alt="Biểu tượng đăng nhập">
                     <span>Đăng nhập</span>
                 </a>
             </div>
@@ -53,7 +53,7 @@
                     <span>Xin chào, <b th:text="${session.username}"></b></span>
                 </a>
 
-                <a href="/logout" class="logout-btn">
+                <a th:href="@{/logout}" class="logout-btn">
                     <i class="fa fa-sign-out-alt"></i>
                     <span>Đăng xuất</span>
                 </a>
@@ -75,18 +75,24 @@
                     <i class="fa fa-bars"></i> DANH MỤC
                 </button>
                 <ul class="category-list">
-                    <li><a href="#">Trái cây tươi</a></li>
-                    <li><a href="#">Trái cây nhập khẩu</a></li>
-                    <li><a href="#">Giỏ quà trái cây</a></li>
-                    <li><a href="#">Nước ép</a></li>
-                    <li><a href="#">Mứt & Sấy khô</a></li>
+                    <!--/*@thymesVar id="categories" type=""*/-->
+                    <li th:each="category : ${categories}">
+                        <a th:href="@{/products/category/{id}(id=${category.id})}"
+                           th:text="${category.name}">
+                            Category Name
+                        </a>
+                    </li>
                 </ul>
             </div>
 
-            <div class="search-input">
-                <i class="fa fa-search search-icon"></i>
-                <input type="text" placeholder="Bạn cần tìm gì?">
-            </div>
+            <form th:action="@{/search}" class="search-form">
+                <div class="search-input">
+                    <button type="submit" class="search-button">
+                        <i class="fa fa-search search-icon"></i>
+                    </button>
+                    <input type="text" name="keyword" placeholder="Bạn cần tìm gì?" id="searchInput">
+                </div>
+            </form>
 
             <!-- Hotline (link Zalo) -->
             <a href="https://zalo.me/0987654321" target="_blank" class="hotline">
@@ -118,3 +124,11 @@
 </header>
 </body>
 </html>
+
+<script>
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            this.closest('form').submit(); // Submit form khi nhấn Enter
+        }
+    });
+</script>
