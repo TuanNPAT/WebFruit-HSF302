@@ -1,10 +1,13 @@
 package ass.webfruithsf302.controller;
 
 import ass.webfruithsf302.entity.CategoryEntity;
+import ass.webfruithsf302.entity.ProductEntity;
 import ass.webfruithsf302.service.CategoryService;
+import ass.webfruithsf302.service.ProductService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
@@ -14,7 +17,10 @@ import java.util.List;
 public class HomeController {
 
     @Autowired
-    CategoryService categoryService;
+    private CategoryService categoryService;
+
+    @Autowired
+    private ProductService productService;
 
     @ModelAttribute("categories")
     public List<CategoryEntity> getCategories() {
@@ -22,12 +28,15 @@ public class HomeController {
     }
 
     @GetMapping("/home")
-    public String home(HttpSession session) {
+    public String home(Model model, HttpSession session) {
         if (session.getAttribute("username") == null) {
             session.setAttribute("username", "TestUser");
-            //thêm dòng dưới nếu muốn test header chưa login hiện đang test headre dã login
-            session.removeAttribute("username");
+            session.removeAttribute("username"); // test header chưa login
         }
-        return "home"; // không cần .html
+
+        List<ProductEntity> products = productService.getAllProducts();
+        model.addAttribute("products", products);
+
+        return "home";
     }
 }

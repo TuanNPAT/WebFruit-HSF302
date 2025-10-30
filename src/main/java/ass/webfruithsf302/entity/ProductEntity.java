@@ -27,7 +27,8 @@ public class ProductEntity {
     @Nationalized
     private String name;
 
-    @Column(name = "description", columnDefinition = "TEXT")
+    @Lob
+    @Column(name = "description", columnDefinition = "NVARCHAR(MAX)")
     @Nationalized
     private String description;
 
