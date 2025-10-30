@@ -1,6 +1,7 @@
 package ass.webfruithsf302.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.*;
 import org.hibernate.annotations.Nationalized;
 
@@ -24,19 +25,28 @@ public class UserEntity {
 
     @Column(name = "FullName", nullable = false, length = 100)
     @Nationalized
+    @NotBlank
+    @Size(max = 100)
     private String fullName;
 
     @Column(name = "Email", nullable = false, unique = true, length = 100)
+    @NotBlank
+    @Email
+    @Size(max = 100)
     private String email;
 
     @Column(name = "Password", nullable = false, length = 255)
+    @NotBlank
+    @Size(min = 3, max = 255)
     private String password;
 
     @Column(name = "Phone", length = 20)
+    @Size(max = 20)
     private String phone;
 
     @Column(name = "Address", length = 255)
     @Nationalized
+    @Size(max = 255)
     private String address;
 
     @ManyToOne

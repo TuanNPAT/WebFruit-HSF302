@@ -1,6 +1,7 @@
 package ass.webfruithsf302.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,17 +23,22 @@ public class ReviewEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
+    @NotNull
     private UserEntity user;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id", nullable = false)
+    @NotNull
     private ProductEntity product;
 
     @Column(name = "rating", nullable = false)
+    @Min(1)
+    @Max(5)
     private int rating;
 
     @Column(name = "comment", columnDefinition = "TEXT")
     @Nationalized
+    @Size(max = 10000)
     private String comment;
 
     @Column(name = "created_at")

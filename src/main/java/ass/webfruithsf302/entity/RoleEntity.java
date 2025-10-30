@@ -1,6 +1,7 @@
 package ass.webfruithsf302.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 @Entity
@@ -18,5 +19,7 @@ public class RoleEntity {
     private Long roleID;
 
     @Column(name = "RoleName", nullable = false, length = 100)
+    @NotBlank
+    @Size(max = 100)
     private String roleName;
 }

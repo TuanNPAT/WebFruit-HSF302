@@ -140,7 +140,7 @@ public class DataInittializer implements CommandLineRunner {
         product1.setDescription("Xoài cát Hòa Lộc thơm ngon, ngọt thanh");
         product1.setPrice(new BigDecimal("120000"));
         product1.setStock(50);
-        product1.setImageURL("xoai.jpg");
+        product1.setImageURL("https://cdn.tgdd.vn/Files/2017/12/03/1047079/nguon-goc-xoai-cat-hoa-loc-va-cach-chon-xoai-cat-hoa-loc-tuoi-ngon-202302251347125690.jpg");
         product1.setCategory(category1);
         productService.addProduct(product1);
 
@@ -150,7 +150,7 @@ public class DataInittializer implements CommandLineRunner {
         product2.setDescription("Sầu riêng Monthong Thái Lan thơm béo");
         product2.setPrice(new BigDecimal("280000"));
         product2.setStock(30);
-        product2.setImageURL("saurieng.jpg");
+        product2.setImageURL("https://bizweb.dktcdn.net/100/482/702/products/8.jpg?v=1692802671983");
         product2.setCategory(category2);
         productService.addProduct(product2);
 
@@ -160,7 +160,7 @@ public class DataInittializer implements CommandLineRunner {
         product3.setDescription("Măng cụt Bến Tre ngọt thanh, múi trắng");
         product3.setPrice(new BigDecimal("85000"));
         product3.setStock(80);
-        product3.setImageURL("mangcut.jpg");
+        product3.setImageURL("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9uF2eLlaQnDDS3He0k0AA2_lIKTgmE50w9w&s");
         product3.setCategory(category1);
         productService.addProduct(product3);
 
@@ -170,7 +170,7 @@ public class DataInittializer implements CommandLineRunner {
         product4.setDescription("Chôm chôm Nhãn giòn ngọt, ít hạt");
         product4.setPrice(new BigDecimal("70000"));
         product4.setStock(60);
-        product4.setImageURL("chomchom.jpg");
+        product4.setImageURL("https://thuyanhfruits.com/wp-content/uploads/2021/02/unnamed.png");
         product4.setCategory(category1);
         productService.addProduct(product4);
 
@@ -180,7 +180,7 @@ public class DataInittializer implements CommandLineRunner {
         product5.setDescription("Táo Envy Mỹ giòn ngọt, vỏ đỏ hồng");
         product5.setPrice(new BigDecimal("150000"));
         product5.setStock(40);
-        product5.setImageURL("tao.jpg");
+        product5.setImageURL("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaWiMxutoKPccAvQoUTNVWwj1MLDgbCYoVtg&s");
         product5.setCategory(category2);
         productService.addProduct(product5);
 
@@ -190,7 +190,7 @@ public class DataInittializer implements CommandLineRunner {
         product6.setDescription("Nho xanh không hạt Úc giòn ngọt");
         product6.setPrice(new BigDecimal("180000"));
         product6.setStock(35);
-        product6.setImageURL("nho.jpg");
+        product6.setImageURL("https://hoaquafuji.com/storage/app/media/nho-xanh-khong-hat-my-bao-tien-1-kg-fuji-7.jpg");
         product6.setCategory(category2);
         productService.addProduct(product6);
 
@@ -200,7 +200,7 @@ public class DataInittializer implements CommandLineRunner {
         product7.setDescription("Cam sành Hà Giang ngọt mát, nhiều nước");
         product7.setPrice(new BigDecimal("50000"));
         product7.setStock(100);
-        product7.setImageURL("cam.jpg");
+        product7.setImageURL("https://bizweb.dktcdn.net/thumb/1024x1024/100/478/273/products/tom-mart-cam-sanh.jpg?v=1706775558450");
         product7.setCategory(category3);
         productService.addProduct(product7);
 
@@ -210,7 +210,7 @@ public class DataInittializer implements CommandLineRunner {
         product8.setDescription("Bưởi da xanh Bến Tre ngọt thanh");
         product8.setPrice(new BigDecimal("80000"));
         product8.setStock(45);
-        product8.setImageURL("buoi.jpg");
+        product8.setImageURL("https://thiensafoods.com/upload/elfinder/Nong%20San/Buoi%20da%20xanh%20ruot%20do%20ben%20tre.jpg");
         product8.setCategory(category1);
         productService.addProduct(product8);
 
@@ -220,7 +220,7 @@ public class DataInittializer implements CommandLineRunner {
         product9.setDescription("Ổi không hạt giòn ngọt, ít hạt");
         product9.setPrice(new BigDecimal("35000"));
         product9.setStock(70);
-        product9.setImageURL("oi.jpg");
+        product9.setImageURL("https://giongcay.net/uploads/products/cach-nhan-giong-oi-khong-hat.jpg");
         product9.setCategory(category1);
         productService.addProduct(product9);
 
@@ -230,7 +230,7 @@ public class DataInittializer implements CommandLineRunner {
         product10.setDescription("Dừa xiêm Bến Tre mát lạnh, ngọt thanh");
         product10.setPrice(new BigDecimal("25000"));
         product10.setStock(90);
-        product10.setImageURL("dua.jpg");
+        product10.setImageURL("https://foody24h.vn/uploads/services/dua-xiem-xanh-1023-2021-09-07.jpg");
         product10.setCategory(category1);
         productService.addProduct(product10);
 
