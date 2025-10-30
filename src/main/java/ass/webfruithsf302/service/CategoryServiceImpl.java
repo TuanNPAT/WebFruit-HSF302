@@ -5,6 +5,8 @@ import ass.webfruithsf302.repository.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CategoryServiceImpl implements CategoryService {
     @Autowired
@@ -13,5 +15,10 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public void addCategory(CategoryEntity categoryEntity) {
         categoryRepository.save(categoryEntity);
+    }
+
+    @Override
+    public List<CategoryEntity> getAllCategories() {
+        return categoryRepository.findAll();
     }
 }
