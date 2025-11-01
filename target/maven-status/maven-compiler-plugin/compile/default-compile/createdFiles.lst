@@ -1,0 +1,7 @@
+com\fruitshop\repository\UserRepository.class
+com\fruitshop\controller\AuthController.class
+com\fruitshop\FruitShopLoginApplication.class
+com\fruitshop\dto\LoginRequest.class
+com\fruitshop\model\User.class
+com\fruitshop\dto\RegisterRequest.class
+com\fruitshop\service\UserService.class
