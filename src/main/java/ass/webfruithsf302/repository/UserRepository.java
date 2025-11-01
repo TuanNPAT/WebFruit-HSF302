@@ -6,4 +6,10 @@ import ass.webfruithsf302.entity.UserEntity;
 
 @Repository
 public interface UserRepository extends JpaRepository<UserEntity,Long> {
+     UserEntity findByPhoneAndPassword(String phone, String password);
+     UserEntity findByPhone(String phone);
+     UserEntity findByEmailAndPassword(String email, String password);
+     UserEntity findByEmail(String email);
+
+
 }

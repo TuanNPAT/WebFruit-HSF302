@@ -148,8 +148,15 @@
 }
 
 
-/* Nút đăng xuất */
-.logout-btn {
+/* === Form logout === */
+.logout-form {
+    display: inline; /* Giữ form inline như link */
+    margin: 0;
+    padding: 0;
+}
+
+/* Nút đăng xuất trong form - COPY NGUYÊN STYLE TỪ .logout-btn */
+.logout-form .logout-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -162,16 +169,29 @@
     font-size: 14px;
     transition: all 0.25s ease;
     border: 2px solid transparent;
+    cursor: pointer; /* Thêm cursor pointer */
+    font-family: inherit; /* Giữ font chữ giống hệ thống */
 }
 
-.logout-btn:hover {
+/* Hover effect - COPY NGUYÊN STYLE */
+.logout-form .logout-btn:hover {
     background-color: #e74c3c; /* đỏ đậm hơn khi hover */
     transform: translateY(-2px);
     box-shadow: 0 2px 8px rgba(231, 76, 60, 0.4);
 }
 
-.logout-btn i {
+/* Icon trong nút */
+.logout-form .logout-btn i {
     font-size: 14px;
+}
+
+/* Reset style mặc định của button */
+.logout-form .logout-btn {
+    border: none;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
 }
 /* === MAIN HEADER === */
 .main-header {
