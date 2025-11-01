@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - Cửa hàng trái cây</title>
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+</head>
+<body>
+<!-- Trang trí trái cây nền -->
+<div class="fruit-decoration fruit-1">🍓</div>
+<div class="fruit-decoration fruit-2">🍊</div>
+<div class="fruit-decoration fruit-3">🍌</div>
+<div class="fruit-decoration fruit-4">🍎</div>
+
+<div class="container">
+    <div class="logo-container">
+        <div class="logo">
+            <img th:src="@{/images/logo.png}" alt="Logo Web Fruit" onerror="this.style.display='none'">
+        </div>
+        <div class="logo-text">Fruit Fresh</div>
+        <div class="logo-subtext">Trái cây tươi ngon mỗi ngày</div>
+    </div>
+
+    <h2>Đăng ký tài khoản</h2>
+
+    <!-- Hiển thị thông báo lỗi từ controller -->
+    <div th:if="${param.error}" class="error">
+        <span th:text="${param.error}">Lỗi đăng ký</span>
+    </div>
+
+    <!-- Form đăng ký -->
+    <form th:action="@{/register}" method="post">
+        <div class="form-group">
+            <label for="fullName">Họ và tên:</label>
+            <input type="text" id="fullName" name="fullName" required
+                   placeholder="Nhập họ và tên"
+                   th:value="${param.fullName != null ? param.fullName : ''}">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Số điện thoại:</label>
+            <input type="tel" id="phone" name="phone" required
+                   placeholder="Nhập số điện thoại"
+                   th:value="${param.phone != null ? param.phone : ''}">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mật khẩu:</label>
+            <input type="password" id="password" name="password" required
+                   placeholder="Nhập mật khẩu">
+        </div>
+
+        <button type="submit">Đăng ký</button>
+    </form>
+
+    <div class="login-link">
+        <p>Đã có tài khoản? <a th:href="@{/login}">Đăng nhập ngay</a></p>
+    </div>
+</div>
+</body>
+</html>

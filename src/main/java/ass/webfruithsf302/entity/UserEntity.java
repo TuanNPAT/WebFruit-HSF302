@@ -29,8 +29,7 @@ public class UserEntity {
     @Size(max = 100)
     private String fullName;
 
-    @Column(name = "Email", nullable = false, unique = true, length = 100)
-    @NotBlank
+    @Column(name = "Email", unique = true, length = 100)
     @Email
     @Size(max = 100)
     private String email;
@@ -40,8 +39,9 @@ public class UserEntity {
     @Size(min = 3, max = 255)
     private String password;
 
-    @Column(name = "Phone", length = 20)
+    @Column(name = "Phone", nullable = false, length = 20)
     @Size(max = 20)
+    @NotBlank
     private String phone;
 
     @Column(name = "Address", length = 255)

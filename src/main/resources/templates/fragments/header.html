@@ -35,7 +35,7 @@
         <!-- Phải: user -->
         <div class="top-right">
             <!-- Khi chưa đăng nhập -->
-            <div th:if="${session.username == null}" class="auth-links">
+            <div th:if="${session.user == null}" class="auth-links">
                 <a th:href="@{/register}" class="auth-btn register-btn">
                     <img th:src="@{/images/header_register.png}" alt="Biểu tượng đăng ký">
                     <span>Đăng ký</span>
@@ -47,16 +47,18 @@
             </div>
 
             <!-- Khi đã đăng nhập -->
-            <div th:if="${session.username != null}" class="user-info">
+            <div th:if="${session.user != null}" class="user-info">
                 <a th:href="@{/profile}" class="welcome-btn">
                     <img th:src="@{/images/header_user.png}" alt="Biểu tượng người dùng">
-                    <span>Xin chào, <b th:text="${session.username}"></b></span>
+                    <span>Xin chào, <b th:text="${session.user.getFullName()}"></b></span>
                 </a>
 
-                <a th:href="@{/logout}" class="logout-btn">
-                    <i class="fa fa-sign-out-alt"></i>
-                    <span>Đăng xuất</span>
-                </a>
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit" class="logout-btn">
+                        <i class="fa fa-sign-out-alt"></i>
+                        <span>Đăng xuất</span>
+                    </button>
+                </form>
             </div>
         </div>
     </div>

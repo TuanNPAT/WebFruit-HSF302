@@ -2,6 +2,7 @@ package ass.webfruithsf302.controller;
 
 import ass.webfruithsf302.entity.CategoryEntity;
 import ass.webfruithsf302.entity.ProductEntity;
+import ass.webfruithsf302.entity.UserEntity;
 import ass.webfruithsf302.service.CategoryService;
 import ass.webfruithsf302.service.ProductService;
 import jakarta.servlet.http.HttpSession;
@@ -29,14 +30,10 @@ public class HomeController {
 
     @GetMapping("/home")
     public String home(Model model, HttpSession session) {
-        if (session.getAttribute("username") == null) {
-            session.setAttribute("username", "TestUser");
-            session.removeAttribute("username"); // test header chưa login
-        }
-
+        UserEntity user = (UserEntity) session.getAttribute("user");
         List<ProductEntity> products = productService.getAllProducts();
         model.addAttribute("products", products);
-
+        model.addAttribute("user", user);
         return "home";
     }
 }

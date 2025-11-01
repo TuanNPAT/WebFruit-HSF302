@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Cửa hàng trái cây</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<!-- Trang trí trái cây nền -->
+<div class="fruit-decoration fruit-1">🍓</div>
+<div class="fruit-decoration fruit-2">🍊</div>
+<div class="fruit-decoration fruit-3">🍌</div>
+<div class="fruit-decoration fruit-4">🍎</div>
+
+<div class="container">
+    <div class="logo-container">
+        <div class="logo">
+            <img th:src="@{/images/logo.png}" alt="Logo Web Fruit" onerror="this.style.display='none'">
+        </div>
+        <div class="logo-text">Fruit Fresh</div>
+        <div class="logo-subtext">Trái cây tươi ngon mỗi ngày</div>
+    </div>
+
+    <h2>Đăng nhập</h2>
+
+    <!-- Hiển thị thông báo lỗi từ controller -->
+    <div th:if="${param.error}" class="error">
+        Sai số điện thoại hoặc mật khẩu!
+    </div>
+
+    <!-- Form đăng nhập -->
+    <form th:action="@{/login}" method="post">
+        <div class="form-group">
+            <label for="phone">Số điện thoại:</label>
+            <input type="tel" id="phone" name="phone" required
+                   placeholder="Nhập số điện thoại"
+                   th:value="${param.phone != null ? param.phone : ''}">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mật khẩu:</label>
+            <input type="password" id="password" name="password" required
+                   placeholder="Nhập mật khẩu">
+        </div>
+
+        <button type="submit">Đăng nhập</button>
+    </form>
+
+    <div class="register-link">
+        <p>Chưa có tài khoản? <a th:href="@{/register}">Đăng ký ngay</a></p>
+    </div>
+</div>
+</body>
+</html>
