@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit Shop - Đăng nhập</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page">
+    <div class="card">
+        <h2 class="title">Fruit Shop</h2>
+        <h3 class="subtitle">Đăng nhập</h3>
+
+        <form th:action="@{/login}" method="post">
+            <input type="text" name="username" placeholder="Số điện thoại hoặc Email" class="input"/>
+            <input type="password" name="password" placeholder="Mật khẩu" class="input"/>
+
+            <button type="submit" class="btn primary">Đăng nhập</button>
+        </form>
+
+        <div class="row">
+            <a th:href="@{/register}" class="link">Tạo tài khoản mới</a>
+            <a href="#" class="link" onclick="alert('Chức năng quên mật khẩu chưa hỗ trợ')">Quên mật khẩu?</a>
+        </div>
+
+        <p th:if="${error}" class="error" th:text="${error}"></p>
+        <p th:if="${success}" class="success" th:text="${success}"></p>
+    </div>
+</div>
+</body>
+</html>

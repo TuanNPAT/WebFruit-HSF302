@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit Shop - Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page">
+    <div class="card">
+        <h2 class="title">Fruit Shop</h2>
+        <h3>Chào mừng, <span th:text="${fullname}">Người dùng</span>!</h3>
+        <p>Đây là trang quản lý demo cửa hàng trái cây.</p>
+        <a th:href="@{/logout}" class="btn">Đăng xuất</a>
+    </div>
+</div>
+</body>
+</html>
