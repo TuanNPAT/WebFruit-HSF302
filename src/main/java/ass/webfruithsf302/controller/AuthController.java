@@ -16,6 +16,18 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class AuthController {
     @Autowired private UserService userService;
 
+    // Method chung để redirect theo role
+    private String redirectByRole(UserEntity user) {
+        String roleName = user.getRole().getRoleName();
+        if ("ADMIN".equalsIgnoreCase(roleName)) {
+            return "redirect:/admin/dashboard";
+        } else if ("STAFF".equalsIgnoreCase(roleName)) {
+            return "redirect:/staff/dashboard";
+        } else {
+            return "redirect:/home";
+        }
+    }
+
     @GetMapping("/login")
     public String login() {
         return "auth/login";
@@ -35,11 +47,17 @@ public class AuthController {
 
         UserEntity user = userService.getUserByPhoneAndPassword(phone, password);
         if (user == null) {
-            redirectAttributes.addAttribute("phone", phone); // Giữ lại số điện thoại
-            return "redirect:/login?error";
+            redirectAttributes.addAttribute("phone", phone);
+            redirectAttributes.addFlashAttribute("error", "Sai số điện thoại hoặc mật khẩu!");
+            return "redirect:/login";
         }
+
+        // Lưu user và role vào session
         session.setAttribute("user", user);
-        return "redirect:/home";
+        session.setAttribute("role", user.getRole().getRoleName());
+
+        // Dùng method chung
+        return redirectByRole(user);
     }
 
     @PostMapping("/register")
@@ -50,16 +68,23 @@ public class AuthController {
                                RedirectAttributes redirectAttributes) {
         try {
             UserEntity newUser = userService.register(fullName, phone, password);
+
+            // Lưu user và role vào session
             session.setAttribute("user", newUser);
-            return "redirect:/home";
+            session.setAttribute("role", newUser.getRole().getRoleName());
+
+            // Dùng method chung
+            return redirectByRole(newUser);
+
         } catch (RuntimeException e) {
-            // Giữ lại tất cả thông tin đã nhập
-            redirectAttributes.addAttribute("fullName", fullName);
-            redirectAttributes.addAttribute("phone", phone);
-            redirectAttributes.addAttribute("error", e.getMessage());
+            // Giữ lại thông tin đã nhập
+            redirectAttributes.addFlashAttribute("fullName", fullName);
+            redirectAttributes.addFlashAttribute("phone", phone);
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
             return "redirect:/register";
         }
     }
+
 
     @PostMapping("/logout")
     public String logout(HttpSession session){
