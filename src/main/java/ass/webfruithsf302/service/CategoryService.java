@@ -9,4 +9,6 @@ import java.util.List;
 public interface CategoryService {
     public void addCategory(CategoryEntity categoryEntity);
     public List<CategoryEntity> getAllCategories();
+    public List<CategoryEntity> searchCategoriesByName(String name);
+    public Long countCategories();
 }

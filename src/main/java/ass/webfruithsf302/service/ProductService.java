@@ -9,4 +9,6 @@ import java.util.List;
 public interface ProductService {
     public void addProduct(ProductEntity productEntity);
     public List<ProductEntity> getAllProducts();
+    public List<ProductEntity> searchProductsByName(String name);
+    public Long countProducts();
 }

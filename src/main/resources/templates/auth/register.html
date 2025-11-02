@@ -25,9 +25,7 @@
     <h2>Đăng ký tài khoản</h2>
 
     <!-- Hiển thị thông báo lỗi từ controller -->
-    <div th:if="${param.error}" class="error">
-        <span th:text="${param.error}">Lỗi đăng ký</span>
-    </div>
+    <div th:if="${error}" class="error" th:text="${error}"></div>
 
     <!-- Form đăng ký -->
     <form th:action="@{/register}" method="post">

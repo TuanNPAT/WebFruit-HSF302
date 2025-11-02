@@ -20,4 +20,14 @@ public class ProductServiceImpl implements ProductService {
     public List<ProductEntity> getAllProducts() {
         return productRepository.findAll();
     }
+
+    @Override
+    public List<ProductEntity> searchProductsByName(String name) {
+        return productRepository.findAllByNameContainingIgnoreCase(name);
+    }
+
+    @Override
+    public Long countProducts() {
+        return productRepository.count();
+    }
 }
