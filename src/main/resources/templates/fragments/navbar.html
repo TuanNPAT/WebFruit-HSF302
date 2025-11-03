@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sidebar</title>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
+</head>
+<body>
+
+<!-- Fragment Sidebar -->
+<div th:fragment="sidebar">
+    <nav class="sidebar">
+
+        <!-- Header -->
+        <div class="sidebar-header">
+            <img th:src="@{/images/logo.png}" alt="Logo" class="logo">
+            <h2>FruitStore</h2>
+            <p class="role-text" th:text="'Role: ' + ${role}"></p>
+        </div>
+
+        <!-- Menu chính -->
+        <ul class="sidebar-menu">
+            <li th:classappend="${currentNavbar == 'dashboard'} ? 'active'">
+                <a th:href="@{'/' + ${role} + '/dashboard'}">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li th:classappend="${currentNavbar == 'products'} ? 'active'">
+                <a th:href="@{'/' + ${role} + '/products'}">
+                    <i class="fa-solid fa-apple-whole"></i>
+                    <span>Products</span>
+                </a>
+            </li>
+
+            <li th:classappend="${currentNavbar == 'categories'} ? 'active'">
+                <a th:href="@{'/' + ${role} + '/categories'}">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Categories</span>
+                </a>
+            </li>
+
+            <!-- Chỉ ADMIN mới có mục Users -->
+            <li th:if="${role == 'ADMIN'}"
+                th:classappend="${currentNavbar == 'users'} ? 'active'">
+                <a th:href="@{/admin/users}">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+
+            <li th:classappend="${currentNavbar == 'profile'} ? 'active'">
+                <a th:href="@{'/' + ${role} + '/profile'}">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Footer: nút Logout -->
+        <div class="sidebar-footer">
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Đăng xuất</span>
+                </button>
+            </form>
+        </div>
+
+    </nav>
+</div>
+
+</body>
+</html>

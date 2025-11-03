@@ -1,0 +1,59 @@
+package ass.webfruithsf302.controller;
+
+import ass.webfruithsf302.entity.UserEntity;
+import ass.webfruithsf302.service.CategoryService;
+import ass.webfruithsf302.service.ProductService;
+import ass.webfruithsf302.service.UserService;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Component
+public abstract class BaseManagementController {
+
+    @Autowired protected ProductService productService;
+    @Autowired protected UserService userService;
+    @Autowired protected CategoryService categoryService;
+
+    /** Kiểm tra quyền truy cập của role cụ thể */
+    protected String checkAuthAndSetupModel(Model model, HttpSession session, String requiredRole) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
+        String role = (String) session.getAttribute("role");
+
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        if (!requiredRole.equalsIgnoreCase(role)) {
+            return "redirect:/access-denied";
+        }
+
+        model.addAttribute("user", user);
+        model.addAttribute("role", role.toLowerCase());
+        return null;
+    }
+
+    /** Logic chung cho product list */
+    protected void setupProductsPage(Model model, @RequestParam(value = "keyword", required = false) String keyword) {
+        model.addAttribute("currentNavbar", "products");
+        if (keyword != null && !keyword.isEmpty()) {
+            model.addAttribute("products", productService.searchProductsByName(keyword));
+            model.addAttribute("keyword", keyword);
+        } else {
+            model.addAttribute("products", productService.getAllProducts());
+        }
+    }
+
+    /** Logic chung cho categories page */
+    protected void setupCategoriesPage(Model model, @RequestParam(value = "keyword", required = false) String keyword) {
+        model.addAttribute("currentNavbar", "categories");
+        if (keyword != null && !keyword.isEmpty()) {
+            model.addAttribute("categories", categoryService.searchCategoriesByName(keyword));
+            model.addAttribute("keyword", keyword);
+        } else {
+            model.addAttribute("categories", categoryService.getAllCategories());
+        }
+    }
+}
