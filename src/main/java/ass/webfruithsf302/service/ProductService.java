@@ -11,4 +11,9 @@ public interface ProductService {
     public List<ProductEntity> getAllProducts();
     public List<ProductEntity> searchProductsByName(String name);
     public Long countProducts();
+    public void deleteProduct(long id);
+    public ProductEntity getProductById(long id);
+    public void updateProduct(long id, ProductEntity product);
+
+
 }

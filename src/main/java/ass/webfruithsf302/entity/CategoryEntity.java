@@ -41,9 +41,10 @@ public class CategoryEntity {
     @Size(max = 100)
     private String name;
 
-    @Column(name = "description", columnDefinition = "TEXT")
-    @Size(max = 10000)
+    @Column(name = "description", columnDefinition = "NVARCHAR(MAX)")
+    @Nationalized
     private String description;
+
 
     @Column(name = "created_at")
     private LocalDate createdAt;

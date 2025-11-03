@@ -36,10 +36,10 @@ public class ReviewEntity {
     @Max(5)
     private int rating;
 
-    @Column(name = "comment", columnDefinition = "TEXT")
+    @Column(name = "comment", columnDefinition = "NVARCHAR(MAX)")
     @Nationalized
-    @Size(max = 10000)
     private String comment;
+
 
     @Column(name = "created_at")
     private LocalDate createdAt;
