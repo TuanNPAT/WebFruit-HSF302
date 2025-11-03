@@ -30,4 +30,29 @@ public class ProductServiceImpl implements ProductService {
     public Long countProducts() {
         return productRepository.count();
     }
+
+    @Override
+    public void deleteProduct(long id) {
+        productRepository.deleteById(id);
+    }
+
+    @Override
+    public ProductEntity getProductById(long id) {
+        return productRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public void updateProduct(long id, ProductEntity product) {
+        ProductEntity productEntity = productRepository.findById(id).orElse(null);
+        if (productEntity != null) {
+            productEntity.setName(product.getName());
+            productEntity.setDescription(product.getDescription());
+            productEntity.setPrice(product.getPrice());
+            productEntity.setStock(product.getStock());
+            productEntity.setImageURL(product.getImageURL());
+            productEntity.setCategory(product.getCategory());
+            productRepository.save(productEntity);
+        }
+    }
+
 }
