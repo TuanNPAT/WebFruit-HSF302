@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
+
 </head>
 <body>
-<h1>Dashboard</h1>
+
+<!-- Sidebar -->
+<div th:replace="fragments/navbar :: sidebar"></div>
+
+<!-- Nội dung chính -->
+<div style="margin-left:240px; padding:25px;">
+    <h1>Welcome, <span th:text="${user.fullName}"></span>!</h1>
+    <p>Total Products: <span th:text="${totalProducts}"></span></p>
+    <p>Total Users: <span th:text="${totalUsers}"></span></p>
+    <p>Total Categories: <span th:text="${totalCategories}"></span></p>
+</div>
 
 </body>
 </html>

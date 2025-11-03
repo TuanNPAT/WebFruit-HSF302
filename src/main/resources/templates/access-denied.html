@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Access Denied</title>
+</head>
+<body>
+<div class="container">
+  <h1>⚠️ Access Denied</h1>
+  <p>Bạn không có quyền truy cập trang này.</p>
+  <p>Vai trò của bạn: <span th:text="${role}"></span></p>
+  <a th:href="@{/home}">Quay lại trang chủ</a>
+</div>
+</body>
+</html>
