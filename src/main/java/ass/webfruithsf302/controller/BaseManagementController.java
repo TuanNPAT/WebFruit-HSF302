@@ -1,11 +1,15 @@
 package ass.webfruithsf302.controller;
 
+import ass.webfruithsf302.entity.ProductEntity;
 import ass.webfruithsf302.entity.UserEntity;
 import ass.webfruithsf302.service.CategoryService;
 import ass.webfruithsf302.service.ProductService;
 import ass.webfruithsf302.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -36,15 +40,26 @@ public abstract class BaseManagementController {
     }
 
     /** Logic chung cho product list */
-    protected void setupProductsPage(Model model, @RequestParam(value = "keyword", required = false) String keyword) {
+    protected void setupProductsPage(Model model, String keyword, int page) {
         model.addAttribute("currentNavbar", "products");
-        if (keyword != null && !keyword.isEmpty()) {
-            model.addAttribute("products", productService.searchProductsByName(keyword));
+
+        int pageSize = 10;
+        Pageable pageable = PageRequest.of(page - 1, pageSize);
+        Page<ProductEntity> productPage;
+
+        if (keyword != null && !keyword.isEmpty() && !"null".equalsIgnoreCase(keyword)) {
+            productPage = productService.searchProductsByName(keyword, pageable);
             model.addAttribute("keyword", keyword);
         } else {
-            model.addAttribute("products", productService.getAllProducts());
+            productPage = productService.getAllProducts(pageable);
         }
+
+        model.addAttribute("products", productPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", productPage.getTotalPages());
     }
+
+
 
     /** Logic chung cho categories page */
     protected void setupCategoriesPage(Model model, @RequestParam(value = "keyword", required = false) String keyword) {

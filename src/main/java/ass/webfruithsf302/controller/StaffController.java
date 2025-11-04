@@ -23,14 +23,14 @@ public class StaffController extends BaseManagementController {
         return "management/dashboard";
     }
 
-    @GetMapping("/products")
-    public String productsPage(Model model, HttpSession session,
-                               @RequestParam(value = "keyword", required = false) String keyword) {
-        String auth = checkAuthAndSetupModel(model, session, "STAFF");
-        if (auth != null) return auth;
-        setupProductsPage(model, keyword);
-        return "management/products";
-    }
+//    @GetMapping("/products")
+//    public String productsPage(Model model, HttpSession session,
+//                               @RequestParam(value = "keyword", required = false) String keyword) {
+//        String auth = checkAuthAndSetupModel(model, session, "STAFF");
+//        if (auth != null) return auth;
+//        setupProductsPage(model, keyword);
+//        return "management/products";
+//    }
 
     @GetMapping("/categories")
     public String categoriesPage(Model model, HttpSession session,

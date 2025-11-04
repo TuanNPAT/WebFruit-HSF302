@@ -6,90 +6,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" th:href="@{/css/header.css}">
   <link rel="stylesheet" th:href="@{/css/footer.css}">
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      margin: 0;
-      background-color: #fafafa;
-    }
-
-    main {
-      padding: 40px 80px;
-    }
-
-    h1 {
-      text-align: center;
-      color: #333;
-      margin-bottom: 40px;
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-    }
-
-    .product-card {
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .product-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-    }
-
-    .product-image {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
-
-    .product-info {
-      padding: 16px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .product-name {
-      font-size: 18px;
-      font-weight: 600;
-      color: #222;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
-    .product-price {
-      font-size: 16px;
-      font-weight: bold;
-      color: #27ae60;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .add-to-cart {
-      background-color: #27ae60;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 0;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.2s;
-      width: 100%;
-    }
-
-    .add-to-cart:hover {
-      background-color: #219150;
-    }
-  </style>
+  <link rel="stylesheet" th:href="@{/css/home.css}">
 </head>
 <body>
 
@@ -114,6 +31,42 @@
       </div>
     </div>
   </div>
+
+  <!-- Pagination -->
+  <div class="pagination" th:if="${totalPages > 1}">
+    <ul class="pagination-list">
+      <li th:classappend="${currentPage == 1} ? 'disabled'">
+        <a th:if="${currentPage > 1}"
+           th:href="@{|/home?page=${currentPage - 1}|}"
+           class="pagination-link">
+          « Trước
+        </a>
+        <span th:if="${currentPage == 1}" class="pagination-disabled">
+          « Trước
+        </span>
+      </li>
+
+      <li th:each="i : ${#numbers.sequence(1, totalPages)}"
+          th:classappend="${i == currentPage} ? 'active'">
+        <a th:href="@{|/home?page=${i}|}"
+           th:text="${i}"
+           class="pagination-link">
+        </a>
+      </li>
+
+      <li th:classappend="${currentPage == totalPages} ? 'disabled'">
+        <a th:if="${currentPage < totalPages}"
+           th:href="@{|/home?page=${currentPage + 1}|}"
+           class="pagination-link">
+          Tiếp »
+        </a>
+        <span th:if="${currentPage == totalPages}" class="pagination-disabled">
+          Tiếp »
+        </span>
+      </li>
+    </ul>
+  </div>
+
 </main>
 
 <!-- Footer -->
