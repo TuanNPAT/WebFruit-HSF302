@@ -44,7 +44,7 @@
             </li>
 
             <!-- Chỉ ADMIN mới có mục Users -->
-            <li th:if="${role == 'ADMIN'}"
+            <li th:if="${role == 'admin'}"
                 th:classappend="${currentNavbar == 'users'} ? 'active'">
                 <a th:href="@{/admin/users}">
                     <i class="fa-solid fa-users-gear"></i>

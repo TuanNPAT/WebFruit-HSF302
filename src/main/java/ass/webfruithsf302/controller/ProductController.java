@@ -44,6 +44,7 @@ public class ProductController {
         }
 
         model.addAttribute("user", user);
+        model.addAttribute("role", role.toLowerCase());
         model.addAttribute("product", new ProductEntity());
         model.addAttribute("currentNavbar", "products");
         return "/products/add";
@@ -64,6 +65,7 @@ public class ProductController {
         if (product == null) {
             return "redirect:/access-denied";
         }
+        model.addAttribute("role", role.toLowerCase());
         model.addAttribute("user", user);
         model.addAttribute("product", product);
         model.addAttribute("currentNavbar", "products");
@@ -71,7 +73,7 @@ public class ProductController {
     }
 
     @GetMapping({"/admin/products/delete/{id}", "/staff/products/delete/{id}"})
-    public String deleteProduct(@PathVariable("id") Long id, HttpSession session) {
+    public String deleteProduct(@PathVariable("id") Long id, HttpSession session,Model model) {
         UserEntity user = (UserEntity) session.getAttribute("user");
         String role = (String) session.getAttribute("role");
         if (user == null) {
@@ -85,6 +87,7 @@ public class ProductController {
         if (product == null) {
             return "redirect:/access-denied";
         }
+        model.addAttribute("role", role.toLowerCase());
         productService.deleteProduct(id);
         return "redirect:/" + role.toLowerCase() + "/products";
 
@@ -103,14 +106,14 @@ public class ProductController {
             return "redirect:/access-denied";
         }
         if (bindingResult.hasErrors()) {
-            return "/admin/products/add";
+            return "/" + role.toLowerCase() + "/products/add/";
         }
         productService.addProduct(product);
         return "redirect:/" + role.toLowerCase() + "/products";
 
     }
 
-    @PostMapping("/products/edit/{id}")
+    @PostMapping({"/admin/products/edit/{id}", "/staff/products/edit/{id}"})
     public String updateProduct(@Valid @PathVariable("id") Long id,
                                 @ModelAttribute("product") ProductEntity product,HttpSession session,
                                 BindingResult bindingResult) {
@@ -124,7 +127,7 @@ public class ProductController {
             return "redirect:/access-denied";
         }
         if (bindingResult.hasErrors()) {
-            return "/admin/products/edit/" + id;
+            return "/" + role.toLowerCase() + "/products/edit/";
         }
         productService.updateProduct(id, product);
         return "redirect:/" + role.toLowerCase() + "/products";
