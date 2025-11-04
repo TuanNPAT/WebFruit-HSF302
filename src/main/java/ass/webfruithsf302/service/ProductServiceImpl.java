@@ -3,6 +3,8 @@ package ass.webfruithsf302.service;
 import ass.webfruithsf302.entity.ProductEntity;
 import ass.webfruithsf302.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,14 +19,26 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<ProductEntity> getAllProducts() {
-        return productRepository.findAll();
+    public Page<ProductEntity> getAllProducts(Pageable pageable) {
+        return productRepository.findAll(pageable);
+
     }
 
     @Override
-    public List<ProductEntity> searchProductsByName(String name) {
-        return productRepository.findAllByNameContainingIgnoreCase(name);
+    public Page<ProductEntity> searchProductsByName(String keyword, Pageable pageable) {
+        return productRepository.findByNameContainingIgnoreCase(keyword, pageable);
     }
+
+
+//    @Override
+//    public List<ProductEntity> getAllProducts() {
+//        return productRepository.findAll();
+//    }
+//
+//    @Override
+//    public List<ProductEntity> searchProductsByName(String name) {
+//        return productRepository.findAllByNameContainingIgnoreCase(name);
+//    }
 
     @Override
     public Long countProducts() {

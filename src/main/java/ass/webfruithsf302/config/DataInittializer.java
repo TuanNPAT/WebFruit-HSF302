@@ -234,6 +234,128 @@ public class DataInittializer implements CommandLineRunner {
         product10.setCategory(category1);
         productService.addProduct(product10);
 
+        // ========== THÊM 12 PRODUCTS MỚI ==========
+
+// Product 11 - Thanh long ruột đỏ
+        ProductEntity product11 = new ProductEntity();
+        product11.setName("Thanh long ruột đỏ");
+        product11.setDescription("Thanh long ruột đỏ Bình Thuận ngọt thanh, nhiều dinh dưỡng");
+        product11.setPrice(new BigDecimal("45000"));
+        product11.setStock(65);
+        product11.setImageURL("https://cdn.tgdd.vn/2021/08/content/thanh-long-ruot-do-800x450.jpg");
+        product11.setCategory(category1);
+        productService.addProduct(product11);
+
+// Product 12 - Dâu tây Đà Lạt
+        ProductEntity product12 = new ProductEntity();
+        product12.setName("Dâu tây Đà Lạt");
+        product12.setDescription("Dâu tây Đà Lạt tươi ngon, thơm ngọt tự nhiên");
+        product12.setPrice(new BigDecimal("120000"));
+        product12.setStock(25);
+        product12.setImageURL("https://cdn.tgdd.vn/Files/2022/01/07/1408973/dau-tay-da-lat-gia-bao-nhieu-tien-1kg-mua-o-dau-ngon-202201071547318287.jpg");
+        product12.setCategory(category3);
+        productService.addProduct(product12);
+
+// Product 13 - Cherry Chile
+        ProductEntity product13 = new ProductEntity();
+        product13.setName("Cherry Chile");
+        product13.setDescription("Cherry Chile đỏ tươi, giòn ngọt, nhập khẩu trực tiếp");
+        product13.setPrice(new BigDecimal("350000"));
+        product13.setStock(20);
+        product13.setImageURL("https://bizweb.dktcdn.net/100/415/010/products/cherry-chile-1.jpg?v=1669096427277");
+        product13.setCategory(category2);
+        productService.addProduct(product13);
+
+// Product 14 - Vải thiều Thanh Hà
+        ProductEntity product14 = new ProductEntity();
+        product14.setName("Vải thiều Thanh Hà");
+        product14.setDescription("Vải thiều Thanh Hà Hải Dương ngọt lịm, cùi dày");
+        product14.setPrice(new BigDecimal("75000"));
+        product14.setStock(55);
+        product14.setImageURL("https://cdn.tgdd.vn/Files/2022/05/27/1434261/vai-thieu-thanh-ha-dac-san-noi-tieng-hai-duong-202205271547077407.jpg");
+        product14.setCategory(category3);
+        productService.addProduct(product14);
+
+// Product 15 - Kiwi vàng New Zealand
+        ProductEntity product15 = new ProductEntity();
+        product15.setName("Kiwi vàng New Zealand");
+        product15.setDescription("Kiwi vàng New Zealand ngọt thanh, nhiều vitamin C");
+        product15.setPrice(new BigDecimal("95000"));
+        product15.setStock(30);
+        product15.setImageURL("https://bizweb.dktcdn.net/100/415/010/products/kiwi-vang-new-zealand-1.jpg?v=1669096427277");
+        product15.setCategory(category2);
+        productService.addProduct(product15);
+
+// Product 16 - Nhãn lồng Hưng Yên
+        ProductEntity product16 = new ProductEntity();
+        product16.setName("Nhãn lồng Hưng Yên");
+        product16.setDescription("Nhãn lồng Hưng Yên cùi dày, ngọt đậm đà");
+        product16.setPrice(new BigDecimal("55000"));
+        product16.setStock(80);
+        product16.setImageURL("https://cdn.tgdd.vn/Files/2021/07/16/1367620/nhan-long-hung-yen-dac-san-dat-thanh-202107161525583337.jpg");
+        product16.setCategory(category3);
+        productService.addProduct(product16);
+
+// Product 17 - Lê Hàn Quốc
+        ProductEntity product17 = new ProductEntity();
+        product17.setName("Lê Hàn Quốc");
+        product17.setDescription("Lê Hàn Quốc giòn ngọt, nhiều nước, vỏ mỏng");
+        product17.setPrice(new BigDecimal("110000"));
+        product17.setStock(40);
+        product17.setImageURL("https://bizweb.dktcdn.net/100/415/010/products/le-han-quoc-1.jpg?v=1669096427277");
+        product17.setCategory(category2);
+        productService.addProduct(product17);
+
+// Product 18 - Dứa (Thơm) Queen
+        ProductEntity product18 = new ProductEntity();
+        product18.setName("Dứa Queen");
+        product18.setDescription("Dứa Queen giòn ngọt, thơm lừng, ít xơ");
+        product18.setPrice(new BigDecimal("30000"));
+        product18.setStock(75);
+        product18.setImageURL("https://cdn.tgdd.vn/2021/04/content/dua-queen-800x450.jpg");
+        product18.setCategory(category1);
+        productService.addProduct(product18);
+
+// Product 19 - Mận hậu Sơn La
+        ProductEntity product19 = new ProductEntity();
+        product19.setName("Mận hậu Sơn La");
+        product19.setDescription("Mận hậu Sơn La chua ngọt, giòn tan");
+        product19.setPrice(new BigDecimal("65000"));
+        product19.setStock(45);
+        product19.setImageURL("https://cdn.tgdd.vn/Files/2021/05/25/1352223/man-hau-son-la-dac-san-tay-bac-202105251551198664.jpg");
+        product19.setCategory(category3);
+        productService.addProduct(product19);
+
+// Product 20 - Việt quất Mỹ
+        ProductEntity product20 = new ProductEntity();
+        product20.setName("Việt quất Mỹ");
+        product20.setDescription("Việt quất Mỹ tươi ngon, giàu chất chống oxy hóa");
+        product20.setPrice(new BigDecimal("220000"));
+        product20.setStock(15);
+        product20.setImageURL("https://bizweb.dktcdn.net/100/415/010/products/viet-quat-my-1.jpg?v=1669096427277");
+        product20.setCategory(category2);
+        productService.addProduct(product20);
+
+// Product 21 - Chanh dây vàng
+        ProductEntity product21 = new ProductEntity();
+        product21.setName("Chanh dây vàng");
+        product21.setDescription("Chanh dây vàng thơm ngon, vị chua ngọt thanh");
+        product21.setPrice(new BigDecimal("40000"));
+        product21.setStock(60);
+        product21.setImageURL("https://cdn.tgdd.vn/2021/08/content/chanh-day-vang-800x450.jpg");
+        product21.setCategory(category1);
+        productService.addProduct(product21);
+
+// Product 22 - Bơ sáp Đắk Lắk
+        ProductEntity product22 = new ProductEntity();
+        product22.setName("Bơ sáp Đắk Lắk");
+        product22.setDescription("Bơ sáp Đắk Lắk dẻo béo, nhiều dinh dưỡng");
+        product22.setPrice(new BigDecimal("58000"));
+        product22.setStock(35);
+        product22.setImageURL("https://cdn.tgdd.vn/Files/2021/07/16/1367620/bo-sap-dak-lak-202107161525583337.jpg");
+        product22.setCategory(category1);
+        productService.addProduct(product22);
+
         // ========== TẠO ORDERS & ORDER ITEMS ==========
 
         // Order 1 - Khách hàng 1 - Đã hoàn thành

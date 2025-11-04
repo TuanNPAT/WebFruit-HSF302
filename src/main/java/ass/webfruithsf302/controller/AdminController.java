@@ -25,13 +25,18 @@ public class AdminController extends BaseManagementController {
     }
 
     @GetMapping("/products")
-    public String productsPage(Model model, HttpSession session,
-                               @RequestParam(value = "keyword", required = false) String keyword) {
+    public String productsPage(Model model,
+                               HttpSession session,
+                               @RequestParam(value = "keyword", required = false) String keyword,
+                               @RequestParam(value = "page", defaultValue = "1") int page) {
         String auth = checkAuthAndSetupModel(model, session, "ADMIN");
         if (auth != null) return auth;
-        setupProductsPage(model, keyword);
+
+        setupProductsPage(model, keyword, page);
         return "management/products";
     }
+
+
 
     @GetMapping("/categories")
     public String categoriesPage(Model model, HttpSession session,

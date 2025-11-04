@@ -125,6 +125,29 @@
         </tr>
         </tbody>
     </table>
+    <!-- Pagination -->
+    <div class="pagination" th:if="${totalPages > 1}">
+        <ul>
+            <li th:classappend="${currentPage == 1} ? 'disabled'">
+                <a th:href="@{|/admin/products?page=${currentPage - 1}&keyword=${keyword}|}"
+                   th:if="${currentPage > 1}">« Trước</a>
+                <span th:if="${currentPage == 1}">« Trước</span>
+            </li>
+
+            <li th:each="i : ${#numbers.sequence(1, totalPages)}"
+                th:classappend="${i == currentPage} ? 'active'">
+                <a th:href="@{|/admin/products?page=${i}&keyword=${keyword}|}"
+                   th:text="${i}"></a>
+            </li>
+
+            <li th:classappend="${currentPage == totalPages} ? 'disabled'">
+                <a th:href="@{|/admin/products?page=${currentPage + 1}&keyword=${keyword}|}"
+                   th:if="${currentPage < totalPages}">Tiếp »</a>
+                <span th:if="${currentPage == totalPages}">Tiếp »</span>
+            </li>
+        </ul>
+    </div>
+
 </div>
 
 </body>
