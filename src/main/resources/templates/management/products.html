@@ -4,44 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/management/products.css}">
     <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
-
     <title>Quản lý sản phẩm</title>
-    <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: left;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-        img {
-            max-width: 100px;
-            max-height: 100px;
-            object-fit: cover;
-        }
-        .description-cell {
-            max-width: 200px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-    </style>
 </head>
 <body>
 <!-- Include Vertical Navbar -->
 <div th:replace="~{fragments/navbar :: sidebar}"></div>
 <div style="margin-left:240px; padding:25px;">
-    <h1>Quản lý sản phẩm</h1>
-    <a th:href="@{|/${role}/products/add|}" class="btn btn-primary">Thêm sản phẩm mới</a>
 
-    <table>
+    <!-- Header với tiêu đề và nút thêm sản phẩm -->
+    <div class="header-actions">
+        <h1>Quản lý sản phẩm</h1>
+        <a th:href="@{|/${role}/products/add|}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Thêm sản phẩm mới
+        </a>
+    </div>
+
+    <!-- Form tìm kiếm -->
+    <div class="search-container">
+        <form th:action="@{|/${role}/products|}" method="get" class="search-form">
+            <input type="text"
+                   name="keyword"
+                   th:value="${keyword}"
+                   placeholder="Tìm kiếm sản phẩm..."
+                   class="search-input">
+            <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i> Tìm kiếm
+            </button>
+        </form>
+
+        <!-- Nút xóa tìm kiếm (chỉ hiện khi có keyword) -->
+        <a th:if="${keyword}"
+           th:href="@{|/${role}/products|}"
+           class="clear-btn">
+            <i class="fas fa-times"></i> Xóa tìm kiếm
+        </a>
+    </div>
+
+    <!-- Thông báo kết quả tìm kiếm -->
+    <div th:if="${keyword}" class="search-info">
+        <i class="fas fa-info-circle"></i>
+        Kết quả tìm kiếm cho: "<span th:text="${keyword}"></span>"
+        - Tìm thấy <span th:text="${#lists.size(products)}"></span> sản phẩm
+    </div>
+
+    <!-- Bảng sản phẩm -->
+    <table class="product-table">
         <thead>
         <tr>
             <th>ID</th>
@@ -58,24 +67,60 @@
         </thead>
 
         <tbody>
-        <tr th:each="product : ${products}">
+        <!-- Hiển thị khi có sản phẩm -->
+        <tr th:each="product : ${products}" th:if="${not #lists.isEmpty(products)}">
             <td th:text="${product.id}"></td>
             <td th:text="${product.name}"></td>
             <td class="description-cell" th:text="${product.description}"></td>
-            <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 2, 'POINT')}"></td>
-            <td th:text="${product.stock}"></td>
+            <td class="price-cell" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 2, 'POINT')} + ' VNĐ'"></td>
+            <td th:classappend="${product.stock < 10} ? 'stock-low' : 'stock-ok'"
+                th:text="${product.stock}"></td>
             <td>
-                <img th:if="${product.imageURL}" th:src="${product.imageURL}" alt="Product image">
+                <img th:if="${product.imageURL}"
+                     th:src="${product.imageURL}"
+                     alt="Product image"
+                     class="product-image">
                 <span th:unless="${product.imageURL}">Không có ảnh</span>
             </td>
             <td th:text="${#temporals.format(product.createdAt, 'dd/MM/yyyy')}"></td>
             <td th:text="${#temporals.format(product.updatedAt, 'dd/MM/yyyy')}"></td>
             <td th:text="${product.category?.name != null ? product.category.name : 'N/A'}"></td>
 
-            <td >
-                <a th:href="@{|/${role}/products/edit/${product.id}|}">Sửa</a> |
+            <td>
+                <a th:href="@{|/${role}/products/edit/${product.id}|}"
+                   class="action-link action-edit">
+                    <i class="fas fa-edit"></i> Sửa
+                </a>
+                <span style="color: #ddd;">|</span>
                 <a th:href="@{|/${role}/products/delete/${product.id}|}"
-                   onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')">Xóa</a>
+                   onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')"
+                   class="action-link action-delete">
+                    <i class="fas fa-trash"></i> Xóa
+                </a>
+            </td>
+        </tr>
+
+        <!-- Hiển thị khi không có sản phẩm -->
+        <tr th:if="${#lists.isEmpty(products)}">
+            <td colspan="10" class="no-results">
+                <div th:if="${keyword}">
+                    <i class="fas fa-search"></i>
+                    <br>
+                    <h3>Không tìm thấy sản phẩm</h3>
+                    Không tìm thấy sản phẩm nào phù hợp với "<span th:text="${keyword}"></span>"
+                    <br>
+                    <a th:href="@{|/${role}/products|}" class="clear-btn" style="margin-top: 16px;">
+                        <i class="fas fa-list"></i> Xem tất cả sản phẩm
+                    </a>
+                </div>
+                <div th:unless="${keyword}" class="empty-state">
+                    <i class="fas fa-box-open"></i>
+                    <h3>Chưa có sản phẩm nào</h3>
+                    <p>Hãy thêm sản phẩm đầu tiên để bắt đầu quản lý</p>
+                    <a th:href="@{|/${role}/products/add|}" class="btn btn-primary" style="margin-top: 16px;">
+                        <i class="fas fa-plus"></i> Thêm sản phẩm đầu tiên
+                    </a>
+                </div>
             </td>
         </tr>
         </tbody>
