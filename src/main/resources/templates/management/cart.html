@@ -168,7 +168,9 @@
                 </thead>
                 <tbody>
                 <tr th:each="item : ${cart.items}">
-                    <td><input type="checkbox" name="selectedItems" th:value="${item.id}"></td>
+                    <td><label>
+                        <input type="checkbox" name="selectedItems" th:value="${item.id}">
+                    </label></td>
                     <td><img th:src="${item.product.imageURL}" alt="Ảnh sản phẩm"></td>
                     <td th:text="${item.product.name}"></td>
                     <td th:text="${#numbers.formatDecimal(item.unitPrice, 0, 'COMMA', 0, 'POINT')} + '₫'"></td>
@@ -194,7 +196,7 @@
                     Tổng sản phẩm: <span th:text="${#lists.size(cart.items)}"></span>
                 </div>
                 <div class="cart-actions">
-                    <a th:href="@{/}" class="btn btn-back"><i class="fa-solid fa-arrow-left"></i> Trang chủ</a>
+                    <a th:href="@{/home}" class="btn btn-back"><i class="fa-solid fa-arrow-left"></i> Trang chủ</a>
                     <button type="submit" class="btn btn-checkout"><i class="fa-solid fa-credit-card"></i> Thanh toán</button>
                 </div>
             </div>
@@ -207,13 +209,11 @@
 
 <script>
     function increaseQuantity(id) {
-        // TODO: Gọi AJAX hoặc redirect tới /cart/update/{id}?action=inc
-        alert("Tăng số lượng item " + id);
+
     }
 
     function decreaseQuantity(id) {
-        // TODO: Gọi AJAX hoặc redirect tới /cart/update/{id}?action=dec
-        alert("Giảm số lượng item " + id);
+
     }
 </script>
 

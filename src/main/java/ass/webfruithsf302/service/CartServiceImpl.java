@@ -14,4 +14,9 @@ public class CartServiceImpl implements CartService {
     public void addCart(CartEntity cartEntity) {
         cartRepository.save(cartEntity);
     }
+
+    @Override
+    public CartEntity getCartByUserID(Long userID) {
+        return cartRepository.findByUserId(userID);
+    }
 }

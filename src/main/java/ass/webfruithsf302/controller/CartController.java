@@ -1,7 +1,10 @@
 package ass.webfruithsf302.controller;
 
+import ass.webfruithsf302.entity.CartEntity;
 import ass.webfruithsf302.entity.UserEntity;
+import ass.webfruithsf302.service.CartService;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,6 +16,9 @@ import java.util.List;
 
 @Controller
 public class CartController extends BaseManagementController {
+    @Autowired
+    private CartService cartService;
+
     @GetMapping("/cart")
     public String cartPage(Model model, HttpSession session){
 
@@ -21,6 +27,9 @@ public class CartController extends BaseManagementController {
 
         UserEntity user = (UserEntity) session.getAttribute("user");
 
+        CartEntity cart = cartService.getCartByUserID(user.getUserID());
+        model.addAttribute("cart", cart);
+        model.addAttribute("currentNavbar", "cart");
 
         return "management/cart";
     }
