@@ -1,0 +1,43 @@
+package ass.webfruithsf302.controller;
+
+import ass.webfruithsf302.entity.UserEntity;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
+
+@Controller
+public class CartController extends BaseManagementController {
+    @GetMapping("/cart")
+    public String cartPage(Model model, HttpSession session){
+
+        String auth = checkLogin(model, session);
+        if (auth != null) return auth;
+
+        UserEntity user = (UserEntity) session.getAttribute("user");
+
+
+        return "management/cart";
+    }
+
+    @PostMapping("/cart/remove/{id}")
+    public String removeFromCart(@PathVariable Long id, HttpSession session) {
+        return "management/cart";
+    }
+
+    @PostMapping("/cart/checkout")
+    public String checkout(@RequestParam List<Long> selectedItems, HttpSession session) {
+        return "management/cart";
+    }
+
+    @GetMapping("/cart/update/{id}")
+    public String updateQuantity(@PathVariable Long id, @RequestParam String action, HttpSession session) {
+        return "management/cart";
+    }
+
+}

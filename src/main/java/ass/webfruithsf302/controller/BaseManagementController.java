@@ -35,6 +35,17 @@ public abstract class BaseManagementController {
         return null;
     }
 
+    /** Kiểm tra đã login chưa */
+    protected String checkLogin(Model model, HttpSession session) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
+
+        if (user == null) {
+            return "redirect:/login";
+        }
+        model.addAttribute("user", user);
+        return null;
+    }
+
     /** Logic chung cho product list */
     protected void setupProductsPage(Model model, @RequestParam(value = "keyword", required = false) String keyword) {
         model.addAttribute("currentNavbar", "products");
