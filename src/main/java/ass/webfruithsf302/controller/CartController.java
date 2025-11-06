@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Controller
@@ -28,8 +29,10 @@ public class CartController extends BaseManagementController {
         UserEntity user = (UserEntity) session.getAttribute("user");
 
         CartEntity cart = cartService.getCartByUserID(user.getUserID());
+        BigDecimal totalPrice = cartService.calculateTotalPrice(cart);
         model.addAttribute("cart", cart);
         model.addAttribute("currentNavbar", "cart");
+        model.addAttribute("totalPrice", totalPrice);
 
         return "management/cart";
     }
