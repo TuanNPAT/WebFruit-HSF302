@@ -10,4 +10,5 @@ public interface CartService {
     public void addCart(CartEntity cartEntity);
     public CartEntity getCartByUserID(Long userID);
     public BigDecimal calculateTotalPrice(CartEntity cart);
+    public void updateItemQuantity(long itemId, String action);
 }
