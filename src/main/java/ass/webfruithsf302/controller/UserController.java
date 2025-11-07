@@ -46,7 +46,7 @@ public class UserController {
     @PostMapping("/admin/users/add")
     public String saveUser(@Valid @ModelAttribute("user") UserEntity newUser,
                            BindingResult bindingResult,
-                           HttpSession session) {
+                           HttpSession session, Model model) {
         UserEntity currentUser = (UserEntity) session.getAttribute("user");
         String role = (String) session.getAttribute("role");
         if (currentUser == null) {
@@ -59,6 +59,7 @@ public class UserController {
         if (bindingResult.hasErrors()) {
             return "/" + role.toLowerCase() + "/users/add/";
         }
+        model.addAttribute("currentNavbar", "profile");
         userService.addUser(newUser);
         return "redirect:/" + role.toLowerCase() + "/users";
 
@@ -86,36 +87,71 @@ public class UserController {
         model.addAttribute("user", user);
         model.addAttribute("roles", roleService.getAllRoles());
         model.addAttribute("currentNavbar", "users");
+        model.addAttribute("isProfileEdit", false);
         return "/users/edit";
     }
 
-    @PostMapping("/admin/users/edit/{id}")
-    public String updateUser(@PathVariable("id") Long id,
-                             @ModelAttribute("user") UserEntity updatedUser,
-                             @RequestParam(required = false) String newPassword,
-                             BindingResult bindingResult,
-                             HttpSession session,
-                             Model model) {
+    @GetMapping({"/admin/profile/edit", "/staff/profile/edit"})
+    public String editProfile(HttpSession session, Model model) {
+        UserEntity currentUser = (UserEntity) session.getAttribute("user");
+        String role = (String) session.getAttribute("role");
+
+        if (currentUser == null) return "redirect:/login";
+
+        // Đưa user hiện tại lên form edit
+        model.addAttribute("user", currentUser);
+        model.addAttribute("currentNavbar", "profile");
+        model.addAttribute("role", role.toLowerCase());
+        model.addAttribute("isProfileEdit", true);
+
+        return "/users/edit";
+    }
+
+
+    @PostMapping({"/admin/users/edit/{id}", "/admin/profile/edit", "/staff/profile/edit"})
+    public String updateUser(
+            @PathVariable(value = "id", required = false) Long id,
+            @ModelAttribute("user") UserEntity updatedUser,
+            @RequestParam(required = false) String newPassword,
+            BindingResult bindingResult,
+            HttpSession session,
+            Model model) {
 
         UserEntity currentUser = (UserEntity) session.getAttribute("user");
         String role = (String) session.getAttribute("role");
 
         if (currentUser == null) return "redirect:/login";
-        if (!"ADMIN".equalsIgnoreCase(role)) return "redirect:/access-denied";
+
+        // ✅ Nếu là profile page (tức không có {id})
+        boolean isProfileEdit = (id == null);
+
+        // ⚙️ Xác định userId cần cập nhật
+        Long userIdToUpdate = isProfileEdit ? currentUser.getUserID() : id;
+
+        // ❌ Staff không được chỉnh người khác
+        if (!"ADMIN".equalsIgnoreCase(role) && !isProfileEdit) {
+            return "redirect:/access-denied";
+        }
 
         if (bindingResult.hasErrors()) {
             System.out.println("hasErrors = " + bindingResult.hasErrors());
             bindingResult.getAllErrors().forEach(e -> System.out.println(e.toString()));
-            model.addAttribute("roles", roleService.getAllRoles());
             model.addAttribute("role", role.toLowerCase());
-            model.addAttribute("currentUser", currentUser);  // ⚠️ bổ sung
-            return "/users/edit"; // forward lại view
+            model.addAttribute("currentUser", currentUser);
+            if (!isProfileEdit) model.addAttribute("roles", roleService.getAllRoles());
+            return "/users/edit"; // Trả lại form
         }
 
-        userService.updateUser(id, updatedUser, newPassword);
+        // ✅ Gọi service update
+        userService.updateUser(userIdToUpdate, updatedUser, newPassword);
 
-        // redirect tuyệt đối, không dựa vào role
-        return "redirect:/admin/users?success=User+updated+successfully";
+        // ✅ Redirect phù hợp
+        if (isProfileEdit) {
+            return "redirect:/" + role.toLowerCase() + "/profile?success=Thông+tinn+cá+nhân+đã+được+cập+nhật";
+        } else {
+
+            return "redirect:/admin/users?success=User+updated+successfully";
+        }
     }
 
 }
