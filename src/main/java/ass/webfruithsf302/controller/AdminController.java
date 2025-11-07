@@ -81,6 +81,7 @@ public class AdminController extends BaseManagementController {
         String auth = checkAuthAndSetupModel(model, session, "ADMIN");
         if (auth != null) return auth;
         model.addAttribute("currentNavbar", "profile");
+        model.addAttribute("isProfileEdit", true);
         return "management/profile";
     }
 }
