@@ -1,8 +1,10 @@
 package ass.webfruithsf302.controller;
 
+import ass.webfruithsf302.entity.CartEntity;
 import ass.webfruithsf302.entity.CategoryEntity;
 import ass.webfruithsf302.entity.ProductEntity;
 import ass.webfruithsf302.entity.UserEntity;
+import ass.webfruithsf302.service.CartService;
 import ass.webfruithsf302.service.CategoryService;
 import ass.webfruithsf302.service.ProductService;
 import jakarta.servlet.http.HttpSession;
@@ -27,6 +29,9 @@ public class HomeController {
     @Autowired
     private ProductService productService;
 
+    @Autowired
+    private CartService cartService;
+
     @ModelAttribute("categories")
     public List<CategoryEntity> getCategories() {
         return categoryService.getAllCategories();
@@ -44,8 +49,14 @@ public class HomeController {
         model.addAttribute("products", productPage.getContent());
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", productPage.getTotalPages());
+        CartEntity cart = user != null ? cartService.getCartByUserID(user.getUserID()) : null;
         model.addAttribute("user", user);
+        session.setAttribute("cartCount", cart != null ? cart.getItems().size() : 0);
         return "home";
     }
 
+    @GetMapping("/")
+    public String index() {
+        return "redirect:/home";
+    }
 }

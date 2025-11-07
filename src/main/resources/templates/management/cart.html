@@ -174,9 +174,9 @@
                     <td th:text="${#numbers.formatDecimal(item.unitPrice, 0, 'COMMA', 0, 'POINT')} + '₫'"></td>
                     <td>
                         <div class="quantity-control">
-                            <button type="button" th:onclick="'decreaseQuantity(' + ${item.id} + ')'">-</button>
+                            <button type="button" th:onclick="'updateQuantity(' + ${item.id} + ', \'dec\')'">-</button>
                             <span th:text="${item.quantity}"></span>
-                            <button type="button" th:onclick="'increaseQuantity(' + ${item.id} + ')'">+</button>
+                            <button type="button" th:onclick="'updateQuantity(' + ${item.id} + ', \'inc\')'">+</button>
                         </div>
                     </td>
                     <td th:text="${#numbers.formatDecimal(item.unitPrice * item.quantity, 0, 'COMMA', 0, 'POINT')} + '₫'"></td>
@@ -191,10 +191,12 @@
 
             <div class="cart-summary">
                 <div class="total-info">
-                    Tổng sản phẩm: <span th:text="${#lists.size(cart.items)}"></span>
+                    Tổng sản phẩm: <span th:text="${#lists.size(cart.items)}"></span><br>
+                    Tổng tiền: <span style="color: #47a44b ; font-size: 22px; font-weight: 700;"
+                        th:text="${#numbers.formatDecimal(totalPrice, 0, 'COMMA', 0, 'POINT')} + '₫'"></span>
                 </div>
                 <div class="cart-actions">
-                    <a th:href="@{/}" class="btn btn-back"><i class="fa-solid fa-arrow-left"></i> Trang chủ</a>
+                    <a th:href="@{/home}" class="btn btn-back"><i class="fa-solid fa-arrow-left"></i> Trang chủ</a>
                     <button type="submit" class="btn btn-checkout"><i class="fa-solid fa-credit-card"></i> Thanh toán</button>
                 </div>
             </div>
@@ -205,17 +207,23 @@
 <!-- Footer -->
 <div th:replace="fragments/footer :: footer"></div>
 
-<script>
-    function increaseQuantity(id) {
-        // TODO: Gọi AJAX hoặc redirect tới /cart/update/{id}?action=inc
-        alert("Tăng số lượng item " + id);
-    }
-
-    function decreaseQuantity(id) {
-        // TODO: Gọi AJAX hoặc redirect tới /cart/update/{id}?action=dec
-        alert("Giảm số lượng item " + id);
-    }
-</script>
+<!--<script>-->
+<!--    async function updateQuantity(id, action) {-->
+<!--        try {-->
+<!--            const response = await fetch(`/cart/update/${id}?action=${action}`, {-->
+<!--                method: 'POST'-->
+<!--            });-->
+<!--            if (response.ok) {-->
+<!--                location.reload();-->
+<!--            } else {-->
+<!--                alert("Lỗi khi cập nhật số lượng");-->
+<!--            }-->
+<!--        } catch (e) {-->
+<!--            console.error(e);-->
+<!--            alert("Không thể kết nối server");-->
+<!--        }-->
+<!--    }-->
+<!--</script>-->
 
 </body>
 </html>
