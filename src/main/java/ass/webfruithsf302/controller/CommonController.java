@@ -15,6 +15,6 @@ public class CommonController {
         if (user != null) {
             model.addAttribute("user", user);
         }
-        return "common/access-denied";
+        return "access-denied";
     }
 }

@@ -1,7 +1,11 @@
 package ass.webfruithsf302.controller;
 
 
+import ass.webfruithsf302.entity.UserEntity;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,6 +28,15 @@ public class AdminController extends BaseManagementController {
         return "management/dashboard";
     }
 
+    @GetMapping("/categories")
+    public String categoriesPage(Model model, HttpSession session,
+                                 @RequestParam(value = "keyword", required = false) String keyword) {
+        String auth = checkAuthAndSetupModel(model, session, "ADMIN");
+        if (auth != null) return auth;
+        setupCategoriesPage(model, keyword);
+        return "management/categories";
+    }
+
     @GetMapping("/products")
     public String productsPage(Model model,
                                HttpSession session,
@@ -36,30 +49,30 @@ public class AdminController extends BaseManagementController {
         return "management/products";
     }
 
-
-
-    @GetMapping("/categories")
-    public String categoriesPage(Model model, HttpSession session,
-                                 @RequestParam(value = "keyword", required = false) String keyword) {
-        String auth = checkAuthAndSetupModel(model, session, "ADMIN");
-        if (auth != null) return auth;
-        setupCategoriesPage(model, keyword);
-        return "management/categories";
-    }
-
     @GetMapping("/users")
-    public String usersPage(Model model, HttpSession session,
-                            @RequestParam(value = "keyword", required = false) String keyword) {
+    public String usersPage(Model model,
+                            HttpSession session,
+                            @RequestParam(value = "keyword", required = false) String keyword,
+                            @RequestParam(value = "page", defaultValue = "1") int page) {
         String auth = checkAuthAndSetupModel(model, session, "ADMIN");
         if (auth != null) return auth;
+
+        int pageSize = 10;
+        Pageable pageable = PageRequest.of(page - 1, pageSize);
+        Page<UserEntity> userEntityPage;
 
         model.addAttribute("currentNavbar", "users");
-        if (keyword != null && !keyword.isEmpty()) {
-            model.addAttribute("users", userService.searchUsersByNameOrPhone(keyword));
+        if (keyword != null && !keyword.isEmpty()&& !"null".equalsIgnoreCase(keyword)) {
+            userEntityPage = userService.searchUsersByNameOrPhone(keyword, pageable);
             model.addAttribute("keyword", keyword);
         } else {
-            model.addAttribute("users", userService.getAllUsers());
+            userEntityPage = userService.getAllUsers(pageable);
         }
+        model.addAttribute("currentNavbar", "users");
+        model.addAttribute("users", userEntityPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", userEntityPage.getTotalPages());
+
         return "management/users";
     }
 
