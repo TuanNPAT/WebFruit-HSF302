@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Thêm người dùng</title>
+  <link rel="stylesheet" th:href="@{/css/navbar.css}">
+  <link rel="stylesheet" th:href="@{/css/management/management-form.css}">
+  <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div th:replace="fragments/navbar :: sidebar"></div>
+
+<!-- Nội dung chính -->
+<div style="margin-left:240px; padding:25px;">
+  <div class="form-header">
+    <h1>Thêm người dùng mới</h1>
+    <a th:href="@{'/' + ${role} + '/users'}" class="btn btn-secondary">
+      <i class="fas fa-arrow-left"></i> Quay lại
+    </a>
+  </div>
+
+  <div class="form-container">
+    <form th:action="@{'/' + ${role} + '/users/add'}" th:object="${user}" method="post" id="userForm">
+
+      <!-- Họ tên -->
+      <div class="form-group">
+        <label for="fullName" class="form-label required">Họ và tên</label>
+        <input type="text" id="fullName" th:field="*{fullName}" class="form-control"
+               placeholder="Nhập họ và tên đầy đủ" required>
+      </div>
+
+      <!-- Hàng ngang: Email và Số điện thoại -->
+      <div class="form-row">
+        <div class="form-col">
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" th:field="*{email}" class="form-control"
+                   placeholder="user@example.com">
+          </div>
+        </div>
+        <div class="form-col">
+          <div class="form-group">
+            <label for="phone" class="form-label required">Số điện thoại</label>
+            <input type="text" id="phone" th:field="*{phone}" class="form-control"
+                   placeholder="Nhập số điện thoại" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hàng ngang: Mật khẩu và Vai trò -->
+      <div class="form-row">
+        <div class="form-col">
+          <div class="form-group">
+            <label for="password" class="form-label required">Mật khẩu</label>
+            <input type="password" id="password" th:field="*{password}" class="form-control"
+                   placeholder="Nhập mật khẩu" required>
+          </div>
+        </div>
+        <div class="form-col">
+          <div class="form-group">
+            <label for="role" class="form-label required">Vai trò</label>
+            <select id="role" th:field="*{role.roleID}" class="form-control" required>
+              <option value="">Chọn vai trò</option>
+              <option th:each="role : ${roles}"
+                      th:value="${role.roleID}"
+                      th:text="${role.roleName}">
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Địa chỉ -->
+      <div class="form-group">
+        <label for="address" class="form-label">Địa chỉ</label>
+        <textarea id="address" th:field="*{address}" class="form-control"
+                  placeholder="Nhập địa chỉ đầy đủ"></textarea>
+      </div>
+
+      <!-- Nút submit -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Thêm người dùng
+        </button>
+        <a th:href="@{'/' + ${role} + '/users'}" class="btn btn-secondary">
+          <i class="fas fa-times"></i> Hủy bỏ
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

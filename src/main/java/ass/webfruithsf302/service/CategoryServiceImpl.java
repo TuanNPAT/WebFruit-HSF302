@@ -31,4 +31,24 @@ public class CategoryServiceImpl implements CategoryService {
     public Long countCategories() {
         return categoryRepository.count();
     }
+
+    @Override
+    public CategoryEntity getCategoryById(Long id) {
+        return categoryRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public void deleteCategory(CategoryEntity categoryEntity) {
+        categoryRepository.delete(categoryEntity);
+    }
+
+    @Override
+    public void updateCategory(Long id, CategoryEntity categoryEntity) {
+        CategoryEntity categoryEntity1 = categoryRepository.findById(id).orElse(null);
+        if (categoryEntity1 != null) {
+            categoryEntity1.setName(categoryEntity.getName());
+            categoryEntity1.setDescription(categoryEntity.getDescription());
+            categoryRepository.save(categoryEntity1);
+        }
+    }
 }

@@ -133,6 +133,228 @@ public class DataInittializer implements CommandLineRunner {
         user6.setRole(role3);
         userService.addUser(user6);
 
+        // ========== THÊM 20 USERS MỚI ==========
+
+// Customer 5
+        UserEntity user7 = new UserEntity();
+        user7.setFullName("Vũ Thanh Hà");
+        user7.setEmail("ha.vu@gmail.com");
+        user7.setPassword("ha123");
+        user7.setPhone("0907890123");
+        user7.setAddress("222 Nguyễn Trãi, Quận 5, TP.HCM");
+        user7.setRole(role3);
+        userService.addUser(user7);
+
+// Customer 6
+        UserEntity user8 = new UserEntity();
+        user8.setFullName("Ngô Quang Minh");
+        user8.setEmail("minh.ngo@gmail.com");
+        user8.setPassword("minh123");
+        user8.setPhone("0908901234");
+        user8.setAddress("333 Lý Tự Trọng, Quận 1, TP.HCM");
+        user8.setRole(role3);
+        userService.addUser(user8);
+
+// Customer 7
+        UserEntity user9 = new UserEntity();
+        user9.setFullName("Trần Thị Kim Anh");
+        user9.setEmail("kimanh.tran@gmail.com");
+        user9.setPassword("kimanh123");
+        user9.setPhone("0909012345");
+        user9.setAddress("444 Cách Mạng Tháng 8, Quận 10, TP.HCM");
+        user9.setRole(role3);
+        userService.addUser(user9);
+
+// Customer 8
+        UserEntity user10 = new UserEntity();
+        user10.setFullName("Lý Văn Hùng");
+        user10.setEmail("hung.ly@gmail.com");
+        user10.setPassword("hung123");
+        user10.setPhone("0910123456");
+        user10.setAddress("555 Phạm Ngũ Lão, Quận Gò Vấp, TP.HCM");
+        user10.setRole(role3);
+        userService.addUser(user10);
+
+// Customer 9
+        UserEntity user11 = new UserEntity();
+        user11.setFullName("Đỗ Thị Thuỷ");
+        user11.setEmail("thuy.do@gmail.com");
+        user11.setPassword("thuy123");
+        user11.setPhone("0911234567");
+        user11.setAddress("666 Lê Văn Sỹ, Quận Phú Nhuận, TP.HCM");
+        user11.setRole(role3);
+        userService.addUser(user11);
+
+// Customer 10
+        UserEntity user12 = new UserEntity();
+        user12.setFullName("Phan Văn Đạt");
+        user12.setEmail("dat.phan@gmail.com");
+        user12.setPassword("dat123");
+        user12.setPhone("0912345678");
+        user12.setAddress("777 Nguyễn Văn Linh, Quận 7, TP.HCM");
+        user12.setRole(role3);
+        userService.addUser(user12);
+
+// Customer 11
+        UserEntity user13 = new UserEntity();
+        user13.setFullName("Bùi Thị Ngọc");
+        user13.setEmail("ngoc.bui@gmail.com");
+        user13.setPassword("ngoc123");
+        user13.setPhone("0913456789");
+        user13.setAddress("888 Hoàng Văn Thụ, Quận Tân Bình, TP.HCM");
+        user13.setRole(role3);
+        userService.addUser(user13);
+
+// Customer 12
+        UserEntity user14 = new UserEntity();
+        user14.setFullName("Hồ Quốc Bảo");
+        user14.setEmail("bao.ho@gmail.com");
+        user14.setPassword("bao123");
+        user14.setPhone("0914567890");
+        user14.setAddress("999 Võ Văn Ngân, Quận Thủ Đức, TP.HCM");
+        user14.setRole(role3);
+        userService.addUser(user14);
+
+// Customer 13
+        UserEntity user15 = new UserEntity();
+        user15.setFullName("Đinh Thị Hương");
+        user15.setEmail("huong.dinh@gmail.com");
+        user15.setPassword("huong123");
+        user15.setPhone("0915678901");
+        user15.setAddress("101 Lê Quang Định, Quận Bình Thạnh, TP.HCM");
+        user15.setRole(role3);
+        userService.addUser(user15);
+
+// Customer 14
+        UserEntity user16 = new UserEntity();
+        user16.setFullName("Mai Văn Phong");
+        user16.setEmail("phong.mai@gmail.com");
+        user16.setPassword("phong123");
+        user16.setPhone("0916789012");
+        user16.setAddress("121 Nguyễn Thái Học, Quận 1, TP.HCM");
+        user16.setRole(role3);
+        userService.addUser(user16);
+
+// Customer 15
+        UserEntity user17 = new UserEntity();
+        user17.setFullName("Cao Thị Lan Anh");
+        user17.setEmail("lananh.cao@gmail.com");
+        user17.setPassword("lananh123");
+        user17.setPhone("0917890123");
+        user17.setAddress("131 Trần Quang Khải, Quận 1, TP.HCM");
+        user17.setRole(role3);
+        userService.addUser(user17);
+
+// Customer 16
+        UserEntity user18 = new UserEntity();
+        user18.setFullName("Lâm Văn Tài");
+        user18.setEmail("tai.lam@gmail.com");
+        user18.setPassword("tai123");
+        user18.setPhone("0918901234");
+        user18.setAddress("141 Bà Hạt, Quận 10, TP.HCM");
+        user18.setRole(role3);
+        userService.addUser(user18);
+
+// Customer 17
+        UserEntity user19 = new UserEntity();
+        user19.setFullName("Võ Thị Mỹ Linh");
+        user19.setEmail("mylinh.vo@gmail.com");
+        user19.setPassword("mylinh123");
+        user19.setPhone("0919012345");
+        user19.setAddress("151 Lý Chính Thắng, Quận 3, TP.HCM");
+        user19.setRole(role3);
+        userService.addUser(user19);
+
+// Customer 18
+        UserEntity user20 = new UserEntity();
+        user20.setFullName("Trương Quang Huy");
+        user20.setEmail("huy.truong@gmail.com");
+        user20.setPassword("huy123");
+        user20.setPhone("0920123456");
+        user20.setAddress("161 Nguyễn Du, Quận Bình Thạnh, TP.HCM");
+        user20.setRole(role3);
+        userService.addUser(user20);
+
+// Customer 19
+        UserEntity user21 = new UserEntity();
+        user21.setFullName("Nguyễn Thị Cẩm Tú");
+        user21.setEmail("camtu.nguyen@gmail.com");
+        user21.setPassword("camtu123");
+        user21.setPhone("0921234567");
+        user21.setAddress("171 Điện Biên Phủ, Quận Bình Thạnh, TP.HCM");
+        user21.setRole(role3);
+        userService.addUser(user21);
+
+// Customer 20
+        UserEntity user22 = new UserEntity();
+        user22.setFullName("Phạm Đức Anh");
+        user22.setEmail("ducanh.pham@gmail.com");
+        user22.setPassword("ducanh123");
+        user22.setPhone("0922345678");
+        user22.setAddress("181 Xô Viết Nghệ Tĩnh, Quận Bình Thạnh, TP.HCM");
+        user22.setRole(role3);
+        userService.addUser(user22);
+
+// Customer 21
+        UserEntity user23 = new UserEntity();
+        user23.setFullName("Lê Thị Bích Ngọc");
+        user23.setEmail("bichngoc.le@gmail.com");
+        user23.setPassword("bichngoc123");
+        user23.setPhone("0923456789");
+        user23.setAddress("191 Cao Thắng, Quận 10, TP.HCM");
+        user23.setRole(role3);
+        userService.addUser(user23);
+
+// Customer 22
+        UserEntity user24 = new UserEntity();
+        user24.setFullName("Hoàng Văn Thịnh");
+        user24.setEmail("thinh.hoang@gmail.com");
+        user24.setPassword("thinh123");
+        user24.setPhone("0924567890");
+        user24.setAddress("201 Lê Hồng Phong, Quận 10, TP.HCM");
+        user24.setRole(role3);
+        userService.addUser(user24);
+
+// Customer 23
+        UserEntity user25 = new UserEntity();
+        user25.setFullName("Đặng Minh Khôi");
+        user25.setEmail("minhkhoi.dang@gmail.com");
+        user25.setPassword("minhkhoi123");
+        user25.setPhone("0925678901");
+        user25.setAddress("211 Nguyễn Tri Phương, Quận 5, TP.HCM");
+        user25.setRole(role3);
+        userService.addUser(user25);
+
+// Customer 24
+        UserEntity user26 = new UserEntity();
+        user26.setFullName("Vương Thị Ánh Tuyết");
+        user26.setEmail("anhtuyet.vuong@gmail.com");
+        user26.setPassword("anhtuyet123");
+        user26.setPhone("0926789012");
+        user26.setAddress("221 Trần Phú, Quận 5, TP.HCM");
+        user26.setRole(role3);
+        userService.addUser(user26);
+
+// Customer 25
+        UserEntity user27 = new UserEntity();
+        user27.setFullName("Tô Quang Trung");
+        user27.setEmail("quangtrung.to@gmail.com");
+        user27.setPassword("quangtrung123");
+        user27.setPhone("0927890123");
+        user27.setAddress("231 Hồng Bàng, Quận 6, TP.HCM");
+        user27.setRole(role3);
+        userService.addUser(user27);
+
+// Customer 26
+        UserEntity user28 = new UserEntity();
+        user28.setFullName("Chu Thị Hồng Nhung");
+        user28.setEmail("hongnhung.chu@gmail.com");
+        user28.setPassword("hongnhung123");
+        user28.setPhone("0928901234");
+        user28.setAddress("241 An Dương Vương, Quận 5, TP.HCM");
+        user28.setRole(role3);
+        userService.addUser(user28);
+
         // ========== TẠO PRODUCTS ==========
         // Product 1
         ProductEntity product1 = new ProductEntity();

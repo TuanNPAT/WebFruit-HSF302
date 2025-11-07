@@ -35,8 +35,7 @@ public class UserEntity {
     private String email;
 
     @Column(name = "Password", nullable = false, length = 255)
-    @NotBlank
-    @Size(min = 3, max = 255)
+    @Size(min = 3, max = 255, message = "Mật khẩu phải từ 3–255 ký tự")
     private String password;
 
     @Column(name = "Phone", nullable = false, length = 20)
