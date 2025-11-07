@@ -297,3 +297,44 @@
     border-radius: 6px;
     margin-bottom: 20px;
 }
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+.pagination ul {
+    list-style: none;
+    display: flex;
+    gap: 6px;
+    padding: 0;
+}
+.pagination li {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.pagination a, .pagination span {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #333;
+}
+.pagination a:hover {
+    background-color: #4CAF50;
+    color: white;
+}
+.pagination .active a {
+    background-color: #4CAF50;
+    color: white;
+}
+.pagination .disabled span {
+    color: #aaa;
+    cursor: not-allowed;
+}
+.current-user-badge {
+    background-color: #e7f3ff;
+    color: #007bff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    border: 1px solid #007bff;
+}

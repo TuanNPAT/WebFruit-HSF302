@@ -11,4 +11,7 @@ public interface CategoryService {
     public List<CategoryEntity> getAllCategories();
     public List<CategoryEntity> searchCategoriesByName(String name);
     public Long countCategories();
+    public CategoryEntity getCategoryById(Long id);
+    public void deleteCategory(CategoryEntity categoryEntity);
+    public void updateCategory(Long id, CategoryEntity categoryEntity);
 }
