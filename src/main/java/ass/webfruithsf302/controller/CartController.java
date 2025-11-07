@@ -1,9 +1,13 @@
 package ass.webfruithsf302.controller;
 
 import ass.webfruithsf302.entity.CartEntity;
+import ass.webfruithsf302.entity.CartItemEntity;
+import ass.webfruithsf302.entity.ProductEntity;
 import ass.webfruithsf302.entity.UserEntity;
 import ass.webfruithsf302.repository.CartRepository;
+import ass.webfruithsf302.service.CartItemService;
 import ass.webfruithsf302.service.CartService;
+import ass.webfruithsf302.service.ProductService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +27,10 @@ public class CartController extends BaseManagementController {
     private CartService cartService;
     @Autowired
     private CartRepository cartRepository;
+    @Autowired
+    private CartItemService cartItemService;
+    @Autowired
+    private ProductService productService;
 
     @GetMapping("/cart")
     public String cartPage(Model model, HttpSession session){
@@ -39,6 +47,24 @@ public class CartController extends BaseManagementController {
         model.addAttribute("totalPrice", totalPrice);
 
         return "management/cart";
+    }
+
+    @PostMapping("/cart/add/{productId}")
+    public String addToCart(@PathVariable Long productId, HttpSession session) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
+        ProductEntity product = productService.getProductById(productId);
+
+        if (product == null || user == null) return "redirect:/login";
+
+        CartEntity cart = cartService.getCartByUserID(user.getUserID());
+        CartItemEntity cartItem = new CartItemEntity();
+        cartItem.setCart(cart);
+        cartItem.setProduct(product);
+        cartItem.setQuantity(1);
+        cartItem.setUnitPrice(product.getPrice());
+
+        cartItemService.addCartItem(cartItem);
+        return "redirect:/home";
     }
 
     @PostMapping("/cart/remove/{id}")
