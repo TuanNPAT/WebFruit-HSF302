@@ -64,12 +64,21 @@ public class CartController extends BaseManagementController {
         cartItem.setUnitPrice(product.getPrice());
 
         cartItemService.addCartItem(cartItem);
+        CartEntity updatedCart = cartService.getCartByUserID(user.getUserID());
+        session.setAttribute("cartCount", updatedCart != null ? updatedCart.getItems().size() : 0);
         return "redirect:/home";
     }
 
     @PostMapping("/cart/remove/{id}")
     public String removeFromCart(@PathVariable Long id, HttpSession session) {
-        return "management/cart";
+        UserEntity user = (UserEntity) session.getAttribute("user");
+        if (user == null) return "redirect:/login";
+        CartEntity cart = cartService.getCartByUserID(user.getUserID());
+
+        cartItemService.removeCartItem(cart, cartItemService.getCartItem(id));
+        CartEntity updatedCart = cartService.getCartByUserID(user.getUserID());
+        session.setAttribute("cartCount", updatedCart != null ? updatedCart.getItems().size() : 0);
+        return "redirect:/cart";
     }
 
     @PostMapping("/cart/checkout")

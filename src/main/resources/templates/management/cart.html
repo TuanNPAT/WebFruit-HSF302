@@ -207,23 +207,23 @@
 <!-- Footer -->
 <div th:replace="fragments/footer :: footer"></div>
 
-<script>
-    async function updateQuantity(id, action) {
-        try {
-            const response = await fetch(`/cart/update/${id}?action=${action}`, {
-                method: 'POST'
-            });
-            if (response.ok) {
-                location.reload();
-            } else {
-                alert("Lỗi khi cập nhật số lượng");
-            }
-        } catch (e) {
-            console.error(e);
-            alert("Không thể kết nối server");
-        }
-    }
-</script>
+<!--<script>-->
+<!--    async function updateQuantity(id, action) {-->
+<!--        try {-->
+<!--            const response = await fetch(`/cart/update/${id}?action=${action}`, {-->
+<!--                method: 'POST'-->
+<!--            });-->
+<!--            if (response.ok) {-->
+<!--                location.reload();-->
+<!--            } else {-->
+<!--                alert("Lỗi khi cập nhật số lượng");-->
+<!--            }-->
+<!--        } catch (e) {-->
+<!--            console.error(e);-->
+<!--            alert("Không thể kết nối server");-->
+<!--        }-->
+<!--    }-->
+<!--</script>-->
 
 </body>
 </html>
