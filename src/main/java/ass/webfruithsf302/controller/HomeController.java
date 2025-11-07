@@ -54,9 +54,4 @@ public class HomeController {
         session.setAttribute("cartCount", cart != null ? cart.getItems().size() : 0);
         return "home";
     }
-
-    @GetMapping("/")
-    public String index() {
-        return "redirect:/home";
-    }
 }
