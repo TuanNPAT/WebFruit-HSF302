@@ -57,13 +57,17 @@ public class CartController extends BaseManagementController {
         if (product == null || user == null) return "redirect:/login";
 
         CartEntity cart = cartService.getCartByUserID(user.getUserID());
-        CartItemEntity cartItem = new CartItemEntity();
-        cartItem.setCart(cart);
-        cartItem.setProduct(product);
-        cartItem.setQuantity(1);
-        cartItem.setUnitPrice(product.getPrice());
-
-        cartItemService.addCartItem(cartItem);
+        CartItemEntity existingItem = cartItemService.getCartItemByCartAndProduct(cart, product);
+        if (existingItem != null) {
+            existingItem.setQuantity(existingItem.getQuantity() + 1);
+        } else {
+            CartItemEntity cartItem = new CartItemEntity();
+            cartItem.setCart(cart);
+            cartItem.setProduct(product);
+            cartItem.setQuantity(1);
+            cartItem.setUnitPrice(product.getPrice());
+            cartItemService.addCartItem(cartItem);
+        }
         CartEntity updatedCart = cartService.getCartByUserID(user.getUserID());
         session.setAttribute("cartCount", updatedCart != null ? updatedCart.getItems().size() : 0);
         return "redirect:/home";
