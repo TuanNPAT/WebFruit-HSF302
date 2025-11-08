@@ -59,7 +59,8 @@ public class CartController extends BaseManagementController {
         CartEntity cart = cartService.getCartByUserID(user.getUserID());
         CartItemEntity existingItem = cartItemService.getCartItemByCartAndProduct(cart, product);
         if (existingItem != null) {
-            existingItem.setQuantity(existingItem.getQuantity() + 1);
+            // Item already in cart, increment quantity
+            cartService.updateItemQuantity(existingItem.getId(), "inc");
         } else {
             CartItemEntity cartItem = new CartItemEntity();
             cartItem.setCart(cart);
