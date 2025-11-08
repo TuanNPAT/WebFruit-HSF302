@@ -25,6 +25,7 @@
             </a>
 
             <div class="social-links">
+                <a th:href="@{/}" class="home-link"><i class="fa fa-home"></i> Trang chủ</a>
                 <a href="#">Instagram</a>
                 <a href="#">Tiktok</a>
                 <a href="#">Youtube</a>
@@ -67,7 +68,9 @@
     <div class="main-header">
         <!-- Logo -->
         <div class="logo">
-            <img th:src="@{/images/logo.png}" alt="Logo Web Fruit">
+            <a th:href="@{/}">
+                <img th:src="@{/images/logo.png}" alt="Logo Web Fruit">
+            </a>
         </div>
 
         <!-- Thanh tìm kiếm -->

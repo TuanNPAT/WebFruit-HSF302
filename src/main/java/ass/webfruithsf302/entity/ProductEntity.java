@@ -64,9 +64,6 @@
         @Column(name = "updated_at")
         private LocalDate updatedAt;
 
-        // THÊM orphanRemoval = true
-        @OneToOne(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
-        private InventoryEntity inventory;
 
         @PrePersist
         public void onCreate() {
@@ -89,11 +86,4 @@
         @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
         private List<OrderItemEntity> orderItems = new ArrayList<>();
 
-        // Helper method để xử lý quan hệ two-way
-        public void setInventory(InventoryEntity inventory) {
-            this.inventory = inventory;
-            if (inventory != null) {
-                inventory.setProduct(this);
-            }
-        }
-    }
+       }

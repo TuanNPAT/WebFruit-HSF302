@@ -53,6 +53,7 @@ public class AuthController {
         }
 
         // Lưu user và role vào session
+        session.setAttribute("userId", user.getUserID());
         session.setAttribute("user", user);
         session.setAttribute("role", user.getRole().getRoleName());
 
@@ -91,4 +92,12 @@ public class AuthController {
         session.invalidate();
         return "redirect:/login";
     }
+
+    @GetMapping("/")
+    public String backHome() {
+        return "redirect:/home";
+    }
+
 }
+
+

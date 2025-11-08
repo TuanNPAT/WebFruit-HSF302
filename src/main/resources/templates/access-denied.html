@@ -1,14 +1,174 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Access Denied</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 40px 30px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+    }
+
+    .icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      color: #ff4757;
+    }
+
+    h1 {
+      color: #2d3436;
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    p {
+      color: #636e72;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background-color: #e3f2fd;
+      color: #1976d2;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      background-color: #3498db;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #2980b9;
+    }
+
+    .btn-secondary {
+      background-color: #f8f9fa;
+      color: #495057;
+      border: 1px solid #dee2e6;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e9ecef;
+    }
+
+    .btn-admin {
+      background-color: #2ecc71;
+      color: white;
+    }
+
+    .btn-admin:hover {
+      background-color: #27ae60;
+    }
+
+    .btn-staff {
+      background-color: #9b59b6;
+      color: white;
+    }
+
+    .btn-staff:hover {
+      background-color: #8e44ad;
+    }
+
+    @media (min-width: 480px) {
+      .btn-group {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
 <body>
 <div class="container">
-  <h1>⚠️ Access Denied</h1>
-  <p>Bạn không có quyền truy cập trang này.</p>
-  <p>Vai trò của bạn: <span th:text="${role}"></span></p>
-  <a th:href="@{/home}">Quay lại trang chủ</a>
+  <div class="icon">⚠️</div>
+  <h1>Truy Cập Bị Từ Chối</h1>
+  <p>Xin lỗi, bạn không có quyền truy cập trang này.</p>
+  <p>Vai trò của bạn: <span class="role-badge" th:text="${role}"></span></p>
+
+  <div class="btn-group">
+    <a href="/home" class="btn btn-primary">Quay lại trang chủ</a>
+    <button id="roleRedirectBtn" class="btn btn-secondary" style="display:none;">
+      Đi đến trang của bạn
+    </button>
+  </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const roleElement = document.querySelector('.role-badge');
+    const roleRedirectBtn = document.getElementById('roleRedirectBtn');
+
+    if (roleElement) {
+      const role = roleElement.textContent.toLowerCase();
+
+      if (role === 'admin' || role === 'staff') {
+        roleRedirectBtn.style.display = 'block';
+
+        if (role === 'admin') {
+          roleRedirectBtn.textContent = 'Đi đến Bảng điều khiển Quản trị';
+          roleRedirectBtn.classList.add('btn-admin');
+          roleRedirectBtn.onclick = function() {
+            window.location.href = '/admin/dashboard';
+          };
+        } else if (role === 'staff') {
+          roleRedirectBtn.textContent = 'Đi đến Bảng điều khiển Nhân viên';
+          roleRedirectBtn.classList.add('btn-staff');
+          roleRedirectBtn.onclick = function() {
+            window.location.href = '/staff/dashboard';
+          };
+        }
+      }
+    }
+  });
+</script>
 </body>
 </html>

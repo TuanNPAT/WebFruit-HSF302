@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chỉnh sửa người dùng</title>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/management/management-form.css}">
+    <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div th:replace="fragments/navbar :: sidebar"></div>
+
+<!-- Nội dung chính -->
+<div style="margin-left:240px; padding:25px;">
+    <div class="form-header">
+        <h1>Chỉnh sửa người dùng</h1>
+
+        <!-- Nếu đang chỉnh sửa hồ sơ cá nhân -->
+        <a th:if="${isProfileEdit}"
+           th:href="@{|/${role}/profile|}"
+           class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+
+        <!-- Nếu là admin đang chỉnh người dùng -->
+        <a th:if="${!isProfileEdit}"
+           th:href="@{/admin/users}"
+           class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="form-container">
+        <form th:if="${isProfileEdit}"
+        th:action="@{/${role}/profile/edit}"
+        th:object="${user}" method="post" id="userForm">>
+            <input type="hidden" th:field="*{userID}" />
+
+            <!-- Họ tên -->
+            <div class="form-group">
+                <label for="fullName" class="form-label required">Họ và tên</label>
+                <input type="text" id="fullName" th:field="*{fullName}" class="form-control"
+                       placeholder="Nhập họ và tên đầy đủ" required maxlength="100">
+            </div>
+
+            <!-- Hàng ngang: Email và Số điện thoại -->
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" th:field="*{email}" class="form-control"
+                               placeholder="user@example.com" maxlength="100">
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="phone" class="form-label required">Số điện thoại</label>
+                        <input type="text" id="phone" th:field="*{phone}" class="form-control"
+                               placeholder="Nhập số điện thoại" required maxlength="20">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hàng ngang: Mật khẩu và Vai trò -->
+            <div class="form-row">
+                <div class="form-col">
+                    <!-- Mật khẩu mới -->
+                    <div class="form-group">
+                        <label for="password" class="form-label">Mật khẩu mới</label>
+                        <input type="password" id="password" name="newPassword" class="form-control"
+                               placeholder="Chỉ nhập nếu muốn đổi mật khẩu" maxlength="255">
+                        <div class="form-hint" style="color: #27ae60">Để trống nếu không muốn thay đổi mật khẩu</div>
+                    </div>
+                </div>
+                <!-- Vai trò: chỉ hiển thị khi KHÔNG phải trang profile -->
+                <div class="form-col" th:if="${!isProfileEdit}">
+                    <div class="form-group">
+                        <label for="role" class="form-label required">Vai trò</label>
+                        <select id="role" th:field="*{role.roleID}" class="form-control" required>
+                            <option value="">Chọn vai trò</option>
+                            <option th:each="roleItem : ${roles}"
+                                    th:value="${roleItem.roleID}"
+                                    th:selected="${user.role.roleID == roleItem.roleID}"
+                                    th:text="${roleItem.roleName}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Địa chỉ -->
+            <div class="form-group">
+                <label for="address" class="form-label">Địa chỉ</label>
+                <textarea id="address" th:field="*{address}" class="form-control"
+                          placeholder="Nhập địa chỉ đầy đủ" maxlength="255"></textarea>
+            </div>
+
+            <!-- Thông tin ngày tạo/cập nhật (readonly) -->
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label class="form-label">Ngày tạo</label>
+                        <input type="text" class="form-control"
+                               th:value="${user.createdAt != null ? #temporals.format(user.createdAt, 'dd/MM/yyyy HH:mm') : 'N/A'}"
+                               readonly>
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label class="form-label">Ngày cập nhật</label>
+                        <input type="text" class="form-control"
+                               th:value="${user.updatedAt != null ? #temporals.format(user.updatedAt, 'dd/MM/yyyy HH:mm') : 'N/A'}"
+                               readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút submit -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Cập nhật người dùng
+                </button>
+
+                <!-- Nếu là chỉnh sửa hồ sơ cá nhân (profile) -->
+                <a th:if="${isProfileEdit}"
+                   th:href="@{|/${role}/profile|}"
+                   class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Hủy bỏ
+                </a>
+
+                <!-- Nếu là admin chỉnh user -->
+                <a th:if="${!isProfileEdit}"
+                   th:href="@{/admin/users}"
+                   class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Hủy bỏ
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
