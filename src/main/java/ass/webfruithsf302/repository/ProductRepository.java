@@ -13,4 +13,8 @@ public interface ProductRepository extends JpaRepository<ProductEntity,Long> {
 //    List<ProductEntity> findAllByNameContainingIgnoreCase(String name);
     Page<ProductEntity> findByNameContainingIgnoreCase(String keyword, Pageable pageable);
 
+    Page<ProductEntity> findByCategoryId(Long categoryId, Pageable pageable);
+
+    Page<ProductEntity> findByCategoryIdAndNameContainingIgnoreCase(Long categoryId, String keyword, Pageable pageable);
+
 }

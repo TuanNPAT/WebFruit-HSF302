@@ -29,6 +29,19 @@ public class ProductServiceImpl implements ProductService {
         return productRepository.findByNameContainingIgnoreCase(keyword, pageable);
     }
 
+    @Override
+    public Page<ProductEntity> getProductsByCategory(Long categoryId, Pageable pageable) {
+        return productRepository.findByCategoryId(categoryId, pageable);
+    }
+
+    @Override
+    public Page<ProductEntity> searchProductsByCategory(Long categoryId, String keyword, Pageable pageable) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return productRepository.findByCategoryId(categoryId, pageable);
+        }
+        return productRepository.findByCategoryIdAndNameContainingIgnoreCase(categoryId, keyword.trim(), pageable);
+    }
+
 
     @Override
     public Long countProducts() {

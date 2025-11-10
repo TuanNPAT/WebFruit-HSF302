@@ -13,6 +13,8 @@ public interface ProductService {
 //    public List<ProductEntity> getAllProducts();
     public Page<ProductEntity> getAllProducts(Pageable pageable);
     public Page<ProductEntity> searchProductsByName(String keyword, Pageable pageable);
+    public Page<ProductEntity> getProductsByCategory(Long categoryId, Pageable pageable);
+    public Page<ProductEntity> searchProductsByCategory(Long categoryId, String keyword, Pageable pageable);
 //    public List<ProductEntity> searchProductsByName(String name);
     public Long countProducts();
     public void deleteProduct(long id);

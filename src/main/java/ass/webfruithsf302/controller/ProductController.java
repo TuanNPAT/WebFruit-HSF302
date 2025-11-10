@@ -7,6 +7,8 @@ import ass.webfruithsf302.entity.UserEntity;
 import ass.webfruithsf302.service.CategoryService;
 import ass.webfruithsf302.service.ProductService;
 import ass.webfruithsf302.service.UserService;
+import ass.webfruithsf302.service.CartService;
+import ass.webfruithsf302.entity.CartEntity;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -25,6 +31,7 @@ public class ProductController {
     @Autowired private UserService userService;
     @Autowired private CategoryService categoryService;
     @Autowired private ProductService productService;
+    @Autowired private CartService cartService;
 
     @ModelAttribute("categories")
     public List<CategoryEntity> getCategories() {
@@ -134,15 +141,34 @@ public class ProductController {
 
     }
 
+    @GetMapping("/products/category/{id}")
+    public String productsByCategory(@PathVariable("id") Long categoryId,
+                                     @RequestParam(defaultValue = "1") int page,
+                                     @RequestParam(required = false) String keyword,
+                                     Model model, HttpSession session) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
+        int pageSize = 12;
+        Pageable pageable = PageRequest.of(page - 1, pageSize);
+        Page<ProductEntity> productPage = productService.searchProductsByCategory(categoryId, keyword, pageable);
+
+        model.addAttribute("products", productPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", productPage.getTotalPages());
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("user", user);
+
+
+        CategoryEntity selectedCategory = categoryService.getCategoryById(categoryId);
+        if (selectedCategory != null) {
+            model.addAttribute("selectedCategoryName", selectedCategory.getName());
+            model.addAttribute("selectedCategoryId", selectedCategory.getId());
+        }
+
+        CartEntity cart = user != null ? cartService.getCartByUserID(user.getUserID()) : null;
+        session.setAttribute("cartCount", cart != null ? cart.getItems().size() : 0);
+
+        return "home";
+    }
 
 
 }
-
-
-
-
-
-
-
-
-

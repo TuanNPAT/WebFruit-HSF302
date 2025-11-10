@@ -16,6 +16,10 @@
 <main>
   <h1>Chào mừng bạn đến với Web Fruit 🍎</h1>
 
+  <div th:if="${selectedCategoryName != null}">
+    <h2 th:text="'Danh mục: ' + ${selectedCategoryName}"></h2>
+  </div>
+
   <div class="product-grid">
     <div th:each="product : ${products}" class="product-card">
       <img th:src="${product.imageURL}" alt="Ảnh sản phẩm" class="product-image">
@@ -32,12 +36,13 @@
     </div>
   </div>
 
+
   <!-- Pagination -->
-  <div class="pagination" th:if="${totalPages > 1}">
+  <div class="pagination" th:if="${totalPages != null and totalPages > 1}">
     <ul class="pagination-list">
       <li th:classappend="${currentPage == 1} ? 'disabled'">
         <a th:if="${currentPage > 1}"
-           th:href="@{|/home?page=${currentPage - 1}|}"
+           th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage - 1}, keyword=${keyword})} : @{/home(page=${currentPage - 1}, keyword=${keyword})}"
            class="pagination-link">
           « Trước
         </a>
@@ -48,7 +53,7 @@
 
       <li th:each="i : ${#numbers.sequence(1, totalPages)}"
           th:classappend="${i == currentPage} ? 'active'">
-        <a th:href="@{|/home?page=${i}|}"
+        <a th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${i}, keyword=${keyword})} : @{/home(page=${i}, keyword=${keyword})}"
            th:text="${i}"
            class="pagination-link">
         </a>
@@ -56,7 +61,7 @@
 
       <li th:classappend="${currentPage == totalPages} ? 'disabled'">
         <a th:if="${currentPage < totalPages}"
-           th:href="@{|/home?page=${currentPage + 1}|}"
+           th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage + 1}, keyword=${keyword})} : @{/home(page=${currentPage + 1}, keyword=${keyword})}"
            class="pagination-link">
           Tiếp »
         </a>
