@@ -62,6 +62,7 @@
             <th>Ngày tạo</th>
             <th>Ngày cập nhật</th>
             <th>Danh mục</th>
+            <th>Trạng thái</th>
             <th>Thao tác</th>
         </tr>
         </thead>
@@ -86,23 +87,56 @@
             <td th:text="${#temporals.format(product.updatedAt, 'dd/MM/yyyy')}"></td>
             <td th:text="${product.category?.name != null ? product.category.name : 'N/A'}"></td>
 
+            <!-- Cột trạng thái -->
             <td>
-                <a th:href="@{|/${role}/products/edit/${product.id}|}"
-                   class="action-link action-edit">
-                    <i class="fas fa-edit"></i> Sửa
-                </a>
-                <span style="color: #ddd;">|</span>
-                <a th:href="@{|/${role}/products/delete/${product.id}|}"
-                   onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')"
-                   class="action-link action-delete">
-                    <i class="fas fa-trash"></i> Xóa
-                </a>
+                <span th:if="${!product.deleted}" class="stock-ok">
+                    <i class="fas fa-eye"></i> Đang hiển thị
+                </span>
+                <span th:unless="${!product.deleted}" class="stock-low">
+                    <i class="fas fa-eye-slash"></i> Đã ẩn
+                </span>
+            </td>
+
+            <td>
+                <div class="action-buttons">
+
+                    <!-- Nút sửa -->
+                    <a th:href="@{|/${role}/products/edit/${product.id}|}"
+                       class="action-link action-edit"
+                       title="Sửa sản phẩm">
+                        <i class="fas fa-edit"></i>
+                    </a>
+
+                    <!-- Nút ẩn/hiện (xóa mềm) -->
+                    <a th:if="${!product.deleted}"
+                       th:href="@{|/${role}/products/soft-delete/${product.id}|}"
+                       onclick="return confirm('Bạn có chắc chắn muốn ẩn sản phẩm này? Sản phẩm sẽ không hiển thị với người dùng.')"
+                       class="action-link action-hide"
+                       title="Ẩn sản phẩm">
+                        <i class="fas fa-eye-slash"></i>
+                    </a>
+                    <a th:unless="${!product.deleted}"
+                       th:href="@{|/${role}/products/restore/${product.id}|}"
+                       onclick="return confirm('Bạn có chắc chắn muốn khôi phục sản phẩm này?')"
+                       class="action-link action-show"
+                       title="Hiển thị sản phẩm">
+                        <i class="fas fa-eye"></i>
+                    </a>
+
+                    <!-- Nút xóa cứng -->
+                    <a th:href="@{|/${role}/products/delete/${product.id}|}"
+                       onclick="return confirm('Bạn có chắc chắn muốn XÓA VĨNH VIỄN sản phẩm này? Hành động này không thể hoàn tác và sẽ ảnh hưởng tới dữ liệu!')"
+                       class="action-link action-delete"
+                       title="Xóa vĩnh viễn">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
             </td>
         </tr>
 
         <!-- Hiển thị khi không có sản phẩm -->
         <tr th:if="${#lists.isEmpty(products)}">
-            <td colspan="10" class="no-results">
+            <td colspan="11" class="no-results">
                 <div th:if="${keyword}">
                     <i class="fas fa-search"></i>
                     <br>

@@ -59,10 +59,10 @@ public abstract class BaseManagementController {
         Page<ProductEntity> productPage;
 
         if (keyword != null && !keyword.isEmpty() && !"null".equalsIgnoreCase(keyword)) {
-            productPage = productService.searchProductsByName(keyword, pageable);
+            productPage = productService.searchProductsByNameForManager(keyword, pageable);
             model.addAttribute("keyword", keyword);
         } else {
-            productPage = productService.getAllProducts(pageable);
+            productPage = productService.getAllProductsForManager(pageable);
         }
 
         model.addAttribute("products", productPage.getContent());

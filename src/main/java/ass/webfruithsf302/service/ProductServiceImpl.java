@@ -6,8 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -15,37 +14,38 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public void addProduct(ProductEntity productEntity) {
+        productEntity.setDeleted(false); // Mặc định là chưa xóa
         productRepository.save(productEntity);
     }
 
     @Override
     public Page<ProductEntity> getAllProducts(Pageable pageable) {
-        return productRepository.findAll(pageable);
+        return productRepository.findByDeletedFalse(pageable);
 
     }
 
     @Override
     public Page<ProductEntity> searchProductsByName(String keyword, Pageable pageable) {
-        return productRepository.findByNameContainingIgnoreCase(keyword, pageable);
+        return productRepository.findByDeletedFalseAndNameContainingIgnoreCase(keyword, pageable);
     }
 
     @Override
     public Page<ProductEntity> getProductsByCategory(Long categoryId, Pageable pageable) {
-        return productRepository.findByCategoryId(categoryId, pageable);
+        return productRepository.findByCategoryIdAndDeletedFalse(categoryId, pageable);
     }
 
     @Override
     public Page<ProductEntity> searchProductsByCategory(Long categoryId, String keyword, Pageable pageable) {
         if (keyword == null || keyword.trim().isEmpty()) {
-            return productRepository.findByCategoryId(categoryId, pageable);
+            return productRepository.findByCategoryIdAndDeletedFalse(categoryId, pageable);
         }
-        return productRepository.findByCategoryIdAndNameContainingIgnoreCase(categoryId, keyword.trim(), pageable);
+        return productRepository.findByCategoryIdAndDeletedFalseAndNameContainingIgnoreCase(categoryId, keyword.trim(), pageable);
     }
 
 
     @Override
     public Long countProducts() {
-        return productRepository.count();
+        return productRepository.countByDeletedFalse();
     }
 
     @Override
@@ -71,5 +71,41 @@ public class ProductServiceImpl implements ProductService {
             productRepository.save(productEntity);
         }
     }
+    @Override
+    public void softDeleteProduct(Long id) {
+        ProductEntity product = productRepository.findById(id).orElse(null);
+        if (product != null) {
+            product.setDeleted(true);
+            productRepository.save(product);
+        }
+    }
+
+    @Override
+    public void restoreProduct(Long id) {
+        ProductEntity product = productRepository.findById(id).orElse(null);
+        if (product != null) {
+            product.setDeleted(false);
+            productRepository.save(product);
+        }
+    }
+
+    // Các phương thức để quản lý tất cả sản phẩm (kể cả đã xóa)
+    @Override
+    public Page<ProductEntity> getAllProductsForManager(Pageable pageable) {
+        return productRepository.findAll(pageable);
+    }
+
+    @Override
+    public Page<ProductEntity> searchProductsByNameForManager(String keyword, Pageable pageable) {
+        return productRepository.findAllByNameContainingIgnoreCase(keyword, pageable);
+    }
+
+    @Transactional
+    public void deleteProduct(Long id) {
+        ProductEntity product = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+        productRepository.delete(product);
+    }
+
 
 }

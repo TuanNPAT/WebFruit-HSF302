@@ -79,8 +79,9 @@ public class ProductController {
         return "/products/edit";
     }
 
-    @GetMapping({"/admin/products/delete/{id}", "/staff/products/delete/{id}"})
-    public String deleteProduct(@PathVariable("id") Long id, HttpSession session,Model model) {
+
+    @GetMapping({"/admin/products/soft-delete/{id}", "/staff/products/soft-delete/{id}"})
+    public String softDeleteProduct(@PathVariable("id") Long id, HttpSession session) {
         UserEntity user = (UserEntity) session.getAttribute("user");
         String role = (String) session.getAttribute("role");
         if (user == null) {
@@ -90,14 +91,57 @@ public class ProductController {
         if (!("ADMIN".equalsIgnoreCase(role) || "STAFF".equalsIgnoreCase(role))) {
             return "redirect:/access-denied";
         }
+
         ProductEntity product = productService.getProductById(id);
         if (product == null) {
+            return "redirect:/" + role.toLowerCase() + "/products";
+        }
+
+        productService.softDeleteProduct(id);
+        return "redirect:/" + role.toLowerCase() + "/products";
+    }
+
+    @GetMapping({"/admin/products/restore/{id}", "/staff/products/restore/{id}"})
+    public String restoreProduct(@PathVariable("id") Long id, HttpSession session) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
+        String role = (String) session.getAttribute("role");
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        if (!("ADMIN".equalsIgnoreCase(role) || "STAFF".equalsIgnoreCase(role))) {
             return "redirect:/access-denied";
         }
-        model.addAttribute("role", role.toLowerCase());
+
+        ProductEntity product = productService.getProductById(id);
+        if (product == null) {
+            return "redirect:/" + role.toLowerCase() + "/products";
+        }
+
+        productService.restoreProduct(id);
+        return "redirect:/" + role.toLowerCase() + "/products";
+    }
+
+    // Xóa cứng (giữ nguyên như cũ)
+    @GetMapping({"/admin/products/delete/{id}", "/staff/products/delete/{id}"})
+    public String deleteProduct(@PathVariable("id") Long id, HttpSession session) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
+        String role = (String) session.getAttribute("role");
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        if (!("ADMIN".equalsIgnoreCase(role) || "STAFF".equalsIgnoreCase(role))) {
+            return "redirect:/access-denied";
+        }
+
+        ProductEntity product = productService.getProductById(id);
+        if (product == null) {
+            return "redirect:/" + role.toLowerCase() + "/products";
+        }
+
         productService.deleteProduct(id);
         return "redirect:/" + role.toLowerCase() + "/products";
-
     }
 
     @PostMapping({"/admin/products/add", "/staff/products/add"})
