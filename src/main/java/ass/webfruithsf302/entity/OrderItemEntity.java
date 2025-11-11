@@ -19,12 +19,12 @@ public class OrderItemEntity {
     @Column(name = "OrderItemID")
     private Long orderItemID;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "OrderID")
     @NotNull
     private OrderEntity order;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ProductID")
     @NotNull
     private ProductEntity product;

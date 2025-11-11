@@ -64,6 +64,8 @@
         @Column(name = "updated_at")
         private LocalDate updatedAt;
 
+        @Column(name = "is_deleted", nullable = false)
+        private boolean deleted = false;
 
         @PrePersist
         public void onCreate() {
@@ -76,14 +78,14 @@
             updatedAt = LocalDate.now();
         }
 
-        // THÊM cascade = CascadeType.ALL và orphanRemoval = true
-        @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OneToMany(mappedBy = "product", cascade = CascadeType.REMOVE, orphanRemoval = true)
         private List<CartItemEntity> cartItems = new ArrayList<>();
 
-        @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OneToMany(mappedBy = "product", cascade = CascadeType.REMOVE, orphanRemoval = true)
         private List<ReviewEntity> reviews = new ArrayList<>();
 
-        @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OneToMany(mappedBy = "product", cascade = CascadeType.REMOVE, orphanRemoval = true)
         private List<OrderItemEntity> orderItems = new ArrayList<>();
 
-       }
+
+    }
