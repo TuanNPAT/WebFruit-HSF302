@@ -19,12 +19,24 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public List<CategoryEntity> getAllCategories() {
-        return categoryRepository.findAll();
+        return categoryRepository.findByDeletedFalse();
     }
 
     @Override
     public List<CategoryEntity> searchCategoriesByName(String name) {
-        return categoryRepository.findAllByNameContainingIgnoreCase(name);
+        return categoryRepository.findByNameContainingIgnoreCaseAndDeletedFalse(name);
+    }
+
+    @Override
+    public List<CategoryEntity> getAllCategoriesForManager() {
+        // Cho manager: hiển thị tất cả categories (cả đã xóa và chưa xóa)
+        return categoryRepository.findAll();
+    }
+
+    @Override
+    public List<CategoryEntity> searchCategoriesByNameForManager(String name) {
+        // Cho manager: tìm kiếm tất cả categories (cả đã xóa và chưa xóa)
+        return categoryRepository.findByNameContainingIgnoreCase(name);
     }
 
     @Override
@@ -50,5 +62,21 @@ public class CategoryServiceImpl implements CategoryService {
             categoryEntity1.setDescription(categoryEntity.getDescription());
             categoryRepository.save(categoryEntity1);
         }
+    }
+
+    @Override
+    public void softDeleteCategory(Long id) {
+        CategoryEntity category = categoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+        category.setDeleted(true);
+        categoryRepository.save(category);
+    }
+
+    @Override
+    public void restoreCategory(Long id) {
+        CategoryEntity category = categoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found"));
+        category.setDeleted(false);
+        categoryRepository.save(category);
     }
 }

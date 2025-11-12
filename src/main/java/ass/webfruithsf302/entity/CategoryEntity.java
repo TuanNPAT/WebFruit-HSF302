@@ -41,6 +41,9 @@ public class CategoryEntity {
     @Column(name = "created_at")
     private LocalDate createdAt;
 
+    @Column(name = "is_deleted", nullable = false)
+    private boolean deleted = false;
+
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDate.now();

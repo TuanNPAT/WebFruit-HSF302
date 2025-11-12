@@ -76,10 +76,10 @@ public abstract class BaseManagementController {
     protected void setupCategoriesPage(Model model, @RequestParam(value = "keyword", required = false) String keyword) {
         model.addAttribute("currentNavbar", "categories");
         if (keyword != null && !keyword.isEmpty()) {
-            model.addAttribute("categories", categoryService.searchCategoriesByName(keyword));
+            model.addAttribute("categories", categoryService.searchCategoriesByNameForManager(keyword));
             model.addAttribute("keyword", keyword);
         } else {
-            model.addAttribute("categories", categoryService.getAllCategories());
+            model.addAttribute("categories", categoryService.getAllCategoriesForManager());
         }
     }
 }

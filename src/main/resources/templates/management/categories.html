@@ -4,14 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
-    <link rel="stylesheet" th:href="@{/css/management/products.css}">
+    <link rel="stylesheet" th:href="@{/css/management/main-form.css}">
     <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
     <title>Quản lý danh mục</title>
 </head>
 <body>
+<!-- Include Vertical Navbar -->
 <div th:replace="~{fragments/navbar :: sidebar}"></div>
-
 <div style="margin-left:240px; padding:25px;">
+
+    <!-- Header với tiêu đề và nút thêm danh mục -->
     <div class="header-actions">
         <h1>Quản lý danh mục</h1>
         <a th:href="@{|/${role}/categories/add|}" class="btn btn-primary">
@@ -19,69 +21,131 @@
         </a>
     </div>
 
-    <!-- Search -->
+    <!-- Form tìm kiếm -->
     <div class="search-container">
         <form th:action="@{|/${role}/categories|}" method="get" class="search-form">
-            <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm kiếm danh mục..." class="search-input">
-            <button type="submit" class="search-btn"><i class="fas fa-search"></i> Tìm kiếm</button>
+            <input type="text"
+                   name="keyword"
+                   th:value="${keyword}"
+                   placeholder="Tìm kiếm danh mục..."
+                   class="search-input">
+            <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i> Tìm kiếm
+            </button>
         </form>
 
-        <a th:if="${keyword}" th:href="@{|/${role}/categories|}" class="clear-btn">
+        <!-- Nút xóa tìm kiếm (chỉ hiện khi có keyword) -->
+        <a th:if="${keyword}"
+           th:href="@{|/${role}/categories|}"
+           class="clear-btn">
             <i class="fas fa-times"></i> Xóa tìm kiếm
         </a>
     </div>
 
-    <!-- Table -->
-    <table class="product-table" th:if="${categories != null and !#lists.isEmpty(categories)}">
+    <!-- Thông báo kết quả tìm kiếm -->
+    <div th:if="${keyword}" class="search-info">
+        <i class="fas fa-info-circle"></i>
+        Kết quả tìm kiếm cho: "<span th:text="${keyword}"></span>"
+        - Tìm thấy <span th:text="${#lists.size(categories)}"></span> danh mục
+    </div>
+
+    <!-- Bảng danh mục -->
+    <table class="management-table">
         <thead>
         <tr>
             <th>ID</th>
             <th>Tên danh mục</th>
             <th>Mô tả</th>
             <th>Ngày tạo</th>
-            <th>Hành động</th>
+            <th>Số sản phẩm</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
         </tr>
         </thead>
+
         <tbody>
-        <tr th:each="category : ${categories}">
+        <!-- Hiển thị khi có danh mục -->
+        <tr th:each="category : ${categories}" th:if="${not #lists.isEmpty(categories)}">
             <td th:text="${category.id}"></td>
             <td th:text="${category.name}"></td>
             <td class="description-cell" th:text="${category.description}"></td>
-            <td th:text="${category.createdAt != null ? #temporals.format(category.createdAt,'dd/MM/yyyy') : '-'}"></td>
+            <td th:text="${category.createdAt != null ? #temporals.format(category.createdAt, 'dd/MM/yyyy') : '-'}"></td>
+            <td th:text="${category.products != null ? #lists.size(category.products) : 0}"></td>
+
+            <!-- Cột trạng thái -->
             <td>
-                <a th:href="@{|/${role}/categories/edit/${category.id}|}" class="action-link action-edit">
-                    <i class="fas fa-edit"></i> Sửa
-                </a>
-                <span style="color: #ddd;">|</span>
-                <a th:href="@{|/${role}/categories/delete/${category.id}|}"
-                   onclick="return confirm('Bạn có chắc muốn xóa danh mục này?')"
-                   class="action-link action-delete">
-                    <i class="fas fa-trash"></i> Xóa
-                </a>
+                <span th:if="${!category.deleted}" class="stock-ok">
+                    <i class="fas fa-eye"></i> Đang hiển thị
+                </span>
+                <span th:unless="${!category.deleted}" class="stock-low">
+                    <i class="fas fa-eye-slash"></i> Đã ẩn
+                </span>
+            </td>
+
+            <td>
+                <div class="action-buttons">
+
+                    <!-- Nút sửa -->
+                    <a th:href="@{|/${role}/categories/edit/${category.id}|}"
+                       class="action-link action-edit"
+                       title="Sửa danh mục">
+                        <i class="fas fa-edit"></i>
+                    </a>
+
+                    <!-- Nút ẩn/hiện (xóa mềm) -->
+                    <a th:if="${!category.deleted}"
+                       th:href="@{|/${role}/categories/soft-delete/${category.id}|}"
+                       onclick="return confirm('Bạn có chắc chắn muốn ẩn danh mục này? Danh mục sẽ không hiển thị với người dùng.')"
+                       class="action-link action-hide"
+                       title="Ẩn danh mục">
+                        <i class="fas fa-eye-slash"></i>
+                    </a>
+                    <a th:unless="${!category.deleted}"
+                       th:href="@{|/${role}/categories/restore/${category.id}|}"
+                       onclick="return confirm('Bạn có chắc chắn muốn khôi phục danh mục này?')"
+                       class="action-link action-show"
+                       title="Hiển thị danh mục">
+                        <i class="fas fa-eye"></i>
+                    </a>
+
+                    <!-- Nút xóa cứng -->
+                    <a th:href="@{|/${role}/categories/delete/${category.id}|}"
+                       onclick="return confirm('Bạn có chắc chắn muốn XÓA VĨNH VIỄN danh mục này? Hành động này không thể hoàn tác và sẽ ảnh hưởng tới dữ liệu!')"
+                       class="action-link action-delete"
+                       title="Xóa vĩnh viễn">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Hiển thị khi không có danh mục -->
+        <tr th:if="${#lists.isEmpty(categories)}">
+            <td colspan="7" class="no-results">
+                <div th:if="${keyword}">
+                    <i class="fas fa-search"></i>
+                    <br>
+                    <h3>Không tìm thấy danh mục</h3>
+                    Không tìm thấy danh mục nào phù hợp với "<span th:text="${keyword}"></span>"
+                    <br>
+                    <a th:href="@{|/${role}/categories|}" class="clear-btn" style="margin-top: 16px;">
+                        <i class="fas fa-list"></i> Xem tất cả danh mục
+                    </a>
+                </div>
+                <div th:unless="${keyword}" class="empty-state">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>Chưa có danh mục nào</h3>
+                    <p>Hãy thêm danh mục đầu tiên để bắt đầu quản lý</p>
+                    <a th:href="@{|/${role}/categories/add|}" class="btn btn-primary" style="margin-top: 16px;">
+                        <i class="fas fa-plus"></i> Thêm danh mục đầu tiên
+                    </a>
+                </div>
             </td>
         </tr>
         </tbody>
     </table>
 
-    <div th:if="${#lists.isEmpty(categories)}" class="no-results" style="padding:20px;">
-        <div th:if="${keyword}">
-            <i class="fas fa-search"></i>
-            <h3>Không tìm thấy danh mục</h3>
-            Không tìm thấy danh mục phù hợp với "<span th:text="${keyword}"></span>"
-            <br>
-            <a th:href="@{|/${role}/categories|}" class="clear-btn" style="margin-top: 12px;">
-                <i class="fas fa-list"></i> Xem tất cả danh mục
-            </a>
-        </div>
-        <div th:unless="${keyword}">
-            <i class="fas fa-folder-open"></i>
-            <h3>Chưa có danh mục nào</h3>
-            <p>Hãy thêm danh mục đầu tiên để bắt đầu quản lý</p>
-            <a th:href="@{|/${role}/categories/add|}" class="btn btn-primary" style="margin-top: 12px;">
-                <i class="fas fa-plus"></i> Thêm danh mục
-            </a>
-        </div>
-    </div>
 </div>
+
 </body>
 </html>
