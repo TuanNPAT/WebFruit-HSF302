@@ -12,6 +12,16 @@
 <div th:replace="~{fragments/navbar :: sidebar}"></div>
 
 <div style="margin-left:240px; padding:25px;">
+    <div th:if="${success}" class="alert alert-success" role="alert" style="margin-top: 15px;">
+        <i class="fas fa-check-circle"></i>
+        <span th:text="${success}"></span>
+    </div>
+
+    <div th:if="${error}" class="alert alert-danger" role="alert" style="margin-top: 15px;">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span th:text="${error}"></span>
+    </div>
+
     <div class="header-actions">
         <h1>Quản lý người dùng</h1>
         <a th:href="@{|/${role}/users/add|}" class="btn btn-primary">
@@ -60,21 +70,26 @@
             <td th:text="${user.updatedAt != null ? #temporals.format(user.updatedAt, 'dd/MM/yyyy HH:mm') : '-'}"></td>
 
             <td>
-                <!-- Hiển thị badge cho user hiện tại -->
-                <span th:if="${user.userID == session.userId}" class="current-user-badge">
+                <!-- Hiển thị badge cho master admin (userID 1) -->
+                <span th:if="${user.userID == 1}" class="master-admin-badge">
+                    <i class="fas fa-crown"></i> Quản trị cao cấp
+                 </span>
+
+                <!-- Hiển thị badge cho user hiện tại (trừ userID 1) -->
+                <span th:if="${user.userID == session.userId and user.userID != 1}" class="current-user-badge">
                     <i class="fas fa-user"></i> Tài khoản hiện tại
                 </span>
 
-                <!-- Hiển thị actions cho user khác -->
-                <div th:unless="${user.userID == session.userId}">
+                <!-- Hiển thị actions cho user khác (trừ userID 1 và user hiện tại) -->
+                <div th:if="${user.userID != session.userId and user.userID != 1}">
                     <a th:href="@{|/${role}/users/edit/${user.userID}|}" class="action-link action-edit">
-                        <i class="fas fa-edit"></i> Sửa
+                        <i class="fas fa-edit"></i>
                     </a>
                     <span style="color: #ddd;">|</span>
                     <a th:href="@{|/${role}/users/delete/${user.userID}|}"
                        onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?')"
                        class="action-link action-delete">
-                        <i class="fas fa-trash"></i> Xóa
+                        <i class="fas fa-trash"></i>
                     </a>
                 </div>
             </td>
@@ -131,4 +146,14 @@
     </div>
 </div>
 </body>
+<script>
+    // Tự động ẩn thông báo sau 3 giây
+    setTimeout(() => {
+        document.querySelectorAll('.alert').forEach(el => {
+            el.style.transition = "opacity 0.5s";
+            el.style.opacity = "0";
+            setTimeout(() => el.remove(), 500);
+        });
+    }, 3000);
+</script>
 </html>

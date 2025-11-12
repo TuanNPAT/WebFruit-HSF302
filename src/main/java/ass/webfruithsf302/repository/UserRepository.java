@@ -19,4 +19,12 @@ public interface UserRepository extends JpaRepository<UserEntity,Long> {
      Page<UserEntity> findByFullNameOrPhone(@Param("keyword") String keyword, Pageable pageable);
 
 
+     @Query("SELECT u FROM UserEntity u LEFT JOIN u.role r " +
+             "ORDER BY " +
+             "CASE r.roleName " +
+             "WHEN 'ADMIN' THEN 1 " +
+             "WHEN 'STAFF' THEN 2 " +
+             "WHEN 'CUSTOMER' THEN 3 " +
+             "ELSE 4 END")
+     Page<UserEntity> findAllUsersWithRoleOrder(Pageable pageable);
 }
