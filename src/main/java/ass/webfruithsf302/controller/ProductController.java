@@ -23,6 +23,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import ass.webfruithsf302.entity.ReviewEntity;
+import ass.webfruithsf302.service.ReviewService;
 
 import java.util.List;
 
@@ -32,6 +34,7 @@ public class ProductController {
     @Autowired private CategoryService categoryService;
     @Autowired private ProductService productService;
     @Autowired private CartService cartService;
+    @Autowired private ReviewService reviewService;
 
     @ModelAttribute("categories")
     public List<CategoryEntity> getCategories() {
@@ -214,5 +217,55 @@ public class ProductController {
         return "home";
     }
 
+    @GetMapping("/product/{id}")
+    public String productDetail(@PathVariable("id") Long id, Model model, HttpSession session) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
 
+        ProductEntity product = productService.getProductById(id);
+        if (product == null || product.isDeleted()) {
+            return "redirect:/home";
+        }
+
+        List<ReviewEntity> reviews = reviewService.getReviewsByProductId(id);
+        Long totalReviews = reviewService.countReviews(id);
+        Double avgRating = reviewService.calculateAvgRating(id);
+
+        model.addAttribute("product", product);
+        model.addAttribute("reviews", reviews);
+        model.addAttribute("totalReviews", totalReviews);
+        model.addAttribute("avgRating", avgRating);
+        model.addAttribute("user", user);
+
+        CartEntity cart = user != null ? cartService.getCartByUserID(user.getUserID()) : null;
+        session.setAttribute("cartCount", cart != null ? cart.getItems().size() : 0);
+
+        return "products/detail";
+    }
+
+    @PostMapping("/product/{id}/review")
+    public String addReview(@PathVariable("id") Long productId,
+                            @RequestParam("rating") int rating,
+                            @RequestParam("comment") String comment,
+                            HttpSession session) {
+
+        UserEntity user = (UserEntity) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        ProductEntity product = productService.getProductById(productId);
+        if (product == null) {
+            return "redirect:/home";
+        }
+
+        ReviewEntity review = new ReviewEntity();
+        review.setProduct(product);
+        review.setUser(user);
+        review.setRating(rating);
+        review.setComment(comment);
+
+        reviewService.saveReview(review);
+
+        return "redirect:/product/" + productId + "#reviews";
+    }
 }

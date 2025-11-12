@@ -969,7 +969,7 @@ public class DataInittializer implements CommandLineRunner {
         review1.setRating(5);
         review1.setComment("Xoài rất ngon và ngọt, sẽ mua lại!");
         review1.setCreatedAt(java.time.LocalDate.now());
-        reviewService.addReview(review1);
+        reviewService.saveReview(review1);
 
         ReviewEntity review2 = new ReviewEntity();
         review2.setUser(user4);
@@ -977,6 +977,6 @@ public class DataInittializer implements CommandLineRunner {
         review2.setRating(4);
         review2.setComment("Măng cụt tươi, múi to nhưng có vài trái bị sâu");
         review2.setCreatedAt(java.time.LocalDate.now().minusDays(2));
-        reviewService.addReview(review2);
+        reviewService.saveReview(review2);
     }
 }

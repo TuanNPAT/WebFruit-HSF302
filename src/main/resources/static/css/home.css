@@ -169,3 +169,33 @@ h2 {
 .pagination-list li.disabled {
     opacity: 0.6;
 }
+.product-card {
+    position: relative;
+}
+
+.product-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    transition: all 0.3s ease;
+}
+
+.product-link:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-image {
+    transition: transform 0.3s ease;
+}
+
+.product-card form {
+    padding: 0 16px 16px;
+    margin: 0;
+}
+
+.add-to-cart {
+    position: relative;
+    z-index: 10;
+}

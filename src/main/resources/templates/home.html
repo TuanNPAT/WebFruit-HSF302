@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <title>Trang chủ | Web Fruit</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" th:href="@{/css/header.css}">
-  <link rel="stylesheet" th:href="@{/css/footer.css}">
-  <link rel="stylesheet" th:href="@{/css/home.css}">
+    <meta charset="UTF-8">
+    <title>Trang chủ | Web Fruit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
 </head>
 <body>
 
@@ -14,63 +14,70 @@
 <div th:replace="fragments/header :: site-header"></div>
 
 <main>
-  <h1>Chào mừng bạn đến với Web Fruit 🍎</h1>
+    <h1>Chào mừng bạn đến với Web Fruit 🍎</h1>
 
-  <div th:if="${selectedCategoryName != null}">
-    <h2 th:text="'Danh mục: ' + ${selectedCategoryName}"></h2>
-  </div>
-
-  <div class="product-grid">
-    <div th:each="product : ${products}" class="product-card">
-      <img th:src="${product.imageURL}" alt="Ảnh sản phẩm" class="product-image">
-
-      <div class="product-info">
-        <div class="product-name" th:text="${product.name}"></div>
-        <div class="product-price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '₫'"></div>
-        <form th:action="@{'/cart/add/' + ${product.id}}" method="post">
-          <button type="submit" class="add-to-cart">
-            <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
-          </button>
-        </form>
-      </div>
+    <div th:if="${selectedCategoryName != null}">
+        <h2 th:text="'Danh mục: ' + ${selectedCategoryName}"></h2>
     </div>
-  </div>
+
+    <div class="product-grid">
+        <!-- ⭐ PHẦN NÀY ĐÃ ĐƯỢC SỬA -->
+        <div th:each="product : ${products}" class="product-card">
+            <!-- THÊM LINK BỌC HÌNH ẢNH VÀ THÔNG TIN -->
+            <a th:href="@{/product/{id}(id=${product.id})}" class="product-link">
+                <img th:src="${product.imageURL}" alt="Ảnh sản phẩm" class="product-image">
+
+                <div class="product-info">
+                    <div class="product-name" th:text="${product.name}"></div>
+                    <div class="product-price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '₫'"></div>
+                </div>
+            </a>
+
+            <!-- FORM THÊM GIỎ HÀNG ĐẶT RA NGOÀI LINK -->
+            <form th:action="@{'/cart/add/' + ${product.id}}" method="post" onclick="event.stopPropagation();">
+                <button type="submit" class="add-to-cart">
+                    <i class="fa-solid fa-cart-plus"></i> Thêm giỏ hàng
+                </button>
+            </form>
+        </div>
+        <!-- ⭐ KẾT THÚC PHẦN SỬA -->
+    </div>
 
 
-  <!-- Pagination -->
-  <div class="pagination" th:if="${totalPages != null and totalPages > 1}">
-    <ul class="pagination-list">
-      <li th:classappend="${currentPage == 1} ? 'disabled'">
-        <a th:if="${currentPage > 1}"
-           th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage - 1}, keyword=${keyword})} : @{/home(page=${currentPage - 1}, keyword=${keyword})}"
-           class="pagination-link">
-          « Trước
-        </a>
-        <span th:if="${currentPage == 1}" class="pagination-disabled">
+    <!-- Pagination -->
+    <div class="pagination" th:if="${totalPages != null and totalPages > 1}">
+        <ul class="pagination-list">
+            <li th:classappend="${currentPage == 1} ? 'disabled'">
+                <a th:if="${currentPage > 1}"
+                   th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage - 1}, keyword=${keyword})} : @{/home(page=${currentPage - 1}, keyword=${keyword})}"
+                   class="pagination-link">
+                    « Trước
+                </a>
+                <span th:if="${currentPage == 1}" class="pagination-disabled">
           « Trước
         </span>
-      </li>
+            </li>
 
-      <li th:each="i : ${#numbers.sequence(1, totalPages)}"
-          th:classappend="${i == currentPage} ? 'active'">
-        <a th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${i}, keyword=${keyword})} : @{/home(page=${i}, keyword=${keyword})}"
-           th:text="${i}"
-           class="pagination-link">
-        </a>
-      </li>
+            <li th:each="i : ${#numbers.sequence(1, totalPages)}"
+                th:classappend="${i == currentPage} ? 'active'">
+                <a th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${i}, keyword=${keyword})} : @{/home(page=${i}, keyword=${keyword})}"
+                   th:text="${i}"
+                   class="pagination-link">
+                </a>
+            </li>
 
-      <li th:classappend="${currentPage == totalPages} ? 'disabled'">
-        <a th:if="${currentPage < totalPages}"
-           th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage + 1}, keyword=${keyword})} : @{/home(page=${currentPage + 1}, keyword=${keyword})}"
-           class="pagination-link">
-          Tiếp »
-        </a>
-        <span th:if="${currentPage == totalPages}" class="pagination-disabled">
+            <li th:classappend="${currentPage == totalPages} ? 'disabled'">
+                <a th:if="${currentPage < totalPages}"
+                   th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage + 1}, keyword=${keyword})} : @{/home(page=${currentPage + 1}, keyword=${keyword})}"
+                   class="pagination-link">
+                    Tiếp »
+                </a>
+                <span th:if="${currentPage == totalPages}" class="pagination-disabled">
           Tiếp »
         </span>
-      </li>
-    </ul>
-  </div>
+            </li>
+        </ul>
+    </div>
 
 </main>
 

@@ -17,6 +17,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ReviewEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -40,7 +41,11 @@ public class ReviewEntity {
     @Nationalized
     private String comment;
 
-
     @Column(name = "created_at")
     private LocalDate createdAt;
+
+    @PrePersist
+    public void onCreate() {
+        this.createdAt = LocalDate.now();
+    }
 }

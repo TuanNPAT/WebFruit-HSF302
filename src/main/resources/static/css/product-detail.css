@@ -1,0 +1,506 @@
+/* ==================== RESET ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fafafa;
+    color: #333;
+}
+
+/* ==================== CONTAINER ==================== */
+.detail-page {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+
+/* ==================== BREADCRUMB ==================== */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.breadcrumb a {
+    color: #27ae60;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb i {
+    font-size: 10px;
+}
+
+/* ==================== LAYOUT CHÍNH ==================== */
+.product-container {
+    display: grid !important;
+    grid-template-columns: 45% 55% !important;
+    gap: 40px !important;
+    margin-bottom: 50px !important;
+    align-items: start !important;
+}
+
+/* ==================== LEFT: HÌNH ẢNH ==================== */
+.image-section {
+    background: white !important;
+    border-radius: 16px !important;
+    padding: 30px !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important;
+    max-width: 550px !important;
+}
+
+.main-image-wrapper {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.main-product-image {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 450px !important;
+    object-fit: contain !important;
+    border-radius: 12px !important;
+}
+
+/* ==================== RIGHT: THÔNG TIN ==================== */
+.info-section {
+    background: white !important;
+    border-radius: 16px !important;
+    padding: 30px !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important;
+}
+
+.product-name {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #222 !important;
+    margin-bottom: 20px !important;
+}
+
+.price-box {
+    background: #27ae60 !important;
+    padding: 20px !important;
+    border-radius: 12px !important;
+    margin-bottom: 25px !important;
+    text-align: center !important;
+}
+
+.price {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    color: white !important;
+}
+
+.product-meta-info {
+    margin-bottom: 25px !important;
+    padding: 20px !important;
+    background: #f8f9fa !important;
+    border-radius: 10px !important;
+}
+
+.meta-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    padding: 10px 0 !important;
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+.meta-row:last-child {
+    border-bottom: none !important;
+}
+
+.meta-row .label {
+    font-weight: 600 !important;
+    color: #555 !important;
+}
+
+.meta-row .value {
+    color: #222 !important;
+}
+
+.stock-badge {
+    padding: 6px 14px !important;
+    border-radius: 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+.stock-badge.available {
+    background: #d4edda !important;
+    color: #27ae60 !important;
+}
+
+.stock-badge.unavailable {
+    background: #f8d7da !important;
+    color: #e53e3e !important;
+}
+
+.rating-display {
+    margin-bottom: 25px !important;
+    padding: 15px !important;
+    background: #fff9e6 !important;
+    border-radius: 10px !important;
+}
+
+.stars-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.stars-row i {
+    color: #ffc107 !important;
+    font-size: 18px !important;
+}
+
+.rating-number {
+    font-weight: 700 !important;
+    color: #222 !important;
+}
+
+.review-count {
+    color: #666 !important;
+}
+
+/* ==================== FORM MUA HÀNG ==================== */
+.purchase-form {
+    margin-bottom: 30px !important;
+}
+
+.quantity-section {
+    margin-bottom: 20px !important;
+}
+
+.qty-label {
+    display: block !important;
+    font-weight: 600 !important;
+    margin-bottom: 10px !important;
+}
+
+.qty-selector {
+    display: flex !important;
+    align-items: center !important;
+    width: fit-content !important;
+    border: 2px solid #ddd !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+.qty-btn {
+    background: #f8f9fa !important;
+    border: none !important;
+    width: 45px !important;
+    height: 45px !important;
+    cursor: pointer !important;
+    color: #27ae60 !important;
+    font-size: 16px !important;
+}
+
+.qty-btn:hover {
+    background: #e9ecef !important;
+}
+
+#quantity {
+    border: none !important;
+    width: 70px !important;
+    text-align: center !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+
+.action-buttons {
+    display: flex !important;
+    gap: 15px !important;
+}
+
+.btn-buy-now,
+.btn-add-cart {
+    flex: 1 !important;
+    padding: 16px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
+
+.btn-buy-now {
+    background: #27ae60 !important;
+    color: white !important;
+}
+
+.btn-buy-now:hover {
+    background: #219150 !important;
+}
+
+.btn-add-cart {
+    background: white !important;
+    color: #27ae60 !important;
+    border: 2px solid #27ae60 !important;
+}
+
+.btn-add-cart:hover {
+    background: #27ae60 !important;
+    color: white !important;
+}
+
+/* ==================== CAM KẾT DỊCH VỤ ==================== */
+.benefits-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 15px !important;
+}
+
+.benefit-item {
+    display: flex !important;
+    gap: 12px !important;
+    padding: 15px !important;
+    background: #f8f9fa !important;
+    border-radius: 10px !important;
+}
+
+.benefit-icon {
+    width: 40px !important;
+    height: 40px !important;
+    background: #27ae60 !important;
+    color: white !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 18px !important;
+    flex-shrink: 0 !important;
+}
+
+.benefit-text strong {
+    display: block !important;
+    font-size: 14px !important;
+    margin-bottom: 4px !important;
+}
+
+.benefit-text p {
+    font-size: 12px !important;
+    color: #666 !important;
+    margin: 0 !important;
+}
+
+/* ==================== PHẦN DƯỚI ==================== */
+.bottom-section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 30px !important;
+}
+
+.description-card,
+.reviews-card {
+    background: white !important;
+    border-radius: 16px !important;
+    padding: 30px !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important;
+}
+
+.section-title {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: #222 !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 15px !important;
+    border-bottom: 2px solid #e9ecef !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.section-title i {
+    color: #27ae60 !important;
+}
+
+.description-content {
+    line-height: 1.8 !important;
+    color: #555 !important;
+}
+
+/* ==================== REVIEWS ==================== */
+.review-summary {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%) !important;
+    padding: 30px !important;
+    border-radius: 12px !important;
+    text-align: center !important;
+    margin-bottom: 30px !important;
+    color: white !important;
+}
+
+.big-rating {
+    font-size: 56px !important;
+    font-weight: 800 !important;
+    margin-bottom: 10px !important;
+}
+
+.stars-large {
+    font-size: 24px !important;
+    margin-bottom: 10px !important;
+}
+
+.total-count {
+    font-size: 16px !important;
+}
+
+.write-review-section {
+    background: #f8f9fa !important;
+    padding: 25px !important;
+    border-radius: 12px !important;
+    margin-bottom: 30px !important;
+}
+
+.write-review-section h3 {
+    font-size: 18px !important;
+    margin-bottom: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.stars-input {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin-bottom: 15px !important;
+}
+
+.stars-input input {
+    display: none !important;
+}
+
+.stars-input label {
+    font-size: 32px !important;
+    color: #ddd !important;
+    cursor: pointer !important;
+}
+
+.stars-input label:hover,
+.stars-input input:checked ~ label {
+    color: #ffc107 !important;
+}
+
+.comment-field textarea {
+    width: 100% !important;
+    padding: 15px !important;
+    border: 2px solid #ddd !important;
+    border-radius: 10px !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    margin-bottom: 15px !important;
+}
+
+.btn-submit-review {
+    background: #27ae60 !important;
+    color: white !important;
+    border: none !important;
+    padding: 14px 30px !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+.btn-submit-review:hover {
+    background: #219150 !important;
+}
+
+.review-item {
+    padding: 25px 0 !important;
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+.review-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-bottom: 15px !important;
+}
+
+.reviewer {
+    display: flex !important;
+    gap: 15px !important;
+}
+
+.avatar-circle {
+    width: 50px !important;
+    height: 50px !important;
+    background: #e9ecef !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 24px !important;
+    color: #999 !important;
+}
+
+.reviewer-name {
+    font-weight: 600 !important;
+    color: #222 !important;
+}
+
+.review-date {
+    font-size: 13px !important;
+    color: #999 !important;
+}
+
+.review-rating i {
+    color: #ffc107 !important;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+    .product-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    .image-section {
+        max-width: 100% !important;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .detail-page {
+        padding: 15px !important;
+    }
+
+    .product-name {
+        font-size: 20px !important;
+    }
+
+    .price {
+        font-size: 28px !important;
+    }
+
+    .action-buttons {
+        flex-direction: column !important;
+    }
+}
