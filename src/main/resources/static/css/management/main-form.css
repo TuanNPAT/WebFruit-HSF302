@@ -1,32 +1,32 @@
 /* product.css - Styles cho trang quản lý sản phẩm */
 
 /* Table styles */
-.product-table {
+.management-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
-.product-table th,
-.product-table td {
+.management-table th,
+.management-table td {
     border: 1px solid #ddd;
     padding: 12px;
     text-align: left;
 }
 
-.product-table th {
+.management-table th {
     background-color: #f8f9fa;
     font-weight: 600;
     color: #333;
     border-bottom: 2px solid #dee2e6;
 }
 
-.product-table tr:nth-child(even) {
+.management-table tr:nth-child(even) {
     background-color: #f8f9fa;
 }
 
-.product-table tr:hover {
+.management-table tr:hover {
     background-color: #e9ecef;
 }
 

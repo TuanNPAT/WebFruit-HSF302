@@ -101,6 +101,48 @@ public class CategoryController {
         return "redirect:/" + role.toLowerCase() + "/categories";
     }
 
+    @GetMapping({"/admin/categories/soft-delete/{id}", "/staff/categories/soft-delete/{id}"})
+    public String softDeleteCategory(@PathVariable("id") Long id, HttpSession session) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
+        String role = (String) session.getAttribute("role");
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        if (!("ADMIN".equalsIgnoreCase(role) || "STAFF".equalsIgnoreCase(role))) {
+            return "redirect:/access-denied";
+        }
+
+        CategoryEntity category = categoryService.getCategoryById(id);
+        if (category == null) {
+            return "redirect:/" + role.toLowerCase() + "/categories";
+        }
+
+        categoryService.softDeleteCategory(id);
+        return "redirect:/" + role.toLowerCase() + "/categories";
+    }
+
+    @GetMapping({"/admin/categories/restore/{id}", "/staff/categories/restore/{id}"})
+    public String restoreCategory(@PathVariable("id") Long id, HttpSession session) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
+        String role = (String) session.getAttribute("role");
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        if (!("ADMIN".equalsIgnoreCase(role) || "STAFF".equalsIgnoreCase(role))) {
+            return "redirect:/access-denied";
+        }
+
+        CategoryEntity category = categoryService.getCategoryById(id);
+        if (category == null) {
+            return "redirect:/" + role.toLowerCase() + "/categories";
+        }
+
+        categoryService.restoreCategory(id);
+        return "redirect:/" + role.toLowerCase() + "/categories";
+    }
+
     @GetMapping({"/admin/categories/delete/{id}", "/staff/categories/delete/{id}"})
     public String deleteProduct(@PathVariable("id") Long id, HttpSession session,Model model) {
         UserEntity user = (UserEntity) session.getAttribute("user");
