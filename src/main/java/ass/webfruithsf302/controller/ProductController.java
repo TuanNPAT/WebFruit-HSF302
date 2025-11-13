@@ -9,6 +9,7 @@ import ass.webfruithsf302.service.ProductService;
 import ass.webfruithsf302.service.UserService;
 import ass.webfruithsf302.service.CartService;
 import ass.webfruithsf302.entity.CartEntity;
+import ass.webfruithsf302.entity.CartItemEntity;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -125,7 +126,6 @@ public class ProductController {
         return "redirect:/" + role.toLowerCase() + "/products";
     }
 
-    // Xóa cứng (giữ nguyên như cũ)
     @GetMapping("/admin/products/delete/{id}")
     public String deleteProduct(@PathVariable("id") Long id, HttpSession session) {
         UserEntity user = (UserEntity) session.getAttribute("user");
@@ -204,15 +204,22 @@ public class ProductController {
         model.addAttribute("keyword", keyword);
         model.addAttribute("user", user);
 
-
         CategoryEntity selectedCategory = categoryService.getCategoryById(categoryId);
         if (selectedCategory != null) {
             model.addAttribute("selectedCategoryName", selectedCategory.getName());
             model.addAttribute("selectedCategoryId", selectedCategory.getId());
         }
 
-        CartEntity cart = user != null ? cartService.getCartByUserID(user.getUserID()) : null;
-        session.setAttribute("cartCount", cart != null ? cart.getItems().size() : 0);
+        // ⭐ SỬA PHẦN NÀY - Tính tổng số lượng sản phẩm
+        if (user != null) {
+            CartEntity cart = cartService.getCartByUserID(user.getUserID());
+            int totalItems = cart != null ? cart.getItems().stream()
+                    .mapToInt(CartItemEntity::getQuantity)
+                    .sum() : 0;
+            session.setAttribute("cartCount", totalItems);
+        } else {
+            session.setAttribute("cartCount", 0);
+        }
 
         return "home";
     }
@@ -236,8 +243,16 @@ public class ProductController {
         model.addAttribute("avgRating", avgRating);
         model.addAttribute("user", user);
 
-        CartEntity cart = user != null ? cartService.getCartByUserID(user.getUserID()) : null;
-        session.setAttribute("cartCount", cart != null ? cart.getItems().size() : 0);
+        // ⭐ SỬA PHẦN NÀY - Tính tổng số lượng sản phẩm
+        if (user != null) {
+            CartEntity cart = cartService.getCartByUserID(user.getUserID());
+            int totalItems = cart != null ? cart.getItems().stream()
+                    .mapToInt(CartItemEntity::getQuantity)
+                    .sum() : 0;
+            session.setAttribute("cartCount", totalItems);
+        } else {
+            session.setAttribute("cartCount", 0);
+        }
 
         return "products/detail";
     }

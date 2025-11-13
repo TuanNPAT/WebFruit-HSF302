@@ -244,6 +244,7 @@ body {
     align-items: center !important;
     justify-content: center !important;
     gap: 10px !important;
+    transition: all 0.3s ease !important;
 }
 
 .btn-buy-now {
@@ -251,8 +252,10 @@ body {
     color: white !important;
 }
 
-.btn-buy-now:hover {
+.btn-buy-now:hover:not(:disabled) {
     background: #219150 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
 }
 
 .btn-add-cart {
@@ -261,9 +264,20 @@ body {
     border: 2px solid #27ae60 !important;
 }
 
-.btn-add-cart:hover {
+.btn-add-cart:hover:not(:disabled) {
     background: #27ae60 !important;
     color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.btn-buy-now:disabled,
+.btn-add-cart:disabled {
+    background: #ddd !important;
+    color: #999 !important;
+    border-color: #ddd !important;
+    cursor: not-allowed !important;
+    transform: none !important;
 }
 
 /* ==================== CAM KẾT DỊCH VỤ ==================== */
@@ -342,6 +356,11 @@ body {
     color: #555 !important;
 }
 
+.no-description {
+    color: #999 !important;
+    font-style: italic !important;
+}
+
 /* ==================== REVIEWS ==================== */
 .review-summary {
     background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%) !important;
@@ -380,6 +399,24 @@ body {
     display: flex !important;
     align-items: center !important;
     gap: 8px !important;
+    color: #222 !important;
+}
+
+.write-review-section h3 i {
+    color: #27ae60 !important;
+}
+
+.review-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+}
+
+.star-rating-input label {
+    display: block !important;
+    font-weight: 600 !important;
+    margin-bottom: 10px !important;
+    color: #333 !important;
 }
 
 .stars-input {
@@ -398,11 +435,21 @@ body {
     font-size: 32px !important;
     color: #ddd !important;
     cursor: pointer !important;
+    transition: all 0.2s ease !important;
 }
 
 .stars-input label:hover,
+.stars-input label:hover ~ label,
 .stars-input input:checked ~ label {
     color: #ffc107 !important;
+    transform: scale(1.1);
+}
+
+.comment-field label {
+    display: block !important;
+    font-weight: 600 !important;
+    margin-bottom: 10px !important;
+    color: #333 !important;
 }
 
 .comment-field textarea {
@@ -412,7 +459,13 @@ body {
     border-radius: 10px !important;
     font-family: inherit !important;
     font-size: 14px !important;
-    margin-bottom: 15px !important;
+    resize: vertical !important;
+    transition: border-color 0.2s !important;
+}
+
+.comment-field textarea:focus {
+    outline: none !important;
+    border-color: #27ae60 !important;
 }
 
 .btn-submit-review {
@@ -424,10 +477,77 @@ body {
     font-size: 16px !important;
     font-weight: 600 !important;
     cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    align-self: flex-start !important;
+    transition: all 0.3s ease !important;
 }
 
 .btn-submit-review:hover {
     background: #219150 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.login-required {
+    background: #fff3cd !important;
+    padding: 25px !important;
+    border-radius: 12px !important;
+    text-align: center !important;
+    margin-bottom: 30px !important;
+    border: 2px solid #ffc107 !important;
+}
+
+.login-required i {
+    font-size: 40px !important;
+    color: #f39c12 !important;
+    margin-bottom: 10px !important;
+}
+
+.login-required p {
+    color: #856404 !important;
+    font-size: 15px !important;
+    margin: 0 !important;
+}
+
+.login-required a {
+    color: #27ae60 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.login-required a:hover {
+    text-decoration: underline !important;
+}
+
+.reviews-list {
+    margin-top: 20px !important;
+}
+
+.list-title {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    color: #222 !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #e9ecef !important;
+}
+
+.no-reviews {
+    text-align: center !important;
+    padding: 50px 20px !important;
+    color: #999 !important;
+}
+
+.no-reviews i {
+    font-size: 56px !important;
+    margin-bottom: 15px !important;
+    opacity: 0.5 !important;
+}
+
+.no-reviews p {
+    font-size: 15px !important;
 }
 
 .review-item {
@@ -435,14 +555,20 @@ body {
     border-bottom: 1px solid #e9ecef !important;
 }
 
+.review-item:last-child {
+    border-bottom: none !important;
+}
+
 .review-header {
     display: flex !important;
     justify-content: space-between !important;
+    align-items: center !important;
     margin-bottom: 15px !important;
 }
 
 .reviewer {
     display: flex !important;
+    align-items: center !important;
     gap: 15px !important;
 }
 
@@ -456,11 +582,18 @@ body {
     justify-content: center !important;
     font-size: 24px !important;
     color: #999 !important;
+    flex-shrink: 0 !important;
+}
+
+.reviewer-info {
+    display: flex !important;
+    flex-direction: column !important;
 }
 
 .reviewer-name {
     font-weight: 600 !important;
     color: #222 !important;
+    font-size: 16px !important;
 }
 
 .review-date {
@@ -468,8 +601,72 @@ body {
     color: #999 !important;
 }
 
-.review-rating i {
+.review-rating {
     color: #ffc107 !important;
+    font-size: 16px !important;
+}
+
+.review-rating i {
+    margin: 0 2px !important;
+}
+
+.review-comment {
+    color: #555 !important;
+    line-height: 1.8 !important;
+    padding-left: 65px !important;
+}
+
+/* ⭐ ==================== NOTIFICATION - PHẦN MỚI THÊM ==================== */
+.cart-notification {
+    position: fixed !important;
+    top: 45px !important;
+    right: 30px !important;
+    background: #27ae60 !important;
+    color: white !important;
+    padding: 18px 28px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.25) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    z-index: 99999 !important;
+    animation: slideInRight 0.4s ease !important;
+}
+
+.cart-notification.error {
+    background: #e74c3c !important;
+}
+
+.cart-notification i {
+    font-size: 22px !important;
+}
+
+.cart-notification.hide {
+    animation: slideOutRight 0.4s ease forwards !important;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(450px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(450px);
+        opacity: 0;
+    }
 }
 
 /* ==================== RESPONSIVE ==================== */
@@ -484,6 +681,13 @@ body {
 
     .benefits-grid {
         grid-template-columns: 1fr !important;
+    }
+
+    .cart-notification {
+        top: 80px !important;
+        right: 15px !important;
+        left: 15px !important;
+        padding: 15px 20px !important;
     }
 }
 
@@ -502,5 +706,47 @@ body {
 
     .action-buttons {
         flex-direction: column !important;
+    }
+
+    .cart-notification {
+        font-size: 14px !important;
+        padding: 12px 16px !important;
+    }
+
+    .cart-notification i {
+        font-size: 18px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-name {
+        font-size: 18px !important;
+    }
+
+    .price {
+        font-size: 24px !important;
+    }
+
+    .benefit-text strong {
+        font-size: 13px !important;
+    }
+
+    .benefit-text p {
+        font-size: 11px !important;
+    }
+    /* Animation cho số lượng giỏ hàng */
+    @keyframes bounce {
+        0%, 100% {
+            transform: scale(1);
+        }
+        25% {
+            transform: scale(1.3);
+        }
+        50% {
+            transform: scale(0.9);
+        }
+        75% {
+            transform: scale(1.2);
+        }
     }
 }
