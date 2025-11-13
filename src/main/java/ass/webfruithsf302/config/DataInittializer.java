@@ -75,7 +75,7 @@ public class DataInittializer implements CommandLineRunner {
         // ========== TẠO USERS ==========
         // Admin
         UserEntity user1 = new UserEntity();
-        user1.setFullName("Nguyễn Văn Admin");
+        user1.setFullName("Master Admin");
         user1.setEmail("admin@fruitstore.com");
         user1.setPassword("admin123");
         user1.setPhone("0901234567");
@@ -92,6 +92,90 @@ public class DataInittializer implements CommandLineRunner {
         user2.setAddress("456 Lê Lợi, Quận 3, TP.HCM");
         user2.setRole(role2);
         userService.addUser(user2);
+
+        // ========== THÊM 4 ADMIN ==========
+
+// Admin 1
+        UserEntity admin1 = new UserEntity();
+        admin1.setFullName("Nguyễn Văn Quản Trị");
+        admin1.setEmail("admin1@fruitstore.com");
+        admin1.setPassword("admin123");
+        admin1.setPhone("0901111111");
+        admin1.setAddress("123 Lê Duẩn, Quận 1, TP.HCM");
+        admin1.setRole(role1);
+        userService.addUser(admin1);
+
+// Admin 2
+        UserEntity admin2 = new UserEntity();
+        admin2.setFullName("Trần Thị Quản Lý");
+        admin2.setEmail("admin2@fruitstore.com");
+        admin2.setPassword("admin123");
+        admin2.setPhone("0902222222");
+        admin2.setAddress("456 Pasteur, Quận 3, TP.HCM");
+        admin2.setRole(role1);
+        userService.addUser(admin2);
+
+// Admin 3
+        UserEntity admin3 = new UserEntity();
+        admin3.setFullName("Lê Hoàng Admin");
+        admin3.setEmail("admin3@fruitstore.com");
+        admin3.setPassword("admin123");
+        admin3.setPhone("0903333333");
+        admin3.setAddress("789 Nguyễn Huệ, Quận 1, TP.HCM");
+        admin3.setRole(role1);
+        userService.addUser(admin3);
+
+// Admin 4
+        UserEntity admin4 = new UserEntity();
+        admin4.setFullName("Phạm Minh Administrator");
+        admin4.setEmail("admin4@fruitstore.com");
+        admin4.setPassword("admin123");
+        admin4.setPhone("0904444444");
+        admin4.setAddress("321 Lý Tự Trọng, Quận 1, TP.HCM");
+        admin4.setRole(role1);
+        userService.addUser(admin4);
+
+// ========== THÊM 4 STAFF ==========
+
+// Staff 1
+        UserEntity staff1 = new UserEntity();
+        staff1.setFullName("Hoàng Văn Nhân Viên");
+        staff1.setEmail("staff1@fruitstore.com");
+        staff1.setPassword("staff123");
+        staff1.setPhone("0905555555");
+        staff1.setAddress("111 Võ Văn Tần, Quận 3, TP.HCM");
+        staff1.setRole(role2);
+        userService.addUser(staff1);
+
+// Staff 2
+        UserEntity staff2 = new UserEntity();
+        staff2.setFullName("Đặng Thị Thu Ngân");
+        staff2.setEmail("staff2@fruitstore.com");
+        staff2.setPassword("staff123");
+        staff2.setPhone("0906666666");
+        staff2.setAddress("222 Hai Bà Trưng, Quận 1, TP.HCM");
+        staff2.setRole(role2);
+        userService.addUser(staff2);
+
+// Staff 3
+        UserEntity staff3 = new UserEntity();
+        staff3.setFullName("Vũ Minh Nhật");
+        staff3.setEmail("staff3@fruitstore.com");
+        staff3.setPassword("staff123");
+        staff3.setPhone("0907777777");
+        staff3.setAddress("333 Lê Lợi, Quận 1, TP.HCM");
+        staff3.setRole(role2);
+        userService.addUser(staff3);
+
+// Staff 4
+        UserEntity staff4 = new UserEntity();
+        staff4.setFullName("Ngô Thị Kim Chi");
+        staff4.setEmail("staff4@fruitstore.com");
+        staff4.setPassword("staff123");
+        staff4.setPhone("0908888888");
+        staff4.setAddress("444 Trần Hưng Đạo, Quận 5, TP.HCM");
+        staff4.setRole(role2);
+        userService.addUser(staff4);
 
         // Customer 1
         UserEntity user3 = new UserEntity();

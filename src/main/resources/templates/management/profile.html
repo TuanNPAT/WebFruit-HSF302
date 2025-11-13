@@ -57,26 +57,48 @@
         .profile-actions {
             text-align: right;
             margin-top: 30px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
         }
-        .profile-actions a {
-            display: inline-block;
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             text-decoration: none;
             color: white;
-            background-color: #4CAF50;
             padding: 10px 18px;
             border-radius: 6px;
-            margin-left: 8px;
             font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
-        .profile-actions a.secondary {
+        .btn-edit {
+            background-color: #4CAF50;
+        }
+        .btn-edit:hover {
+            background-color: #45a049;
+        }
+        .btn-change-password {
+            background-color: #FF9800;
+        }
+        .btn-change-password:hover {
+            background-color: #f57c00;
+        }
+        .btn-secondary {
             background-color: #2196F3;
         }
-        .profile-actions a:hover {
-            opacity: 0.9;
+        .btn-secondary:hover {
+            background-color: #0b7dda;
         }
         @media (max-width: 768px) {
             .content { margin-left: 0; padding: 15px; }
             .profile-grid { grid-template-columns: 1fr; }
+            .profile-actions {
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -103,8 +125,13 @@
 
         <div class="profile-actions">
             <!-- Nút chỉnh sửa -->
-            <a th:href="@{'/' + ${role} + '/profile/edit'}">
+            <a th:href="@{'/' + ${role} + '/profile/edit'}" class="btn btn-edit">
                 <i class="fa-solid fa-pen"></i> Chỉnh sửa
+            </a>
+
+            <!-- Nút đổi mật khẩu -->
+            <a th:href="@{'/' + ${role} + '/change-password'}" class="btn btn-change-password">
+                <i class="fa-solid fa-key"></i> Đổi mật khẩu
             </a>
         </div>
     </div>

@@ -16,5 +16,6 @@ public interface UserService {
     public Long countUsers();
     public UserEntity getUserById(Long id);
     public void updateUser(Long id, UserEntity user, String newPassword);
+    void deleteUser(Long id);
 
 }

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chỉnh sửa hồ sơ cá nhân</title>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/management/management-form.css}">
+    <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div th:replace="fragments/navbar :: sidebar"></div>
+
+<!-- Nội dung chính -->
+<div style="margin-left:240px; padding:25px;">
+    <div class="form-header">
+        <h1>Chỉnh sửa hồ sơ cá nhân</h1>
+
+        <!-- Nút quay lại trang profile -->
+        <a th:href="@{|/${role}/profile|}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="form-container">
+        <form th:action="@{|/${role}/profile/edit|}"
+              th:object="${user}" method="post">
+
+            <input type="hidden" th:field="*{userID}" />
+
+            <!-- Họ tên -->
+            <div class="form-group">
+                <label for="fullName" class="form-label required">Họ và tên</label>
+                <input type="text" id="fullName" th:field="*{fullName}" class="form-control"
+                       placeholder="Nhập họ và tên đầy đủ" required maxlength="100">
+            </div>
+
+            <!-- Hàng ngang: Email và Số điện thoại -->
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" th:field="*{email}" class="form-control"
+                               placeholder="user@example.com" maxlength="100">
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="phone" class="form-label required">Số điện thoại</label>
+                        <input type="text" id="phone" th:field="*{phone}" class="form-control"
+                               placeholder="Nhập số điện thoại" required maxlength="20">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vai trò (readonly) -->
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label class="form-label">Vai trò</label>
+                        <input type="text" class="form-control"
+                               th:value="${user.role.roleName}" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Địa chỉ -->
+            <div class="form-group">
+                <label for="address" class="form-label">Địa chỉ</label>
+                <textarea id="address" th:field="*{address}" class="form-control"
+                          placeholder="Nhập địa chỉ đầy đủ" maxlength="255"></textarea>
+            </div>
+
+
+            <!-- Thông tin ngày tạo/cập nhật (readonly) -->
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label class="form-label">Ngày tạo</label>
+                        <input type="text" class="form-control"
+                               th:value="${user.createdAt != null ? #temporals.format(user.createdAt, 'dd/MM/yyyy HH:mm') : 'N/A'}"
+                               readonly>
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label class="form-label">Ngày cập nhật</label>
+                        <input type="text" class="form-control"
+                               th:value="${user.updatedAt != null ? #temporals.format(user.updatedAt, 'dd/MM/yyyy HH:mm') : 'N/A'}"
+                               readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút submit -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Cập nhật hồ sơ
+                </button>
+
+                <a th:href="@{|/${role}/profile|}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Hủy bỏ
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

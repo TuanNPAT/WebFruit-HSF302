@@ -61,7 +61,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Page<UserEntity> getAllUsers(Pageable pageable) {
-        return userRepository.findAll(pageable);
+        return userRepository.findAllUsersWithRoleOrder(pageable);
     }
 
 
@@ -98,6 +98,11 @@ public class UserServiceImpl implements UserService {
 
             userRepository.save(existing);
         }
+    }
+
+    @Override
+    public void deleteUser(Long id) {
+        userRepository.deleteById(id);
     }
 
 
