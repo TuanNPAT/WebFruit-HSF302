@@ -18,4 +18,7 @@ public interface CategoryRepository extends JpaRepository<CategoryEntity,Long> {
 
     // Cho manager: tìm kiếm tất cả categories (cả đã xóa và chưa xóa)
     List<CategoryEntity> findByNameContainingIgnoreCase(String name);
+
+    Long countByDeletedFalse();
+
 }

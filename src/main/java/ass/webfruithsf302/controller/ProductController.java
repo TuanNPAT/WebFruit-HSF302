@@ -126,7 +126,7 @@ public class ProductController {
     }
 
     // Xóa cứng (giữ nguyên như cũ)
-    @GetMapping({"/admin/products/delete/{id}", "/staff/products/delete/{id}"})
+    @GetMapping("/admin/products/delete/{id}")
     public String deleteProduct(@PathVariable("id") Long id, HttpSession session) {
         UserEntity user = (UserEntity) session.getAttribute("user");
         String role = (String) session.getAttribute("role");
@@ -134,7 +134,7 @@ public class ProductController {
             return "redirect:/login";
         }
 
-        if (!("ADMIN".equalsIgnoreCase(role) || "STAFF".equalsIgnoreCase(role))) {
+        if (!("ADMIN".equalsIgnoreCase(role))) {
             return "redirect:/access-denied";
         }
 

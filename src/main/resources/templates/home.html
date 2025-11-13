@@ -45,37 +45,55 @@
 
 
     <!-- Pagination -->
+    <!-- Pagination -->
     <div class="pagination" th:if="${totalPages != null and totalPages > 1}">
         <ul class="pagination-list">
+
+            <!-- Nút Trước -->
             <li th:classappend="${currentPage == 1} ? 'disabled'">
-                <a th:if="${currentPage > 1}"
-                   th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage - 1}, keyword=${keyword})} : @{/home(page=${currentPage - 1}, keyword=${keyword})}"
+                <a th:if="${currentPage > 1 and selectedCategoryId != null}"
+                   th:href="@{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage - 1}, keyword=${keyword})}"
                    class="pagination-link">
                     « Trước
                 </a>
-                <span th:if="${currentPage == 1}" class="pagination-disabled">
-          « Trước
-        </span>
+                <a th:if="${currentPage > 1 and selectedCategoryId == null}"
+                   th:href="@{/home(page=${currentPage - 1}, keyword=${keyword})}"
+                   class="pagination-link">
+                    « Trước
+                </a>
+                <span th:if="${currentPage == 1}" class="pagination-disabled">« Trước</span>
             </li>
 
+            <!-- Các trang -->
             <li th:each="i : ${#numbers.sequence(1, totalPages)}"
                 th:classappend="${i == currentPage} ? 'active'">
-                <a th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${i}, keyword=${keyword})} : @{/home(page=${i}, keyword=${keyword})}"
+                <a th:if="${selectedCategoryId != null}"
+                   th:href="@{/products/category/{id}(id=${selectedCategoryId}, page=${i}, keyword=${keyword})}"
+                   th:text="${i}"
+                   class="pagination-link">
+                </a>
+                <a th:if="${selectedCategoryId == null}"
+                   th:href="@{/home(page=${i}, keyword=${keyword})}"
                    th:text="${i}"
                    class="pagination-link">
                 </a>
             </li>
 
+            <!-- Nút Tiếp -->
             <li th:classappend="${currentPage == totalPages} ? 'disabled'">
-                <a th:if="${currentPage < totalPages}"
-                   th:href="${selectedCategoryId != null} ? @{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage + 1}, keyword=${keyword})} : @{/home(page=${currentPage + 1}, keyword=${keyword})}"
+                <a th:if="${currentPage < totalPages and selectedCategoryId != null}"
+                   th:href="@{/products/category/{id}(id=${selectedCategoryId}, page=${currentPage + 1}, keyword=${keyword})}"
                    class="pagination-link">
                     Tiếp »
                 </a>
-                <span th:if="${currentPage == totalPages}" class="pagination-disabled">
-          Tiếp »
-        </span>
+                <a th:if="${currentPage < totalPages and selectedCategoryId == null}"
+                   th:href="@{/home(page=${currentPage + 1}, keyword=${keyword})}"
+                   class="pagination-link">
+                    Tiếp »
+                </a>
+                <span th:if="${currentPage == totalPages}" class="pagination-disabled">Tiếp »</span>
             </li>
+
         </ul>
     </div>
 

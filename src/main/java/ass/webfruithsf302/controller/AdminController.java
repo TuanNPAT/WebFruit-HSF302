@@ -63,10 +63,10 @@ public class AdminController extends BaseManagementController {
 
         model.addAttribute("currentNavbar", "users");
         if (keyword != null && !keyword.isEmpty()&& !"null".equalsIgnoreCase(keyword)) {
-            userEntityPage = userService.searchUsersByNameOrPhone(keyword, pageable);
+            userEntityPage = userService.searchUsersByNameOrPhoneForManager(keyword, pageable);
             model.addAttribute("keyword", keyword);
         } else {
-            userEntityPage = userService.getAllUsers(pageable);
+            userEntityPage = userService.getAllUsersForManager(pageable);
         }
         model.addAttribute("currentNavbar", "users");
         model.addAttribute("users", userEntityPage.getContent());

@@ -17,5 +17,8 @@ public interface UserService {
     public UserEntity getUserById(Long id);
     public void updateUser(Long id, UserEntity user, String newPassword);
     void deleteUser(Long id);
-
+    void softDeleteUser(Long id);
+    void restoreUser(Long id);
+    Page<UserEntity> getAllUsersForManager(Pageable pageable);
+    Page<UserEntity> searchUsersByNameOrPhoneForManager(String keyword, Pageable pageable);
 }

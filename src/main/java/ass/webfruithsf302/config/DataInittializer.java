@@ -83,15 +83,6 @@ public class DataInittializer implements CommandLineRunner {
         user1.setRole(role1);
         userService.addUser(user1);
 
-        // Staff
-        UserEntity user2 = new UserEntity();
-        user2.setFullName("Trần Thị Thu");
-        user2.setEmail("staff@fruitstore.com");
-        user2.setPassword("staff123");
-        user2.setPhone("0902345678");
-        user2.setAddress("456 Lê Lợi, Quận 3, TP.HCM");
-        user2.setRole(role2);
-        userService.addUser(user2);
 
         // ========== THÊM 4 ADMIN ==========
 
@@ -136,6 +127,16 @@ public class DataInittializer implements CommandLineRunner {
         userService.addUser(admin4);
 
 // ========== THÊM 4 STAFF ==========
+
+        // Staff
+        UserEntity user2 = new UserEntity();
+        user2.setFullName("Trần Thị Thu");
+        user2.setEmail("staff@fruitstore.com");
+        user2.setPassword("staff123");
+        user2.setPhone("0902345678");
+        user2.setAddress("456 Lê Lợi, Quận 3, TP.HCM");
+        user2.setRole(role2);
+        userService.addUser(user2);
 
 // Staff 1
         UserEntity staff1 = new UserEntity();

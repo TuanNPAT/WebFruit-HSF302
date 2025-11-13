@@ -41,7 +41,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public Long countCategories() {
-        return categoryRepository.count();
+        return categoryRepository.countByDeletedFalse();
     }
 
     @Override

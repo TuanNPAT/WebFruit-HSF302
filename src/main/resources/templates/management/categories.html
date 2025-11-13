@@ -109,7 +109,8 @@
                     </a>
 
                     <!-- Nút xóa cứng -->
-                    <a th:href="@{|/${role}/categories/delete/${category.id}|}"
+                    <a th:if="${role == 'admin'}"
+                       th:href="@{|/${role}/categories/delete/${category.id}|}"
                        onclick="return confirm('Bạn có chắc chắn muốn XÓA VĨNH VIỄN danh mục này? Hành động này không thể hoàn tác và sẽ ảnh hưởng tới dữ liệu!')"
                        class="action-link action-delete"
                        title="Xóa vĩnh viễn">

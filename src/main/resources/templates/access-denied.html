@@ -141,34 +141,5 @@
     </button>
   </div>
 </div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const roleElement = document.querySelector('.role-badge');
-    const roleRedirectBtn = document.getElementById('roleRedirectBtn');
-
-    if (roleElement) {
-      const role = roleElement.textContent.toLowerCase();
-
-      if (role === 'admin' || role === 'staff') {
-        roleRedirectBtn.style.display = 'block';
-
-        if (role === 'admin') {
-          roleRedirectBtn.textContent = 'Đi đến Bảng điều khiển Quản trị';
-          roleRedirectBtn.classList.add('btn-admin');
-          roleRedirectBtn.onclick = function() {
-            window.location.href = '/admin/dashboard';
-          };
-        } else if (role === 'staff') {
-          roleRedirectBtn.textContent = 'Đi đến Bảng điều khiển Nhân viên';
-          roleRedirectBtn.classList.add('btn-staff');
-          roleRedirectBtn.onclick = function() {
-            window.location.href = '/staff/dashboard';
-          };
-        }
-      }
-    }
-  });
-</script>
 </body>
 </html>

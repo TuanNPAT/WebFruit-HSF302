@@ -18,14 +18,13 @@ h1 {
     width: 100%;
 }
 
-h2 {
+main h2 {
     text-align: left;
     color: #333;
     margin-bottom: 20px;
     margin-top: 20px;
     width: 100%;
 }
-
 .product-grid {
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(220px, 220px)) !important;

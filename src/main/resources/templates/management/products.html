@@ -124,7 +124,8 @@
                     </a>
 
                     <!-- Nút xóa cứng -->
-                    <a th:href="@{|/${role}/products/delete/${product.id}|}"
+                    <a th:if="${role == 'admin'}"
+                       th:href="@{|/${role}/products/delete/${product.id}|}"
                        onclick="return confirm('Bạn có chắc chắn muốn XÓA VĨNH VIỄN sản phẩm này? Hành động này không thể hoàn tác và sẽ ảnh hưởng tới dữ liệu!')"
                        class="action-link action-delete"
                        title="Xóa vĩnh viễn">

@@ -1,16 +1,14 @@
 package ass.webfruithsf302.service;
 
-
 import ass.webfruithsf302.entity.RoleEntity;
+import ass.webfruithsf302.entity.UserEntity;
 import ass.webfruithsf302.repository.RoleRepository;
+import ass.webfruithsf302.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import ass.webfruithsf302.entity.UserEntity;
-import ass.webfruithsf302.repository.UserRepository;
-
-import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -18,21 +16,20 @@ public class UserServiceImpl implements UserService {
     @Autowired private UserRepository userRepository;
     @Autowired private RoleRepository roleRepository;
 
+    // Thêm user mới (mặc định chưa bị xóa)
     @Override
     public void addUser(UserEntity user) {
+        user.setDeleted(false);
         userRepository.save(user);
     }
 
-
-
     @Override
     public UserEntity getUserByPhoneAndPassword(String phone, String password) {
-        return userRepository.findByPhoneAndPassword(phone, password);
+        return userRepository.findByPhoneAndPasswordAndDeletedFalse(phone, password);
     }
 
     @Override
     public UserEntity register(String fullName, String phone, String password) {
-        // Kiểm tra số điện thoại đã tồn tại chưa
         if (isPhoneExists(phone)) {
             throw new RuntimeException("Số điện thoại đã được sử dụng");
         }
@@ -40,11 +37,11 @@ public class UserServiceImpl implements UserService {
             throw new RuntimeException("Số điện thoại phải có 10 chữ số!");
         }
 
-        // Tạo user mới
         UserEntity newUser = new UserEntity();
         newUser.setFullName(fullName);
         newUser.setPhone(phone);
         newUser.setPassword(password);
+        newUser.setDeleted(false);
 
         return userRepository.save(newUser);
     }
@@ -56,18 +53,17 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Page<UserEntity> searchUsersByNameOrPhone(String keyword, Pageable pageable) {
-        return userRepository.findByFullNameOrPhone(keyword, pageable);
+        return userRepository.findByDeletedFalseAndFullNameContainingIgnoreCaseOrPhoneContainingIgnoreCase(keyword, keyword, pageable);
     }
 
     @Override
     public Page<UserEntity> getAllUsers(Pageable pageable) {
-        return userRepository.findAllUsersWithRoleOrder(pageable);
+        return userRepository.findByDeletedFalse(pageable);
     }
-
 
     @Override
     public Long countUsers() {
-        return userRepository.count();
+        return userRepository.countByDeletedFalse();
     }
 
     @Override
@@ -84,12 +80,10 @@ public class UserServiceImpl implements UserService {
             existing.setPhone(user.getPhone());
             existing.setAddress(user.getAddress());
 
-            // Nếu người dùng nhập mật khẩu mới
             if (newPassword != null && !newPassword.trim().isEmpty()) {
                 existing.setPassword(newPassword);
             }
 
-            // Cập nhật role
             if (user.getRole() != null && user.getRole().getRoleID() != null) {
                 RoleEntity role = roleRepository.findById(user.getRole().getRoleID())
                         .orElse(null);
@@ -100,10 +94,42 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    // ❌ Xóa cứng (vẫn giữ lại, không nên dùng thường xuyên)
     @Override
+    @Transactional
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }
 
+    // 🟡 Xóa mềm user (set deleted = true)
+    @Override
+    public void softDeleteUser(Long id) {
+        UserEntity user = userRepository.findById(id).orElse(null);
+        if (user != null) {
+            user.setDeleted(true);
+            userRepository.save(user);
+        }
+    }
 
+    // 🟢 Khôi phục user đã xóa (set deleted = false)
+    @Override
+    public void restoreUser(Long id) {
+        UserEntity user = userRepository.findById(id).orElse(null);
+        if (user != null) {
+            user.setDeleted(false);
+            userRepository.save(user);
+        }
+    }
+
+    // 🧭 Lấy tất cả users (kể cả đã bị xóa)
+    @Override
+    public Page<UserEntity> getAllUsersForManager(Pageable pageable) {
+        return userRepository.findAll(pageable);
+    }
+
+    // 🔍 Tìm kiếm tất cả (kể cả đã bị xóa)
+    @Override
+    public Page<UserEntity> searchUsersByNameOrPhoneForManager(String keyword, Pageable pageable) {
+        return userRepository.findAllByFullNameContainingIgnoreCaseOrPhoneContainingIgnoreCase(keyword, keyword, pageable);
+    }
 }

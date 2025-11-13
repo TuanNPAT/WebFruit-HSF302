@@ -47,7 +47,7 @@ public class CategoryController {
             return "redirect:/login";
         }
 
-        if (!("ADMIN".equalsIgnoreCase(role))) {
+        if (!("ADMIN".equalsIgnoreCase(role) || "STAFF".equalsIgnoreCase(role))) {
             return "redirect:/access-denied";
         }
         CategoryEntity category = categoryService.getCategoryById(id);
@@ -69,7 +69,7 @@ public class CategoryController {
             return "redirect:/login";
         }
 
-        if (!("ADMIN".equalsIgnoreCase(role))) {
+        if (!("ADMIN".equalsIgnoreCase(role) || "STAFF".equalsIgnoreCase(role))) {
             return "redirect:/access-denied";
         }
         if (bindingResult.hasErrors()) {
@@ -143,7 +143,7 @@ public class CategoryController {
         return "redirect:/" + role.toLowerCase() + "/categories";
     }
 
-    @GetMapping({"/admin/categories/delete/{id}", "/staff/categories/delete/{id}"})
+    @GetMapping("/admin/categories/delete/{id}")
     public String deleteProduct(@PathVariable("id") Long id, HttpSession session,Model model) {
         UserEntity user = (UserEntity) session.getAttribute("user");
         String role = (String) session.getAttribute("role");
