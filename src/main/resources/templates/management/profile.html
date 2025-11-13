@@ -4,103 +4,8 @@
     <meta charset="UTF-8">
     <title>Hồ sơ cá nhân</title>
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/management/management-profile.css}">
     <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f5f6fa;
-            margin: 0;
-        }
-        .content {
-            margin-left: 240px;
-            padding: 30px;
-        }
-        .profile-card {
-            max-width: 700px;
-            margin: 20px auto;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            padding: 25px 35px;
-        }
-        .profile-header {
-            text-align: center;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #e0e0e0;
-            margin-bottom: 25px;
-        }
-        .profile-header h2 {
-            margin: 0;
-            color: #333;
-        }
-        .profile-header p {
-            margin: 5px 0;
-            color: #666;
-            font-size: 14px;
-        }
-        .profile-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px 25px;
-        }
-        .profile-item {
-            font-size: 15px;
-            color: #444;
-        }
-        .profile-item i {
-            color: #4CAF50;
-            margin-right: 8px;
-        }
-        .label {
-            font-weight: 600;
-        }
-        .profile-actions {
-            text-align: right;
-            margin-top: 30px;
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-            color: white;
-            padding: 10px 18px;
-            border-radius: 6px;
-            font-size: 14px;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .btn-edit {
-            background-color: #4CAF50;
-        }
-        .btn-edit:hover {
-            background-color: #45a049;
-        }
-        .btn-change-password {
-            background-color: #FF9800;
-        }
-        .btn-change-password:hover {
-            background-color: #f57c00;
-        }
-        .btn-secondary {
-            background-color: #2196F3;
-        }
-        .btn-secondary:hover {
-            background-color: #0b7dda;
-        }
-        @media (max-width: 768px) {
-            .content { margin-left: 0; padding: 15px; }
-            .profile-grid { grid-template-columns: 1fr; }
-            .profile-actions {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-    </style>
 </head>
 <body>
 
@@ -108,7 +13,7 @@
 <div th:replace="fragments/navbar :: sidebar"></div>
 
 <!-- Nội dung chính -->
-<div class="content">
+<div class="profile-container">
     <div class="profile-card">
         <div class="profile-header">
             <h2 th:text="${user.fullName}">Nguyễn Văn A</h2>
@@ -116,11 +21,31 @@
         </div>
 
         <div class="profile-grid">
-            <div class="profile-item"><i class="fa-solid fa-envelope"></i> <span class="label">Email:</span> <span th:text="${user.email}">example@gmail.com</span></div>
-            <div class="profile-item"><i class="fa-solid fa-phone"></i> <span class="label">Điện thoại:</span> <span th:text="${user.phone}">0123456789</span></div>
-            <div class="profile-item"><i class="fa-solid fa-location-dot"></i> <span class="label">Địa chỉ:</span> <span th:text="${user.address}">123 Đường ABC</span></div>
-            <div class="profile-item"><i class="fa-solid fa-calendar"></i> <span class="label">Ngày tạo:</span> <span th:text="${#temporals.format(user.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2024</span></div>
-            <div class="profile-item"><i class="fa-solid fa-clock-rotate-left"></i> <span class="label">Cập nhật:</span> <span th:text="${#temporals.format(user.updatedAt, 'dd/MM/yyyy HH:mm')}">02/01/2024</span></div>
+            <div class="profile-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span class="label">Email:</span>
+                <span th:text="${user.email}">example@gmail.com</span>
+            </div>
+            <div class="profile-item">
+                <i class="fa-solid fa-phone"></i>
+                <span class="label">Điện thoại:</span>
+                <span th:text="${user.phone}">0123456789</span>
+            </div>
+            <div class="profile-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="label">Địa chỉ:</span>
+                <span th:text="${user.address}">123 Đường ABC</span>
+            </div>
+            <div class="profile-item">
+                <i class="fa-solid fa-calendar"></i>
+                <span class="label">Ngày tạo:</span>
+                <span th:text="${#temporals.format(user.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2024</span>
+            </div>
+            <div class="profile-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span class="label">Cập nhật:</span>
+                <span th:text="${#temporals.format(user.updatedAt, 'dd/MM/yyyy HH:mm')}">02/01/2024</span>
+            </div>
         </div>
 
         <div class="profile-actions">

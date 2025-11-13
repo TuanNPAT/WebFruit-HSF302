@@ -40,7 +40,7 @@
 
 /* Description cell */
 .description-cell {
-    max-width: 200px;
+    max-width: 150px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -392,21 +392,28 @@
 /* CSS cho các nút thao tác dạng icon */
 .action-buttons {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
+.action-buttons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;      /* giảm padding */
+    font-size: 12px;   /* giảm font size */
+    width: 28px;       /* nếu muốn nút vuông */
+    height: 28px;
+}
 .action-link {
     text-decoration: none;
-    padding: 8px;
+    padding: 6px 8px;
     border-radius: 4px;
     transition: all 0.3s;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
     font-size: 14px;
 }
 

@@ -58,6 +58,9 @@ public class UserEntity {
     @Column(name = "UpdatedAt")
     private LocalDateTime updatedAt;
 
+    @Column(name = "is_deleted", nullable = false)
+    private boolean deleted = false;
+
     @PrePersist
     public void onCreate() {
         createdAt = LocalDateTime.now();

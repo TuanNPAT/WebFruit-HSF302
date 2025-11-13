@@ -65,6 +65,50 @@ public class UserController {
         return "redirect:/" + role.toLowerCase() + "/users";
 
     }
+    @GetMapping("/admin/users/soft-delete/{id}")
+    public String softDeleteUser(@PathVariable("id") Long id, HttpSession session) {
+        UserEntity currentUser = (UserEntity) session.getAttribute("user");
+        String role = (String) session.getAttribute("role");
+
+        if (currentUser == null) {
+            return "redirect:/login";
+        }
+
+        if (!("ADMIN".equalsIgnoreCase(role))) {
+            return "redirect:/access-denied";
+        }
+
+        UserEntity user = userService.getUserById(id);
+        if (user == null) {
+            return "redirect:/" + role.toLowerCase() + "/users";
+        }
+
+        userService.softDeleteUser(id);
+        return "redirect:/" + role.toLowerCase() + "/users";
+    }
+
+    @GetMapping("/admin/users/restore/{id}")
+    public String restoreUser(@PathVariable("id") Long id, HttpSession session) {
+        UserEntity currentUser = (UserEntity) session.getAttribute("user");
+        String role = (String) session.getAttribute("role");
+
+        if (currentUser == null) {
+            return "redirect:/login";
+        }
+
+        if (!("ADMIN".equalsIgnoreCase(role))) {
+            return "redirect:/access-denied";
+        }
+
+        UserEntity user = userService.getUserById(id);
+        if (user == null) {
+            return "redirect:/" + role.toLowerCase() + "/users";
+        }
+
+        userService.restoreUser(id);
+        return "redirect:/" + role.toLowerCase() + "/users";
+    }
+
 
     @GetMapping("/admin/users/edit/{id}")
     public String editUser(@PathVariable("id") Long id, HttpSession session, Model model, RedirectAttributes redirectAttrs) {

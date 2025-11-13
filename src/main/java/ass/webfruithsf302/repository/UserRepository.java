@@ -12,19 +12,19 @@ import java.util.List;
 
 @Repository
 public interface UserRepository extends JpaRepository<UserEntity,Long> {
-     UserEntity findByPhoneAndPassword(String phone, String password);
      UserEntity findByPhone(String phone);
 
-     @Query("SELECT u FROM UserEntity u WHERE LOWER(u.fullName) LIKE LOWER(CONCAT('%', :keyword, '%')) OR u.phone LIKE CONCAT('%', :keyword, '%')")
-     Page<UserEntity> findByFullNameOrPhone(@Param("keyword") String keyword, Pageable pageable);
+     UserEntity findByPhoneAndPasswordAndDeletedFalse(String phone, String password);
+
+     Page<UserEntity> findByDeletedFalse(Pageable pageable);
+
+     Page<UserEntity> findByDeletedFalseAndFullNameContainingIgnoreCaseOrPhoneContainingIgnoreCase(
+             String fullName, String phone, Pageable pageable);
+
+     Page<UserEntity> findAllByFullNameContainingIgnoreCaseOrPhoneContainingIgnoreCase(
+             String fullName, String phone, Pageable pageable);
+
+     Long countByDeletedFalse();
 
 
-     @Query("SELECT u FROM UserEntity u LEFT JOIN u.role r " +
-             "ORDER BY " +
-             "CASE r.roleName " +
-             "WHEN 'ADMIN' THEN 1 " +
-             "WHEN 'STAFF' THEN 2 " +
-             "WHEN 'CUSTOMER' THEN 3 " +
-             "ELSE 4 END")
-     Page<UserEntity> findAllUsersWithRoleOrder(Pageable pageable);
 }

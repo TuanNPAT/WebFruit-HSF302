@@ -15,7 +15,7 @@ public class ReviewServiceImpl implements ReviewService {
 
     @Override
     public List<ReviewEntity> getReviewsByProductId(Long productId) {
-        return reviewRepo.findByProductIdOrderByCreatedAtDesc(productId);
+        return reviewRepo.findActiveByProductIdOrderByCreatedAtDesc(productId);
     }
 
     @Override
@@ -25,12 +25,12 @@ public class ReviewServiceImpl implements ReviewService {
 
     @Override
     public Long countReviews(Long productId) {
-        return reviewRepo.countByProductId(productId);
+        return reviewRepo.countActiveByProductId(productId);
     }
 
     @Override
     public Double calculateAvgRating(Long productId) {
-        List<ReviewEntity> reviews = reviewRepo.findByProductIdOrderByCreatedAtDesc(productId);
+        List<ReviewEntity> reviews = reviewRepo.findActiveByProductIdOrderByCreatedAtDesc(productId);
         if (reviews.isEmpty()) {
             return 0.0;
         }

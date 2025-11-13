@@ -9,19 +9,20 @@
     <title>Quản lý người dùng</title>
 </head>
 <body>
+<!-- Thanh sidebar -->
 <div th:replace="~{fragments/navbar :: sidebar}"></div>
 
 <div style="margin-left:240px; padding:25px;">
-    <div th:if="${success}" class="alert alert-success" role="alert" style="margin-top: 15px;">
-        <i class="fas fa-check-circle"></i>
-        <span th:text="${success}"></span>
+
+    <!-- Thông báo -->
+    <div th:if="${success}" class="alert alert-success" role="alert">
+        <i class="fas fa-check-circle"></i> <span th:text="${success}"></span>
+    </div>
+    <div th:if="${error}" class="alert alert-danger" role="alert">
+        <i class="fas fa-exclamation-triangle"></i> <span th:text="${error}"></span>
     </div>
 
-    <div th:if="${error}" class="alert alert-danger" role="alert" style="margin-top: 15px;">
-        <i class="fas fa-exclamation-triangle"></i>
-        <span th:text="${error}"></span>
-    </div>
-
+    <!-- Header -->
     <div class="header-actions">
         <h1>Quản lý người dùng</h1>
         <a th:href="@{|/${role}/users/add|}" class="btn btn-primary">
@@ -29,7 +30,7 @@
         </a>
     </div>
 
-    <!-- Form tìm kiếm -->
+    <!-- Tìm kiếm -->
     <div class="search-container">
         <form th:action="@{|/${role}/users|}" method="get" class="search-form">
             <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm kiếm người dùng..." class="search-input">
@@ -42,8 +43,15 @@
         </a>
     </div>
 
-    <!-- Bảng danh sách người dùng -->
-    <table class="management-table" th:if="${users != null and !#lists.isEmpty(users)}">
+    <!-- Thông báo kết quả tìm kiếm -->
+    <div th:if="${keyword}" class="search-info">
+        <i class="fas fa-info-circle"></i>
+        Kết quả tìm kiếm cho: "<span th:text="${keyword}"></span>"
+        - Tìm thấy <span th:text="${#lists.size(users)}"></span> người dùng
+    </div>
+
+    <!-- Bảng người dùng -->
+    <table class="management-table">
         <thead>
         <tr>
             <th>ID</th>
@@ -52,44 +60,102 @@
             <th>Số điện thoại</th>
             <th>Địa chỉ</th>
             <th>Vai trò</th>
+            <th>Trạng thái</th>
             <th>Ngày tạo</th>
             <th>Ngày cập nhật</th>
-            <th>Hành động</th>
+            <th>Thao tác</th>
         </tr>
         </thead>
 
         <tbody>
-        <tr th:each="user : ${users}" th:classappend="${user.userID == session.userId} ? 'current-user-row'">
+        <!-- Khi có user -->
+        <tr th:each="user : ${users}" th:if="${not #lists.isEmpty(users)}">
             <td th:text="${user.userID}"></td>
             <td th:text="${user.fullName}"></td>
             <td th:text="${user.email}"></td>
             <td th:text="${user.phone}"></td>
             <td class="description-cell" th:text="${user.address}"></td>
             <td th:text="${user.role != null ? user.role.roleName : 'N/A'}"></td>
-            <td th:text="${user.createdAt != null ? #temporals.format(user.createdAt, 'dd/MM/yyyy HH:mm') : '-'}"></td>
-            <td th:text="${user.updatedAt != null ? #temporals.format(user.updatedAt, 'dd/MM/yyyy HH:mm') : '-'}"></td>
 
+            <!-- Trạng thái -->
             <td>
-                <!-- Hiển thị badge cho master admin (userID 1) -->
-                <span th:if="${user.userID == 1}" class="master-admin-badge">
-                    <i class="fas fa-crown"></i> Quản trị cao cấp
-                 </span>
-
-                <!-- Hiển thị badge cho user hiện tại (trừ userID 1) -->
-                <span th:if="${user.userID == session.userId and user.userID != 1}" class="current-user-badge">
-                    <i class="fas fa-user"></i> Tài khoản hiện tại
+                <span th:if="${!user.deleted}" class="stock-ok">
+                    <i class="fas fa-user-check"></i> Đang hoạt động
                 </span>
+                <span th:unless="${!user.deleted}" class="stock-low">
+                    <i class="fas fa-user-slash"></i> Đã bị ẩn
+                </span>
+            </td>
 
-                <!-- Hiển thị actions cho user khác (trừ userID 1 và user hiện tại) -->
-                <div th:if="${user.userID != session.userId and user.userID != 1}">
-                    <a th:href="@{|/${role}/users/edit/${user.userID}|}" class="action-link action-edit">
+            <td th:text="${#temporals.format(user.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${#temporals.format(user.updatedAt, 'dd/MM/yyyy HH:mm')}"></td>
+
+            <!-- Hành động -->
+            <td>
+                <!-- Không cho xóa/sửa Master Admin -->
+                <div th:if="${user.userID == 1}">
+                    <span class="master-admin-badge">
+                        <i class="fas fa-crown"></i> Quản trị cao cấp
+                    </span>
+                </div>
+
+                <!-- Tài khoản hiện tại -->
+                <div th:if="${user.userID == session.userId and user.userID != 1}">
+                    <span class="current-user-badge">
+                        <i class="fas fa-user"></i> Tài khoản hiện tại
+                    </span>
+                </div>
+
+                <!-- Các user khác -->
+                <div th:if="${user.userID != 1 and user.userID != session.userId}" class="action-buttons">
+                    <!-- Sửa -->
+                    <a th:href="@{|/${role}/users/edit/${user.userID}|}"
+                       class="action-link action-edit" title="Sửa người dùng">
                         <i class="fas fa-edit"></i>
                     </a>
-                    <span style="color: #ddd;">|</span>
+
+                    <!-- Ẩn / Khôi phục -->
+                    <a th:if="${!user.deleted}"
+                       th:href="@{|/${role}/users/soft-delete/${user.userID}|}"
+                       onclick="return confirm('Bạn có chắc chắn muốn ẨN người dùng này? Họ sẽ không thể đăng nhập.')"
+                       class="action-link action-hide" title="Ẩn người dùng">
+                        <i class="fas fa-eye-slash"></i>
+                    </a>
+                    <a th:unless="${!user.deleted}"
+                       th:href="@{|/${role}/users/restore/${user.userID}|}"
+                       onclick="return confirm('Bạn có chắc chắn muốn KHÔI PHỤC người dùng này?')"
+                       class="action-link action-show" title="Khôi phục người dùng">
+                        <i class="fas fa-eye"></i>
+                    </a>
+
+                    <!-- Xóa vĩnh viễn -->
                     <a th:href="@{|/${role}/users/delete/${user.userID}|}"
-                       onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?')"
-                       class="action-link action-delete">
+                       onclick="return confirm('Bạn có chắc chắn muốn XÓA VĨNH VIỄN người dùng này? Hành động không thể hoàn tác!')"
+                       class="action-link action-delete" title="Xóa vĩnh viễn">
                         <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </td>
+        </tr>
+
+        <!-- Khi không có user -->
+        <tr th:if="${#lists.isEmpty(users)}">
+            <td colspan="10" class="no-results">
+                <div th:if="${keyword}">
+                    <i class="fas fa-search"></i>
+                    <h3>Không tìm thấy người dùng</h3>
+                    Không tìm thấy người dùng nào phù hợp với "<span th:text="${keyword}"></span>"
+                    <br>
+                    <a th:href="@{|/${role}/users|}" class="clear-btn" style="margin-top: 16px;">
+                        <i class="fas fa-list"></i> Xem tất cả người dùng
+                    </a>
+                </div>
+                <div th:unless="${keyword}">
+                    <i class="fas fa-user-slash"></i>
+                    <h3>Chưa có người dùng nào</h3>
+                    <p>Hãy thêm người dùng đầu tiên để bắt đầu quản lý</p>
+                    <a th:href="@{|/${role}/users/add|}" class="btn btn-primary" style="margin-top: 16px;">
+                        <i class="fas fa-plus"></i> Thêm người dùng đầu tiên
                     </a>
                 </div>
             </td>
@@ -97,57 +163,31 @@
         </tbody>
     </table>
 
-    <!-- Khi không có user -->
-    <div th:if="${#lists.isEmpty(users)}" class="no-results" style="padding:20px;">
-        <div th:if="${keyword}">
-            <i class="fas fa-search"></i>
-            <h3>Không tìm thấy người dùng</h3>
-            Không tìm thấy kết quả phù hợp với "<span th:text="${keyword}"></span>"
-            <br>
-            <a th:href="@{|/${role}/users|}" class="clear-btn" style="margin-top: 12px;">
-                <i class="fas fa-list"></i> Xem tất cả người dùng
-            </a>
-        </div>
-        <div th:unless="${keyword}">
-            <i class="fas fa-user-slash"></i>
-            <h3>Chưa có người dùng nào</h3>
-            <p>Hãy thêm người dùng đầu tiên để bắt đầu quản lý</p>
-            <a th:href="@{|/${role}/users/add|}" class="btn btn-primary" style="margin-top: 12px;">
-                <i class="fas fa-plus"></i> Thêm người dùng
-            </a>
-        </div>
-    </div>
-
-    <!-- Phân trang đơn giản -->
+    <!-- Phân trang -->
     <div class="pagination" th:if="${totalPages > 1}">
         <ul>
             <li th:classappend="${currentPage == 1} ? 'disabled'">
                 <a th:if="${currentPage > 1}"
-                   th:href="@{/admin/users(page=${currentPage - 1}, keyword=${keyword})}">
-                    « Trước
-                </a>
+                   th:href="@{|/${role}/users?page=${currentPage - 1}&keyword=${keyword}|}">« Trước</a>
                 <span th:if="${currentPage == 1}">« Trước</span>
             </li>
 
             <li th:each="i : ${#numbers.sequence(1, totalPages)}"
                 th:classappend="${i == currentPage} ? 'active'">
-                <a th:href="@{/admin/users(page=${i}, keyword=${keyword})}"
-                   th:text="${i}"></a>
+                <a th:href="@{|/${role}/users?page=${i}&keyword=${keyword}|}" th:text="${i}"></a>
             </li>
 
             <li th:classappend="${currentPage == totalPages} ? 'disabled'">
                 <a th:if="${currentPage < totalPages}"
-                   th:href="@{/admin/users(page=${currentPage + 1}, keyword=${keyword})}">
-                    Tiếp »
-                </a>
+                   th:href="@{|/${role}/users?page=${currentPage + 1}&keyword=${keyword}|}">Tiếp »</a>
                 <span th:if="${currentPage == totalPages}">Tiếp »</span>
             </li>
         </ul>
     </div>
 </div>
-</body>
+
+<!-- Auto hide alert -->
 <script>
-    // Tự động ẩn thông báo sau 3 giây
     setTimeout(() => {
         document.querySelectorAll('.alert').forEach(el => {
             el.style.transition = "opacity 0.5s";
@@ -156,4 +196,5 @@
         });
     }, 3000);
 </script>
+</body>
 </html>
