@@ -457,7 +457,7 @@ public class DataInittializer implements CommandLineRunner {
         product2.setDescription("Sầu riêng Monthong Thái Lan thơm béo");
         product2.setPrice(new BigDecimal("280000"));
         product2.setStock(30);
-        product2.setImageURL("https://images.unsplash.com/photo-1580869900824-7453380f224f?w=800");
+        product2.setImageURL("https://sauriengoi.vn/wp-content/uploads/2023/08/AdobeStock-93Q2EVldRH-e1697079899709.jpg");
         product2.setCategory(category2);
         productService.addProduct(product2);
 
@@ -477,7 +477,7 @@ public class DataInittializer implements CommandLineRunner {
         product4.setDescription("Chôm chôm Nhãn giòn ngọt, ít hạt");
         product4.setPrice(new BigDecimal("70000"));
         product4.setStock(60);
-        product4.setImageURL("https://images.unsplash.com/photo-1568660359908-f4be1d0ca784?w=800");
+        product4.setImageURL("https://thuyanhfruits.com/wp-content/uploads/2021/02/unnamed.png");
         product4.setCategory(category1);
         productService.addProduct(product4);
 
@@ -497,7 +497,7 @@ public class DataInittializer implements CommandLineRunner {
         product6.setDescription("Nho xanh không hạt Úc giòn ngọt");
         product6.setPrice(new BigDecimal("180000"));
         product6.setStock(35);
-        product6.setImageURL("https://images.unsplash.com/photo-1601275233543-c8ccdc86d05e?w=800");
+        product6.setImageURL("https://shop.annam-gourmet.com/pub/media/catalog/product/cache/ee0af4cad0f3673c5271df64bd520339/i/t/item_F106606_e4cf.jpg");
         product6.setCategory(category2);
         productService.addProduct(product6);
 
@@ -537,7 +537,7 @@ public class DataInittializer implements CommandLineRunner {
         product10.setDescription("Dừa xiêm Bến Tre mát lạnh, ngọt thanh");
         product10.setPrice(new BigDecimal("25000"));
         product10.setStock(90);
-        product10.setImageURL("https://images.unsplash.com/photo-1582281298055-e25b68a8b7af?w=800");
+        product10.setImageURL("https://foody24h.vn/uploads/services/dua-xiem-xanh-1023-2021-09-07.jpg");
         product10.setCategory(category1);
         productService.addProduct(product10);
 
@@ -549,7 +549,7 @@ public class DataInittializer implements CommandLineRunner {
         product11.setDescription("Thanh long ruột đỏ Bình Thuận ngọt thanh, nhiều dinh dưỡng");
         product11.setPrice(new BigDecimal("45000"));
         product11.setStock(65);
-        product11.setImageURL("https://images.unsplash.com/photo-1569529465841-5d71fac4677b?w=800");
+        product11.setImageURL("https://hoangphatfruit.com/vnt_upload/product/10_2022/thanh_long_hoang_phat_fruit.jpg");
         product11.setCategory(category1);
         productService.addProduct(product11);
 
@@ -579,7 +579,7 @@ public class DataInittializer implements CommandLineRunner {
         product14.setDescription("Vải thiều Thanh Hà Hải Dương ngọt lịm, cùi dày");
         product14.setPrice(new BigDecimal("75000"));
         product14.setStock(55);
-        product14.setImageURL("https://images.unsplash.com/photo-1611424107926-b096754a2c1e?w=800");
+        product14.setImageURL("https://cdn.tgdd.vn/2021/07/CookProduct/1-1200x676-6.jpg");
         product14.setCategory(category3);
         productService.addProduct(product14);
 
@@ -599,7 +599,7 @@ public class DataInittializer implements CommandLineRunner {
         product16.setDescription("Nhãn lồng Hưng Yên cùi dày, ngọt đậm đà");
         product16.setPrice(new BigDecimal("55000"));
         product16.setStock(80);
-        product16.setImageURL("https://images.unsplash.com/photo-1584543556267-8a3a06aa0b63?w=800");
+        product16.setImageURL("https://thuyanhfruits.com/wp-content/uploads/2020/11/nhan.png");
         product16.setCategory(category3);
         productService.addProduct(product16);
 
@@ -609,7 +609,7 @@ public class DataInittializer implements CommandLineRunner {
         product17.setDescription("Lê Hàn Quốc giòn ngọt, nhiều nước, vỏ mỏng");
         product17.setPrice(new BigDecimal("110000"));
         product17.setStock(40);
-        product17.setImageURL("https://images.unsplash.com/photo-1553264458-a6e23f7e497f?w=800");
+        product17.setImageURL("https://product.hstatic.net/200000423303/product/le_han_quoc_e14d213bf38347108e9ee9e418efdf35.jpg");
         product17.setCategory(category2);
         productService.addProduct(product17);
 
@@ -619,7 +619,7 @@ public class DataInittializer implements CommandLineRunner {
         product18.setDescription("Dứa Queen giòn ngọt, thơm lừng, ít xơ");
         product18.setPrice(new BigDecimal("30000"));
         product18.setStock(75);
-        product18.setImageURL("https://images.unsplash.com/photo-1550828486-e848c91813f8?w=800");
+        product18.setImageURL("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtz7t6GGUCLPRXW73_UUxmS3O_0_8ETfUQOg&s");
         product18.setCategory(category1);
         productService.addProduct(product18);
 
@@ -629,7 +629,7 @@ public class DataInittializer implements CommandLineRunner {
         product19.setDescription("Mận hậu Sơn La chua ngọt, giòn tan");
         product19.setPrice(new BigDecimal("65000"));
         product19.setStock(45);
-        product19.setImageURL("https://images.unsplash.com/photo-1628518845502-0de7db7f2ea1?w=800");
+        product19.setImageURL("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSdK2Zayixhuxsb_drIVUc1GV8FsSmLIbINQ&s");
         product19.setCategory(category3);
         productService.addProduct(product19);
 
@@ -671,7 +671,7 @@ public class DataInittializer implements CommandLineRunner {
         product23.setDescription("Mít Thái ngọt thơm, cùi dày vàng ươm");
         product23.setPrice(new BigDecimal("35000"));
         product23.setStock(50);
-        product23.setImageURL("https://images.unsplash.com/photo-1595436172435-ca1c9f46ea20?w=800");
+        product23.setImageURL("https://images-handler.kamereo.vn/eyJidWNrZXQiOiJpbWFnZS1oYW5kbGVyLXByb2QiLCJrZXkiOiJzdXBwbGllci82NTQvUFJPRFVDVF9JTUFHRS85OWVmMDcwOC1lNTI1LTQ3MDgtOTA3Ni00NDM5YjIzMmY0ZWUucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo1MDAsImhlaWdodCI6NTAwLCJmaXQiOiJmaWxsIn19fQ==");
         product23.setCategory(category1);
         productService.addProduct(product23);
 
@@ -680,7 +680,7 @@ public class DataInittializer implements CommandLineRunner {
         product24.setDescription("Cóc non giòn ngọt, ăn chua chua dễ chịu");
         product24.setPrice(new BigDecimal("28000"));
         product24.setStock(45);
-        product24.setImageURL("https://images.unsplash.com/photo-1609598626476-3a5ed4e86c3f?w=800");
+        product24.setImageURL("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQknTk7LQBnHdQz8TfQc7FsYiG0BUg3VmK4hw&s");
         product24.setCategory(category1);
         productService.addProduct(product24);
 
@@ -689,7 +689,7 @@ public class DataInittializer implements CommandLineRunner {
         product25.setDescription("Đu đủ đỏ chín mọng, ngọt thanh bổ dưỡng");
         product25.setPrice(new BigDecimal("22000"));
         product25.setStock(60);
-        product25.setImageURL("https://images.unsplash.com/photo-1583663848850-46af132dc97e?w=800");
+        product25.setImageURL("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEdLNdJG4nRA-_M6qbSdypqRfOi-dhMzF0zA&s");
         product25.setCategory(category1);
         productService.addProduct(product25);
 
@@ -698,7 +698,7 @@ public class DataInittializer implements CommandLineRunner {
         product26.setDescription("Na dai Đà Lạt thơm ngon, ngọt lịm");
         product26.setPrice(new BigDecimal("48000"));
         product26.setStock(38);
-        product26.setImageURL("https://images.unsplash.com/photo-1526346698789-22fd84314e46?w=800");
+        product26.setImageURL("https://traicaytonyteo.com/uploads/source/uploads/be4764e74deb0814923cae37d32f4289-jpg-720x720q80.jpg");
         product26.setCategory(category1);
         productService.addProduct(product26);
 
@@ -717,7 +717,7 @@ public class DataInittializer implements CommandLineRunner {
         product28.setDescription("Dưa lưới Nhật Bản ngọt đậm, thịt cam đẹp");
         product28.setPrice(new BigDecimal("280000"));
         product28.setStock(18);
-        product28.setImageURL("https://images.unsplash.com/photo-1597935940229-99e71ee8f9ea?w=800");
+        product28.setImageURL("https://storage.vinaseed.com.vn/Data/2020/03/09/1-dua-taki-637193652987905059.jpg");
         product28.setCategory(category2);
         productService.addProduct(product28);
 
@@ -726,7 +726,7 @@ public class DataInittializer implements CommandLineRunner {
         product29.setDescription("Nho đỏ Úc không hạt, giòn ngọt tự nhiên");
         product29.setPrice(new BigDecimal("165000"));
         product29.setStock(28);
-        product29.setImageURL("https://images.unsplash.com/photo-1599819177152-d0c27680dc81?w=800");
+        product29.setImageURL("https://traicaytonyteo.com/uploads/source/nho-do-uc-1-min.jpg");
         product29.setCategory(category2);
         productService.addProduct(product29);
 
@@ -744,7 +744,7 @@ public class DataInittializer implements CommandLineRunner {
         product31.setDescription("Lựu đỏ Mỹ hạt to, ngọt mọng nước");
         product31.setPrice(new BigDecimal("125000"));
         product31.setStock(22);
-        product31.setImageURL("https://images.unsplash.com/photo-1564682353660-781ce42f46a7?w=800");
+        product31.setImageURL("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwP4G_A4EJWjLI5troUtmWKFqFr7SRqY5HZQ&s");
         product31.setCategory(category2);
         productService.addProduct(product31);
 
@@ -762,7 +762,7 @@ public class DataInittializer implements CommandLineRunner {
         product33.setDescription("Táo Fuji Nhật Bản giòn ngọt, màu đỏ tươi");
         product33.setPrice(new BigDecimal("135000"));
         product33.setStock(30);
-        product33.setImageURL("https://images.unsplash.com/photo-1619546952812-340b97092007?w=800");
+        product33.setImageURL("https://upload.wikimedia.org/wikipedia/commons/2/22/Fuji_20101209.jpg");
         product33.setCategory(category2);
         productService.addProduct(product33);
 
@@ -790,7 +790,7 @@ public class DataInittializer implements CommandLineRunner {
         product36.setDescription("Mơ Mộc Châu chua ngọt đặc trưng vùng cao");
         product36.setPrice(new BigDecimal("72000"));
         product36.setStock(35);
-        product36.setImageURL("https://images.unsplash.com/photo-1591841200866-4ce3f43fd7f3?w=800");
+        product36.setImageURL("https://mocchaufood.vn/wp-content/uploads/2018/07/mo-moc-chau3.jpg");
         product36.setCategory(category3);
         productService.addProduct(product36);
 
@@ -808,7 +808,7 @@ public class DataInittializer implements CommandLineRunner {
         product38.setDescription("Bưởi năm roi Tiền Giang ngọt thanh đặc biệt");
         product38.setPrice(new BigDecimal("52000"));
         product38.setStock(42);
-        product38.setImageURL("https://images.unsplash.com/photo-1595568307133-e0199dc477c5?w=800");
+        product38.setImageURL("https://imgcdn.tapchicongthuong.vn/thumb/w_1920/tcct-media/22/11/16/buoi-nam-roi-vuong-thuy-farm-1024x576.jpg");
         product38.setCategory(category3);
         productService.addProduct(product38);
 
@@ -835,7 +835,7 @@ public class DataInittializer implements CommandLineRunner {
         product41.setDescription("Khóm Cần Thơ thơm ngọt đặc sản miền Tây");
         product41.setPrice(new BigDecimal("32000"));
         product41.setStock(52);
-        product41.setImageURL("https://images.unsplash.com/photo-1550828486-e848c91813f8?w=800");
+        product41.setImageURL("https://i.ytimg.com/vi/oxomEwFv36w/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCJ_t28RAh88wugSs0glD5XOpUo7w");
         product41.setCategory(category3);
         productService.addProduct(product41);
 
@@ -844,7 +844,7 @@ public class DataInittializer implements CommandLineRunner {
         product42.setDescription("Hồng xiêm Đà Lạt mềm ngọt, ăn ngon");
         product42.setPrice(new BigDecimal("58000"));
         product42.setStock(38);
-        product42.setImageURL("https://images.unsplash.com/photo-1594126258096-53bb72c31d15?w=800");
+        product42.setImageURL("https://www.vinmec.com/static/uploads/20210616_091534_636034_hong_xiem_max_1800x1800_jpg_da211e41dc.jpg");
         product42.setCategory(category3);
         productService.addProduct(product42);
 
