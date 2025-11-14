@@ -25,6 +25,13 @@ public class AdminController extends BaseManagementController {
         model.addAttribute("totalProducts", productService.countProducts());
         model.addAttribute("totalUsers", userService.countUsers());
         model.addAttribute("totalCategories", categoryService.countCategories());
+
+        // ====== Thêm mới cho Order Dashboard ======
+        model.addAttribute("totalOrders", orderService.countOrders());
+        model.addAttribute("pendingOrders", orderService.countPendingOrders());
+        model.addAttribute("canceledOrders", orderService.countCanceledOrders());
+        model.addAttribute("totalRevenue", orderService.getTotalRevenue());
+        // =========================================
         return "management/dashboard";
     }
 

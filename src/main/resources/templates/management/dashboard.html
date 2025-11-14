@@ -3,21 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <title>Dashboard</title>
-    <link rel="stylesheet" th:href="@{/css/navbar.css}">
-    <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
 
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
 </head>
+
 <body>
 
 <!-- Sidebar -->
 <div th:replace="fragments/navbar :: sidebar"></div>
 
 <!-- Nội dung chính -->
-<div style="margin-left:240px; padding:25px;">
-    <h1>Welcome, <span th:text="${user.fullName}"></span>!</h1>
-    <p>Total Products: <span th:text="${totalProducts}"></span></p>
-    <p>Total Users: <span th:text="${totalUsers}"></span></p>
-    <p>Total Categories: <span th:text="${totalCategories}"></span></p>
+<div class="dashboard-container">
+
+    <h1 class="dashboard-title">
+        Welcome, <span th:text="${user.fullName}"></span>!
+    </h1>
+
+    <div class="stats-grid">
+
+        <div class="stat-card blue">
+            <div class="stat-title">Total Products</div>
+            <div class="stat-value" th:text="${totalProducts}"></div>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-title">Total Users</div>
+            <div class="stat-value" th:text="${totalUsers}"></div>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="stat-title">Total Categories</div>
+            <div class="stat-value" th:text="${totalCategories}"></div>
+        </div>
+
+        <div class="stat-card purple">
+            <div class="stat-title">Total Orders</div>
+            <div class="stat-value" th:text="${totalOrders}"></div>
+        </div>
+
+        <div class="stat-card yellow">
+            <div class="stat-title">Pending Orders</div>
+            <div class="stat-value" th:text="${pendingOrders}"></div>
+        </div>
+
+        <div class="stat-card red">
+            <div class="stat-title">Canceled Orders</div>
+            <div class="stat-value" th:text="${canceledOrders}"></div>
+        </div>
+
+        <div class="stat-card teal">
+            <div class="stat-title">Total Revenue</div>
+            <div class="stat-value"
+                 th:text="${#numbers.formatDecimal(totalRevenue,0,'COMMA',0,'POINT') + ' đ'}">
+            </div>
+        </div>
+
+    </div>
 </div>
 
 </body>
