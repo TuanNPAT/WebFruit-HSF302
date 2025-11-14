@@ -118,11 +118,11 @@ public class OrderServiceImpl implements OrderService {
 
     public List<OrderEntity> getRecentOrdersByUser(UserEntity user, int limit) {
         Pageable pageable = PageRequest.of(0, limit);
-        return oderRepository.findByUserOrderByOrderDateDesc(user, pageable);
+        return orderRepository.findByUserOrderByOrderDateDesc(user, pageable);
     }
 
     @Override
     public List<OrderEntity> getAllOrdersByUser(UserEntity user) {
-        return oderRepository.findByUserOrderByOrderDateDesc(user);
+        return orderRepository.findByUserOrderByOrderDateDesc(user);
     }
 }
