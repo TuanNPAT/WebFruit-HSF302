@@ -7,48 +7,78 @@
     <link rel="stylesheet" th:href="@{/css/header.css}">
     <link rel="stylesheet" th:href="@{/css/footer.css}">
     <style>
-        .profile-container {
-            max-width: 800px;
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
             padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-container, .orders-container {
             background: white;
             border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
         }
-        .profile-header {
+
+        .section-header {
             text-align: center;
             margin-bottom: 30px;
             padding-bottom: 20px;
             border-bottom: 2px solid #f0f0f0;
         }
+
+        .section-header h2 {
+            margin: 0;
+            color: #333;
+        }
+
         .profile-info {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            grid-template-columns: 1fr;
+            gap: 15px;
             margin-bottom: 30px;
         }
+
         .info-item {
             padding: 15px;
             background: #f8f9fa;
             border-radius: 8px;
             border-left: 4px solid #28a745;
         }
+
         .info-label {
             font-weight: bold;
             color: #495057;
             margin-bottom: 5px;
+            font-size: 14px;
         }
+
         .info-value {
             color: #212529;
             font-size: 16px;
         }
+
         .btn-group {
             text-align: center;
             margin-top: 30px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
+
         .btn {
             display: inline-block;
             padding: 10px 20px;
-            margin: 0 10px;
             border: none;
             border-radius: 5px;
             text-decoration: none;
@@ -56,34 +86,127 @@
             transition: all 0.3s;
             cursor: pointer;
         }
+
         .btn-primary {
             background: #007bff;
             color: white;
         }
+
         .btn-primary:hover {
             background: #0056b3;
+            transform: translateY(-2px);
         }
+
         .btn-warning {
             background: #ffc107;
             color: #212529;
         }
+
         .btn-warning:hover {
             background: #e0a800;
+            transform: translateY(-2px);
         }
+
         .alert {
             padding: 15px;
             margin-bottom: 20px;
             border-radius: 5px;
         }
+
         .alert-success {
             background: #d4edda;
             color: #155724;
             border: 1px solid #c3e6cb;
         }
+
         .alert-danger {
             background: #f8d7da;
             color: #721c24;
             border: 1px solid #f5c6cb;
+        }
+
+        /* Styles cho đơn hàng */
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .order-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            transition: all 0.3s;
+        }
+
+        .order-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 16px;
+        }
+
+        .order-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .order-details {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .order-details div {
+            margin: 5px 0;
+        }
+
+        .order-price {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-orders i {
+            font-size: 48px;
+            margin-bottom: 15px;
         }
     </style>
 </head>
@@ -92,9 +215,11 @@
 <div th:replace="fragments/header :: site-header"></div>
 
 <!-- Nội dung chính -->
-<div class="profile-container">
-        <div class="profile-header">
-            <h1><i class="fas fa-user-circle"></i> Hồ sơ cá nhân</h1>
+<div class="main-container">
+    <!-- Cột trái: Hồ sơ cá nhân -->
+    <div class="profile-container">
+        <div class="section-header">
+            <h2><i class="fas fa-user-circle"></i> Hồ sơ cá nhân</h2>
         </div>
 
         <!-- Thông báo -->
@@ -142,6 +267,56 @@
                 <i class="fas fa-key"></i> Đổi mật khẩu
             </a>
         </div>
+    </div>
+
+    <!-- Cột phải: Đơn hàng gần đây -->
+    <div class="orders-container">
+        <div class="section-header">
+            <h2><i class="fas fa-shopping-bag"></i> Đơn hàng gần đây</h2>
+        </div>
+
+        <div class="orders-list" th:if="${recentOrders != null and !recentOrders.isEmpty()}">
+            <div class="order-item" th:each="order : ${recentOrders}">
+                <div class="order-header">
+                    <span class="order-id">
+                        <i class="fas fa-receipt"></i>
+                        Đơn hàng #<span th:text="${order.orderID}">0</span>
+                    </span>
+                    <span class="order-status"
+                          th:classappend="${order.status == 'COMPLETED'} ? 'status-completed' :
+                                         (${order.status == 'CANCELLED'} ? 'status-cancelled' : 'status-pending')"
+                          th:text="${order.status}">
+                        Pending
+                    </span>
+                </div>
+
+                <div class="order-details">
+                    <div>
+                        <i class="fas fa-calendar"></i>
+                        <span th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}">14/11/2025 10:30</span>
+                    </div>
+                    <div th:if="${order.shippingAddress != null}">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span th:text="${order.shippingAddress}">Địa chỉ giao hàng</span>
+                    </div>
+                </div>
+
+                <div class="order-price">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span th:text="${#numbers.formatDecimal(order.totalPrice, 0, 'COMMA', 0, 'POINT')}">0</span> đ
+                </div>
+            </div>
+        </div>
+
+        <!-- Hiển thị khi không có đơn hàng -->
+        <div class="empty-orders" th:if="${recentOrders == null or recentOrders.isEmpty()}">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Bạn chưa có đơn hàng nào</p>
+            <a th:href="@{/}" class="btn btn-primary" style="margin-top: 15px;">
+                <i class="fas fa-shopping-bag"></i> Mua sắm ngay
+            </a>
+        </div>
+    </div>
 </div>
 
 <div th:replace="fragments/footer :: footer"></div>
