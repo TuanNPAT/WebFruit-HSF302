@@ -1,0 +1,157 @@
+/* ================================
+   ORDER DETAIL PAGE STYLE
+   ================================ */
+
+/* Tiêu đề */
+h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* ================================
+   THÔNG TIN ĐƠN HÀNG
+   ================================ */
+.order-info {
+    background: #fff;
+    padding: 18px 22px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.order-info p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.order-info strong {
+    color: #444;
+}
+
+/* ================================
+   FORM CẬP NHẬT TRẠNG THÁI
+   ================================ */
+.update-status {
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+.update-status select {
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Nút cập nhật - XANH */
+.btn-update {
+    background: #28a745;
+    color: #fff;
+    padding: 8px 15px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-update:hover {
+    background: #218838;
+}
+
+/* ================================
+   FORM THÊM SẢN PHẨM
+   ================================ */
+.add-product-form {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.add-product-form select,
+.add-product-form input {
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Nút thêm - XANH NHẠT + ICON */
+.btn-add {
+    background: #17a2b8;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-add:hover {
+    background: #138496;
+}
+.btn-add i {
+    margin-right: 6px;
+}
+
+/* ================================
+   TABLE SẢN PHẨM
+   ================================ */
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.management-table th {
+    background: #f5f5f5;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.management-table td {
+    padding: 12px;
+    border-top: 1px solid #eee;
+}
+
+.management-table tr:hover {
+    background: #fafafa;
+}
+
+/* ================================
+   NÚT XÓA - ĐỎ
+   ================================ */
+.btn-remove {
+    background: #dc3545;
+    color: #fff;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-remove:hover {
+    background: #c82333;
+}
+.btn-remove i {
+    margin-right: 5px;
+}
+
+/* ================================
+   NÚT QUAY LẠI - XÁM
+   ================================ */
+.btn-back {
+    display: inline-block;
+    margin-top: 25px;
+    background: #6c757d;
+    color: #fff !important;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.btn-back:hover {
+    background: #5a6268;
+}
