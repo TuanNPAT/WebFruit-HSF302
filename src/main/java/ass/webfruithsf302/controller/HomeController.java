@@ -65,4 +65,39 @@ public class HomeController {
 
         return "home";
     }
+
+    @GetMapping("/search")
+    public String search(@RequestParam String keyword,
+                         @RequestParam(defaultValue = "1") int page,
+                         Model model,
+                         HttpSession session) {
+
+        UserEntity user = (UserEntity) session.getAttribute("user");
+
+        int pageSize = 12;
+        Pageable pageable = PageRequest.of(page - 1, pageSize);
+        Page<ProductEntity> productPage = productService.searchProductsByName(keyword, pageable);
+
+        model.addAttribute("products", productPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", productPage.getTotalPages());
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("selectedCategoryId", null);
+        model.addAttribute("selectedCategoryName", null);
+        model.addAttribute("user", user);
+
+        // --- Cart Count như home ---
+        if (user != null) {
+            CartEntity cart = cartService.getCartByUserID(user.getUserID());
+            int totalItems = cart != null ? cart.getItems().stream()
+                    .mapToInt(CartItemEntity::getQuantity)
+                    .sum() : 0;
+            session.setAttribute("cartCount", totalItems);
+        } else {
+            session.setAttribute("cartCount", 0);
+        }
+
+        return "home"; // ⭐ DÙNG CHUNG TRANG HOME
+    }
+
 }

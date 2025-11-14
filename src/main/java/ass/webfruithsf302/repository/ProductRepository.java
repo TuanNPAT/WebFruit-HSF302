@@ -27,4 +27,8 @@ public interface ProductRepository extends JpaRepository<ProductEntity,Long> {
     @Query("SELECT p FROM ProductEntity p WHERE p.name LIKE %:keyword%")
     Page<ProductEntity> findAllByNameContainingIgnoreCase(@Param("keyword") String keyword, Pageable pageable);
 
+    @Query("SELECT p FROM ProductEntity p " +
+            "WHERE LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%'))")
+    Page<ProductEntity> search(@Param("keyword") String keyword, Pageable pageable);
+
 }
