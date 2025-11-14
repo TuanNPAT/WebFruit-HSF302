@@ -34,6 +34,22 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    public long countPendingOrders() {
+        return orderRepository.countByStatus("PENDING");
+    }
+
+    @Override
+    public long countCanceledOrders() {
+        return orderRepository.countByStatus("CANCELED");
+    }
+
+    @Override
+    public BigDecimal getTotalRevenue() {
+        return orderRepository.sumRevenue() == null ? BigDecimal.ZERO : orderRepository.sumRevenue();
+    }
+
+
+    @Override
     public Page<OrderEntity> getAllOrders(Pageable pageable) {
         return orderRepository.findAll(pageable);
     }

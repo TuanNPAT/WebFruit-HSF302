@@ -1,0 +1,63 @@
+/* Container */
+.dashboard-container {
+    margin-left: 240px;
+    padding: 30px;
+    background: #f5f6fa;
+    min-height: 100vh;
+}
+
+/* Title */
+.dashboard-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 20px;
+    margin-right: 20px;
+}
+
+/* Card */
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+/* Text */
+.stat-title {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #222;
+}
+
+/* Màu sắc từng thẻ */
+.stat-card.blue { border-left: 6px solid #3498db; }
+.stat-card.green { border-left: 6px solid #2ecc71; }
+.stat-card.orange { border-left: 6px solid #f39c12; }
+.stat-card.purple { border-left: 6px solid #8e44ad; }
+.stat-card.yellow { border-left: 6px solid #f1c40f; }
+.stat-card.red { border-left: 6px solid #e74c3c; }
+.stat-card.teal { border-left: 6px solid #1abc9c; }

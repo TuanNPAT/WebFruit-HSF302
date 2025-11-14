@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import ass.webfruithsf302.entity.OrderEntity;
 import ass.webfruithsf302.entity.UserEntity;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -31,5 +32,9 @@ public interface OrderService {
 
     // Lấy tất cả đơn hàng của user
     List<OrderEntity> getAllOrdersByUser(UserEntity user);
+
+    long countPendingOrders();
+    long countCanceledOrders();
+    BigDecimal getTotalRevenue();
 }
 
