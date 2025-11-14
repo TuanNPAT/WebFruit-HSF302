@@ -52,6 +52,13 @@
                 </a>
             </li>
 
+            <li th:classappend="${currentNavbar == 'orders'} ? 'active'">
+                <a th:href="@{'/' + ${role} + '/orders'}">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Orders</span>
+                </a>
+            </li>
+
             <li th:classappend="${currentNavbar == 'profile'} ? 'active'">
                 <a th:href="@{'/' + ${role} + '/profile'}">
                     <i class="fa-solid fa-user-circle"></i>

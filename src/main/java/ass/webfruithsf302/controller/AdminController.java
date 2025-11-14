@@ -84,4 +84,19 @@ public class AdminController extends BaseManagementController {
         model.addAttribute("isProfileEdit", true);
         return "management/profile";
     }
+
+    @GetMapping("/orders")
+    public String ordersPage(Model model,
+                             HttpSession session,
+                             @RequestParam(value = "keyword", required = false) String keyword,
+                             @RequestParam(value = "page", defaultValue = "1") int page) {
+
+        String auth = checkAuthAndSetupModel(model, session, "ADMIN");
+        if (auth != null) return auth;
+
+        setupOrdersPage(model, keyword, page);
+
+        return "management/orders";
+    }
+
 }

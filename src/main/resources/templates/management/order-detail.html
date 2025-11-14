@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" th:href="@{/css/navbar.css}">
+  <link rel="stylesheet" th:href="@{/css/management/main-form.css}">
+  <link rel="stylesheet" th:href="@{/css/order-detai.css}">
+  <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css}">
+  <title>Chi tiết đơn hàng</title>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div th:replace="~{fragments/navbar :: sidebar}"></div>
+
+<div style="margin-left:240px; padding:25px;">
+  <h1>Chi tiết đơn hàng #<span th:text="${order.orderID}"></span></h1>
+
+  <div class="order-info">
+    <p><strong>Khách hàng:</strong> <span th:text="${order.user.fullName}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${order.user.email}"></span></p>
+    <p><strong>Địa chỉ giao hàng:</strong> <span th:text="${order.shippingAddress}"></span></p>
+    <p><strong>Tổng tiền:</strong> <span th:text="${#numbers.formatDecimal(order.totalPrice,0,'COMMA',2,'POINT')} + ' VNĐ'"></span></p>
+    <p><strong>Ngày tạo:</strong> <span th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}"></span></p>
+  </div>
+
+  <div class="update-status">
+    <form th:action="@{'/' + ${role} + '/update-status/' + ${order.orderID}}" method="post">
+      <label for="status"><strong>Cập nhật trạng thái:</strong></label>
+      <select name="status" id="status">
+        <option value="PENDING" th:selected="${order.status == 'PENDING'}">Chờ xử lý</option>
+        <option value="PAID" th:selected="${order.status == 'PAID'}">Đã thanh toán</option>
+        <option value="SHIPPED" th:selected="${order.status == 'SHIPPED'}">Đang giao</option>
+        <option value="FINISHED" th:selected="${order.status == 'FINISHED'}">Hoàn thành</option>
+        <option value="CANCELED" th:selected="${order.status == 'CANCELED'}">Đã hủy</option>
+      </select>
+      <button type="submit" class="btn btn-update">Cập nhật</button>
+    </form>
+  </div>
+
+  <h2>Thêm sản phẩm vào đơn</h2>
+  <form class="add-product-form" th:action="@{'/' + ${role} + '/orders/detail/' + ${order.orderID} + '/add-item'}" method="post">
+    <select name="productId" required>
+      <option value="" disabled selected>Chọn sản phẩm</option>
+      <option th:each="p : ${allProducts}" th:value="${p.id}" th:text="${p.name}"></option>
+    </select>
+    <input type="number" name="quantity" min="1" value="1" required>
+    <button type="submit" class="btn btn-add"><i class="fas fa-plus"></i> Thêm</button>
+  </form>
+
+  <h2>Sản phẩm trong đơn</h2>
+  <table class="management-table">
+    <thead>
+    <tr>
+      <th>Sản phẩm</th>
+      <th>Số lượng</th>
+      <th>Đơn giá</th>
+      <th>Thành tiền</th>
+      <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${order.orderItems}">
+      <td th:text="${item.product.name}"></td>
+      <td th:text="${item.quantity}"></td>
+      <td th:text="${#numbers.formatDecimal(item.unitPrice,0,'COMMA',2,'POINT')} + ' VNĐ'"></td>
+      <td th:text="${#numbers.formatDecimal(item.unitPrice * item.quantity,0,'COMMA',2,'POINT')} + ' VNĐ'"></td>
+      <td>
+        <form th:action="@{'/' + ${role} + '/orders/detail/' + ${order.orderID} + '/remove-item'}" method="post" style="display: inline;">
+          <input type="hidden" name="orderItemId" th:value="${item.orderItemID}">
+          <button type="submit" class="btn btn-remove">
+            <i class="fas fa-trash"></i> Xóa
+          </button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <a th:href="@{'/' + ${role} + '/orders'}" class="btn btn-back"><i class="fas fa-arrow-left"></i> Quay lại</a>
+
+</div>
+</body>
+</html>
