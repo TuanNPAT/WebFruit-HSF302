@@ -1,6 +1,10 @@
 package ass.webfruithsf302.controller;
 
+import ass.webfruithsf302.entity.CategoryEntity;
+import ass.webfruithsf302.entity.OrderEntity;
 import ass.webfruithsf302.entity.UserEntity;
+import ass.webfruithsf302.service.CategoryService;
+import ass.webfruithsf302.service.OrderService;
 import ass.webfruithsf302.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Controller
 @RequestMapping("/profile")
@@ -21,6 +26,17 @@ public class UserProfileController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private CategoryService categoryService;
+
+    @Autowired
+    private OrderService orderService;
+
+    @ModelAttribute("categories")
+    public List<CategoryEntity> getCategories() {
+        return categoryService.getAllCategories();
+    }
 
     @GetMapping
     public String showProfile(HttpSession session, Model model) {
@@ -32,6 +48,11 @@ public class UserProfileController {
         // Lấy thông tin user mới nhất từ database
         UserEntity user = userService.getUserById(currentUser.getUserID());
         model.addAttribute("user", user);
+
+        // Lấy 5 đơn hàng gần đây
+        List<OrderEntity> recentOrders = orderService.getRecentOrdersByUser(user, 5);
+        model.addAttribute("recentOrders", recentOrders);
+
         return "profile/profile";
     }
 

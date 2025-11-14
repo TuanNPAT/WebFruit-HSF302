@@ -1,6 +1,7 @@
 package ass.webfruithsf302.controller;
 
 import ass.webfruithsf302.entity.CartEntity;
+import ass.webfruithsf302.entity.CartItemEntity;
 import ass.webfruithsf302.entity.CategoryEntity;
 import ass.webfruithsf302.entity.ProductEntity;
 import ass.webfruithsf302.entity.UserEntity;
@@ -49,9 +50,19 @@ public class HomeController {
         model.addAttribute("products", productPage.getContent());
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", productPage.getTotalPages());
-        CartEntity cart = user != null ? cartService.getCartByUserID(user.getUserID()) : null;
         model.addAttribute("user", user);
-        session.setAttribute("cartCount", cart != null ? cart.getItems().size() : 0);
+
+        // ⭐ SỬA PHẦN NÀY - Tính tổng số lượng sản phẩm thay vì số loại
+        if (user != null) {
+            CartEntity cart = cartService.getCartByUserID(user.getUserID());
+            int totalItems = cart != null ? cart.getItems().stream()
+                    .mapToInt(CartItemEntity::getQuantity)
+                    .sum() : 0;
+            session.setAttribute("cartCount", totalItems);
+        } else {
+            session.setAttribute("cartCount", 0);
+        }
+
         return "home";
     }
 }

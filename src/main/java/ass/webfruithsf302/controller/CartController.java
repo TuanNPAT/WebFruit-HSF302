@@ -17,6 +17,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import java.util.HashMap;
+import java.util.Map;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -50,7 +53,9 @@ public class CartController extends BaseManagementController {
     }
 
     @PostMapping("/cart/add/{productId}")
-    public String addToCart(@PathVariable Long productId, HttpSession session) {
+    public String addToCart(@PathVariable Long productId,
+                            @RequestParam(defaultValue = "1") int quantity,
+                            HttpSession session) {
         UserEntity user = (UserEntity) session.getAttribute("user");
         ProductEntity product = productService.getProductById(productId);
 
@@ -58,31 +63,37 @@ public class CartController extends BaseManagementController {
 
         CartEntity cart = cartService.getCartByUserID(user.getUserID());
         CartItemEntity existingItem = cartItemService.getCartItemByCartAndProduct(cart, product);
+
         if (existingItem != null) {
-            // Item already in cart, increment quantity
-            cartService.updateItemQuantity(existingItem.getId(), "inc");
+            int newQuantity = existingItem.getQuantity() + quantity;
+            existingItem.setQuantity(newQuantity);
+            cartItemService.addCartItem(existingItem);
         } else {
             CartItemEntity cartItem = new CartItemEntity();
             cartItem.setCart(cart);
             cartItem.setProduct(product);
-            cartItem.setQuantity(1);
+            cartItem.setQuantity(quantity);
             cartItem.setUnitPrice(product.getPrice());
             cartItemService.addCartItem(cartItem);
         }
-        CartEntity updatedCart = cartService.getCartByUserID(user.getUserID());
-        session.setAttribute("cartCount", updatedCart != null ? updatedCart.getItems().size() : 0);
-        return "redirect:/home";
+
+        // ⭐ CẬP NHẬT SỐ LƯỢNG - Tính tổng số sản phẩm
+        updateCartCountInSession(session, user);
+
+        return "redirect:/cart";
     }
 
     @PostMapping("/cart/remove/{id}")
     public String removeFromCart(@PathVariable Long id, HttpSession session) {
         UserEntity user = (UserEntity) session.getAttribute("user");
         if (user == null) return "redirect:/login";
-        CartEntity cart = cartService.getCartByUserID(user.getUserID());
 
+        CartEntity cart = cartService.getCartByUserID(user.getUserID());
         cartItemService.removeCartItem(cart, cartItemService.getCartItem(id));
-        CartEntity updatedCart = cartService.getCartByUserID(user.getUserID());
-        session.setAttribute("cartCount", updatedCart != null ? updatedCart.getItems().size() : 0);
+
+        // ⭐ SỬA PHẦN NÀY - Tính tổng số sản phẩm
+        updateCartCountInSession(session, user);
+
         return "redirect:/cart";
     }
 
@@ -101,10 +112,46 @@ public class CartController extends BaseManagementController {
 
         cartService.updateItemQuantity(id, action);
 
-        CartEntity updatedCart = cartService.getCartByUserID(user.getUserID());
-        session.setAttribute("cart", updatedCart);
+        // ⭐ SỬA PHẦN NÀY - Tính tổng số sản phẩm
+        updateCartCountInSession(session, user);
 
         return "redirect:/cart";
     }
 
+    @GetMapping("/api/cart/count")
+    @ResponseBody
+    public Map<String, Integer> getCartCount(HttpSession session) {
+        UserEntity user = (UserEntity) session.getAttribute("user");
+
+        Map<String, Integer> response = new HashMap<>();
+
+        if (user != null) {
+            CartEntity cart = cartService.getCartByUserID(user.getUserID());
+            if (cart != null) {
+                int totalItems = cart.getItems().stream()
+                        .mapToInt(CartItemEntity::getQuantity)
+                        .sum();
+                response.put("count", totalItems);
+            } else {
+                response.put("count", 0);
+            }
+        } else {
+            response.put("count", 0);
+        }
+
+        return response;
+    }
+
+    // ⭐ HELPER METHOD - Cập nhật số lượng giỏ hàng trong session
+    private void updateCartCountInSession(HttpSession session, UserEntity user) {
+        if (user != null) {
+            CartEntity cart = cartService.getCartByUserID(user.getUserID());
+            int totalItems = cart != null ? cart.getItems().stream()
+                    .mapToInt(CartItemEntity::getQuantity)
+                    .sum() : 0;
+            session.setAttribute("cartCount", totalItems);
+        } else {
+            session.setAttribute("cartCount", 0);
+        }
+    }
 }
